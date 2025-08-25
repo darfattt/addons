@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="template_laporan"> <!--_rekapitulasi_skp_bulanan-->
+            <t t-call="report.html_container">
+                <div class="page">
+                    <link rel='stylesheet' href='/laporan_rekapitulasi_skp_bulanan/static/src/css/report.css' />
+
+                    <div class="text_center">
+                        <h4>LAPORAN HASIL PRESTASI KERJA BULANAN</h4>
+                        <h4><span t-esc="get_company_name(data) or ''"/></h4>
+                        <h4><span t-esc="format_month(data['form']['periode_bulan']) or ''"/> <span t-esc="data['form']['periode_tahun'] or ''"/></h4>
+                    </div>
+                    <br/><br/>
+
+                    <table class="content_target">
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>NAMA PEGAWAI</th>
+                                <th>NIP</th>
+                                <th>SKP</th>
+                                <th>PERILAKU</th>
+                                <th>TUGAS TAMBAHAN</th>
+                                <th>KREATIFITAS</th>
+                                <th>NILAI TOTAL</th>
+                                <th>TKD</th>
+                                <th>KET</th>
+                            </tr>
+                        </thead>
+
+                        <t t-set="target_idx" t-value="1"/>
+                        <t t-foreach="get_rekapitulasi_skp_obj(data)" t-as="target">
+                            <tr>
+                                <td class="text_center"><span t-esc="target_idx"/></td>
+                                <td class="text_left"><span t-esc="target.partner_id.nama_lengkap or '-'"/></td>
+                                <td class="atribut_nip"><span t-esc="target.partner_id.nip or '-'"/></td>
+                                <td class="atribut_skp"><span t-esc="format_integer(target.nilai_persentase_kinerja_skp) or '-'"/></td>
+                                <td class="atribut_perilaku"><span t-esc="format_integer(target.nilai_persentase_perilaku) or '-'"/></td>
+                                <td class="atribut_tugas"><span t-esc="format_integer(target.nilai_tugas_tambahan) or '-'"/></td>
+                                <td class="atribut_krtf"><span t-esc="format_integer(target.nilai_kreatifitas) or '-'"/></td>
+                                <td class="atribut_total"><span t-esc="format_integer(target.nilai_total) or '-'"/></td>
+                                <td class="atribut_tkd"><span t-esc="'%.2f'%target.nilai_tkd or '-'"/></td>
+                                <td class="atribut_ket"><span t-esc="target.keterangan or '-'"/></td>
+                            </tr>
+                            <t t-set="target_idx" t-value="target_idx+1"/>
+                        </t> <!--end for-->
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

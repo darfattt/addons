@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Tipe Diklat Tree =============================================== -->
+        <record id="view_konfig_tipe_diklat_tree" model="ir.ui.view">
+		    <field name="name">konfig.tipe.diklat.tree</field>
+		    <field name="model">tipe.diklat</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Tipe Diklat">
+					<field name="name"/>
+		            <field name="tipe_diklat"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Tipe Diklat Form =============================================== -->
+        <record id="view_konfig_tipe_diklat_form" model="ir.ui.view">
+		    <field name="name">konfig.tipe.diklat.form</field>
+		    <field name="model">tipe.diklat</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Tipe Diklat" version="7.0">
+		           <sheet>
+			            <group col="2">
+                            <field name="name"/>
+                            <field name="tipe_diklat"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Tipe Diklat Menu Action =============================================== -->
+        <record id="action_tipe_diklat" model="ir.actions.act_window">
+		    <field name="name">Tipe Diklat</field>
+		    <field name="res_model">tipe.diklat</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

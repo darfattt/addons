@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <menuitem id="prestasi_kerja_menu_root"
+              name="Prestasi Kerja"
+              sequence="1"
+              load_xmlid="True"
+              web_icon="kinerja_skp,static/src/img/icon.png"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai,kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+
+    <menuitem id="prestasi_kerja_sub_menu_root"
+              name="Prestasi Kerja"
+              parent="prestasi_kerja_menu_root"
+              sequence="1"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai"
+              />
+
+    <menuitem id="sasaran_kerja_pegawai_menu"
+              name="Sasaran Kerja Pegawai"
+              parent="prestasi_kerja_sub_menu_root"
+              sequence="1"
+              action="kinerja_skp_tahunan_action"
+              />
+
+    <menuitem id="realisasi_skp_bulanan_menu"
+              name="Realisasi SKP Bulanan"
+              parent="prestasi_kerja_sub_menu_root"
+              sequence="2"
+              action="kinerja_skp_bulanan_action"
+              />
+
+    <menuitem id="penilaian_prestasi_kerja_sub_menu_root"
+              name="Penilaian"
+              parent="prestasi_kerja_menu_root"
+              sequence="2"
+              groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai"
+              />
+    <menuitem id="penilaian_sasaran_kerja_pegawai_menu"
+              name="Sasaran Kerja Pegawai"
+              parent="penilaian_prestasi_kerja_sub_menu_root"
+              sequence="1"
+              action="penilaian_kinerja_skp_tahunan_action"
+              />
+    <menuitem id="penilaian_skp_bulanan_pegawai_menu"
+              name="Realisasi SKP Bulanan"
+              parent="penilaian_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="penilaian_skp_bulanan_action"
+              />
+    <menuitem id="verifikasi_prestasi_kerja_sub_menu_root"
+              name="Verifikasi"
+              parent="prestasi_kerja_menu_root"
+              sequence="4"
+              groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+    <menuitem id="verifikasi_sasaran_kerja_pegawai_menu"
+              name="Sasaran Kerja Pegawai"
+              parent="verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="1"
+              action="verifikasi_kinerja_skp_tahunan_action"
+              />
+    <menuitem id="verifikasi_revisi_sasaran_kerja_pegawai_menu"
+              name="Revisi Sasaran Kerja Pegawai"
+              parent="verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="2"
+              action="verifikasi_revisi_kinerja_skp_tahunan_action"
+              />
+    <menuitem id="verifikasi_skp_bulanan_pegawai_menu"
+              name="Realisasi SKP Bulanan"
+              parent="verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="verifikasi_skp_bulanan_action"
+              />
+    <menuitem id="data_prestasi_kerja_sub_menu_root"
+              name="Data"
+              parent="prestasi_kerja_menu_root"
+              sequence="10"
+              groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+    <menuitem id="verifikatur_sasaran_kerja_pegawai_menu"
+              name="Sasaran Kerja Pegawai"
+              parent="data_prestasi_kerja_sub_menu_root"
+              sequence="1"
+              action="verifikatur_kinerja_skp_tahunan_action"
+              />
+
+    <menuitem id="verifikatur_skp_bulanan_pegawai_menu"
+              name="Realisasi SKP Bulanan"
+              parent="data_prestasi_kerja_sub_menu_root"
+              sequence="2"
+              action="verifikatur_skp_bulanan_action"
+              />
+    <menuitem id="laporan_prestasi_kerja_sub_menu_root"
+              name="Laporan"
+              parent="prestasi_kerja_menu_root"
+              sequence="40"
+              groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+    <menuitem id="konfigurasi_prestasi_kerja_sub_menu_root"
+              name="Konfigurasi"
+              parent="prestasi_kerja_menu_root"
+              sequence="50"
+              groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+    <menuitem id="satuan_hitung_menu"
+              name="Satuan Hitung"
+              parent="konfigurasi_prestasi_kerja_sub_menu_root"
+              sequence="1"
+              action="satuan_hitung_kinerja_action"
+              />
+    <menuitem id="acuan_penilaian_menu"
+              name="Acuan Penilaian"
+              parent="konfigurasi_prestasi_kerja_sub_menu_root"
+              sequence="2"
+              action="acuan_penilaian_kinerja_action"
+              />
+    <menuitem id="konfigurasi_skp_menu"
+              name="Konfigurasi Umum"
+              parent="konfigurasi_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="konfigurasi_skp_kinerja_action"
+              />
+</odoo>

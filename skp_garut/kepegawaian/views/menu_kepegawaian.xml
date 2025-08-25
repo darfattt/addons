@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!--load_xmlid="True"-->
+    <menuitem id="root_data_kepegawaian"
+              name="Data Kepegawaian"
+              sequence="1"
+              web_icon="kepegawaian,static/src/img/icon.png"
+              groups="kepegawaian.group_kepegawaian_pegawai,kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="menu_data_pegawai"
+              name="Data Pegawai"
+              parent="root_data_kepegawaian"
+              sequence="1"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="sub_menu_pegawai"
+              name="Pegawai"
+              parent="menu_data_pegawai"
+              sequence="1"
+              action="action_data_pegawai"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="menu_konfigurasi"
+              name="Konfigurasi"
+              parent="root_data_kepegawaian"
+              sequence="2"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_unit_kerja"
+              name="Unit Kerja"
+              parent="menu_konfigurasi"
+              sequence="1"
+              action="action_unit_kerja"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_eselon"
+              name="Eselon"
+              parent="menu_konfigurasi"
+              sequence="2"
+              action="action_eselon"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_golongan"
+              name="Golongan"
+              parent="menu_konfigurasi"
+              sequence="3"
+              action="action_golongan"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_jabatan"
+              name="Jabatan"
+              parent="menu_konfigurasi"
+              sequence="4"
+              action="action_jabatan"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_sekolah"
+              name="Sekolah"
+              parent="menu_konfigurasi"
+              sequence="5"
+              action="action_sekolah"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_jurusan"
+              name="Jurusan"
+              parent="menu_konfigurasi"
+              sequence="6"
+              action="action_jurusan"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_gelar"
+              name="Gelar"
+              parent="menu_konfigurasi"
+              sequence="7"
+              action="action_gelar"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    
+    <menuitem id="sub_menu_tingkat_pendidikan"
+              name="Tingkat Pendidikan"
+              parent="menu_konfigurasi"
+              sequence="8"
+              action="action_tingkat_pendidikan"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="sub_menu_tingkat_pendidikan"
+              name="Tingkat Pendidikan"
+              parent="menu_konfigurasi"
+              sequence="8"
+              action="action_tingkat_pendidikan"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="sub_menu_tipe_diklat"
+              name="Tipe Diklat"
+              parent="menu_konfigurasi"
+              sequence="9"
+              action="action_tipe_diklat"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="sub_menu_tipe_bidang_kompetensi"
+              name="Tipe Bidang Kompetensi"
+              parent="menu_konfigurasi"
+              sequence="10"
+              action="action_tipe_bidang_kompetensi"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+
+    <menuitem id="menu_info_kepegawaian"
+              name="Info Kepegawaian"
+              parent="root_data_kepegawaian"
+              sequence="3"
+              groups="kepegawaian.group_kepegawaian_pegawai"
+              />
+
+    <menuitem id="sub_menu_data_pribadi"
+              name="Data Pribadi"
+              parent="menu_info_kepegawaian"
+              sequence="1"
+              action="action_data_pribadi"
+              groups="kepegawaian.group_kepegawaian_pegawai"
+              />
+
+</odoo>

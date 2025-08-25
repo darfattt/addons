@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_customers_fcw" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+        <field name="domain">[('create_uid','=',uid)]</field>
+        <field name="help" type="html">
+          <p class="oe_view_nocontent_create">
+            Click to add a contact in your Customers directory.
+          </p><p>
+            Odoo helps you easily track all activities related to
+            a customer: discussions, history of business opportunities,
+            documents, etc.
+          </p>
+        </field>
+    </record>
+    <record id="action_customers_fcw_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="0"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="base.res_partner_kanban_view"/>
+        <field name="act_window_id" ref="action_customers_fcw"/>
+    </record>
+    <record id="action_customers_fcw_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="base.view_partner_tree"/>
+        <field name="act_window_id" ref="action_customers_fcw"/>
+    </record>
+    <record id="action_customers_fcw_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="base.view_partner_form"/>
+        <field name="act_window_id" ref="action_customers_fcw"/>
+    </record>
+
+    <menuitem name="Customers"
+        id="menu_customers_fcw"
+              parent = "sales_team.menu_sales"
+        sequence="1"
+        action="action_customers_fcw"
+        groups="tracking_order.group_fcw"/>
+
+    <record model="ir.ui.view" id="res_partner_cust_fcw_form">
+            <field name="name">res.partner.cust.fcw.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//field[@name='category_id']" position="after">
+                        <field name="is_reseller" attrs="{'invisible': [('customer', '=', False)]}"/>
+                        <field name="is_direct_customer" attrs="{'invisible': [('customer', '=', False)]}"/>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+
+    <record model="ir.ui.view" id="res_partner_cust_fcw_filter">
+            <field name="name">res.partner.cust.fcw.filter</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//filter[@name='customer']" position="after">
+                        <filter string="Reseller"
+                            domain="[('is_reseller','=',True)]"/>
+                        <filter string="Direct Customers"
+                            domain="[('is_direct_customer','=',True)]"/>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+
+
+</odoo>

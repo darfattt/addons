@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+	
+<!-- ========================================= Modified Current=============================================== -->
+<!--
+PK
+  1.Sasaran Kerja Pegawai
+  2.Realisasi SKP Bulanan
+  R TB
+    2.Tgs Tambahan,Kreatifitas
+  R Perilaku
+    2. Perilaku Bulanan
+-->
+
+
+		<!-- =============================== DEFINE NEW FILTER =============================== -->
+        <record id="open_view_target_tahunan_all_filter_set_default" model="ir.ui.view">
+            <field name="name">project.project.select</field>
+            <field name="model">project.project</field>
+            <field name="arch" type="xml">
+                <search string="Cari Kegiatan">
+                    <field name="name" string="Nama Kegiatan"/>
+                    <field name="target_type_id" string="Jenis Kegiatan" />
+                    <field name="user_id" string="Pegawai Yang dinilai" />
+                    <field name="company_id" string="OPD" />
+                    <field name="target_period_year" string="Tahun" />
+                    <separator/>
+
+                    <filter icon="gtk-media-pause" string="Draft" name="Draft" domain="[('state', '=','draft')]" help="Draft Target"/>
+                    <filter icon="terp-check" string="Baru" name="new" domain="[('state', '=','new')]" help="Target Yang Baru Dibuat"/>
+                    <filter icon="terp-check" string="Penilaian" name="propose" domain="[('state', '=','propose')]" help="Target Yang Sudah DIajukan"/>
+					<filter icon="terp-check" string="BKD" name="new" domain="[('state', '=','evaluated')]" help="Target Yang Sedang Di Verifikasi"/>
+                    <filter icon="terp-check" string="Confirm" name="confirm" domain="[('state', '=','confirm')]" help="Target Yang Sudah DIterima"/>
+                    <filter icon="terp-check" string="Target Tahun Ini" name="target_period_year_now" domain="[('target_period_year', '=',(time.strftime('%Y')) )]" help="Target Tahun Ini"/>
+                    <separator/>
+
+                    <group expand="0" string="Group By...">
+                        <filter string="Jenis Kegiatan" name="target_type_id" icon="terp-personal" domain="[]" context="{'group_by':'target_type_id'}"/>
+                        <filter string="OPD" name="" icon="terp-partner" domain="[]" context="{'group_by':'company_id'}"/>
+                        <filter string="Status" name="" icon="terp-partner" domain="[]" context="{'group_by':'state'}"/>
+                        <filter string="Tahunan" name="" icon="terp-partner" domain="[]" context="{'group_by':'target_period_year'}"/>
+                        <filter string="Pegawai Yang Dinilai" name="user_id" help="target_period_year" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id'}"/>
+                        <filter string="Pejabat Penilai" name="user_id_atasan" help="target_period_year" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id_atasan'}"/>
+                        <filter string="Atasan Pejabat Penilai" name="user_id_banding" help="target_period_year" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id_banding'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+         <!-- =============================== REDEFINE THE MENU =============================== -->
+
+         <record model="ir.actions.act_window" id="df_project.action_menu_target_skp">
+            <field name="name">Target Kerja Tahunan</field>
+            <field name="res_model">project.project</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="open_view_target_tahunan_all_filter_set_default"/>
+            <field name="domain">[('user_id','=',uid)]</field>
+              <field name="context">{'search_default_target_period_year_now': 1}</field>
+            <field name="help" type="html">
+              <p >
+                Saat ini anda belum membuat target tahunan
+              </p>
+            </field>
+        </record>
+        <!--
+         <record model="ir.actions.act_window.view" id="action_menu_target_skp_tree_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_project.view_menu_target_skp_tree"/>
+			<field name="act_window_id" ref="df_project.action_menu_target_skp"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="action_menu_target_skp_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_project.view_menu_target_skp_form"/>
+			<field name="act_window_id" ref="df_project.action_menu_target_skp"/>
+		</record>
+-->
+
+        <record model="ir.actions.act_window" id="df_project_yearly.action_menu_realisasi_skp_tahunan">
+            <field name="name">Realisasi SKP Tahunan</field>
+            <field name="res_model">project.project</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="df_project_yearly.open_view_realisasi_tahunan_all_filter"/>
+            <field name="domain">[('user_id','=',uid),('state','in',('confirm','closed')),('work_state','!=','done')]</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Data Kosong
+              </p>
+            </field>
+        </record>
+
+
+        <!-- menu arsip -->
+
+
+
+        <!-- action -->
+        <record model="ir.actions.act_window" id="action_menu_target_skp_arsip">
+            <field name="name">Target Kerja Tahunan</field>
+            <field name="res_model">project.project</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="df_project.open_view_target_tahunan_all_filter"/>
+            <field name="domain">[('user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+                Saat ini anda belum membuat target tahunan
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_menu_target_skp_arsip_tree_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_project.view_menu_target_skp_tree"/>
+			<field name="act_window_id" ref="action_menu_target_skp_arsip"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="action_menu_target_skp_arsip_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_project.view_menu_target_skp_form"/>
+			<field name="act_window_id" ref="action_menu_target_skp_arsip"/>
+		</record>
+
+        <record model="ir.actions.act_window" id="action_menu_realisasi_skp_tahunan_arsip">
+            <field name="name">Realisasi SKP Tahunan</field>
+            <field name="res_model">project.project</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="df_project_yearly.open_view_realisasi_tahunan_all_filter"/>
+            <field name="domain">[('user_id','=',uid),('state','in',('confirm','closed'))]</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Data Kosong
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_menu_realisasi_skp_tahunan_arsip_tree_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_project_yearly.view_menu_realisasi_skp_tahunan_tree"/>
+			<field name="act_window_id" ref="action_menu_realisasi_skp_tahunan_arsip"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="action_menu_realisasi_skp_tahunan_arsip_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_project_yearly.view_menu_realisasi_skp_tahunan_form"/>
+			<field name="act_window_id" ref="action_menu_realisasi_skp_tahunan_arsip"/>
+		</record>
+
+
+
+        <!--menu -->
+         <menuitem id="menu_arsip_penilaian_prestasi_kerja" name="Arsip Prestasi Kerja" sequence="50"
+		groups="df_project.group_project_user" parent="df_project.menu_penilaian_prestasi_kerja"/>
+
+        <menuitem action="action_menu_target_skp_arsip" id="menu_target_skp" name="Sasaran Kerja Pegawai"
+			parent="menu_arsip_penilaian_prestasi_kerja" sequence="1" groups="df_project.group_project_user"/>
+
+        <menuitem action="action_menu_realisasi_skp_tahunan_arsip" id="menu_realisasi_skp_tahunan_arsip" name="Realisasi SKP Tahunan"
+		parent="menu_arsip_penilaian_prestasi_kerja" sequence="3"  groups="df_project.group_project_user" />
+
+	</data>
+</openerp>
+
+

@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+        <record id="perilaku_kerja_tree_view" model="ir.ui.view">
+			<field name="name">perilaku.kerja.tree</field>
+			<field name="model">perilaku.kerja</field>
+			<field eval="1" name="priority"/>
+
+			<field name="arch" type="xml">
+				<tree string="Perilaku Kerja" create="false" delete="false"
+                            colors="grey:state in ('closed','cancelled');blue:state == 'evaluated';brown:state == 'propose';green:state == 'done'" >
+					<field name="name" invisible="True"/>
+					<field name="periode_bulan"/>
+            		<field name="periode_tahun"/>
+					<field name="nilai_akhir"
+							attrs="{'invisible': [('state','!=','done')]}"/>
+					<field name="user_id"/>
+					<field name="currency_id" invisible="True"/>
+					<field name="state" invisible="False"/>
+            		<field name="pejabat_penilai_user_id" invisible="True"/>
+            		<field name="atasan_pejabat_penilai_user_id" invisible="True"/>
+            		<field name="komitmen_verifikasi_notsame" invisible="True"/>
+
+				</tree>
+			</field>
+		</record>
+
+        <record id="perilaku_kerja_form_view" model="ir.ui.view">
+			<field name="name">perilaku.kerja.form</field>
+			<field name="model">perilaku.kerja</field>
+			<field eval="0" name="priority" />
+			<field name="arch" type="xml">
+				<form string="Perilaku Kerja" create="false" delete="false" >
+					<header>
+						 <button type="object" name="set_propose" class="btn-primary" string="Ajukan Target"  attrs="{'invisible':[('state','!=', 'realisasi')]}" confirm="Apakah Anda Yakin Sudah Mengisi Data Dengan Benar?"   groups="kinerja_skp.group_prestasi_kerja_pegawai"/>
+						 <button type="object" name="set_evaluated" class="btn-primary" string="Ajukan Ke Verifikatur"   attrs="{'invisible':[('state','!=', 'propose')]}" groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai"/>
+						 <button type="object" name="action_tolak_penilaian" class="btn btn-danger" string="Tolak"  attrs="{'invisible':[('state','!=', 'propose')]}"  groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai" />
+						 <button type="object" name="set_done" class="btn-primary" string="Selesai"   attrs="{'invisible':[('state','!=', 'evaluated')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                        <button type="object" name="set_recalculate"  class="btn-primary" string="Hitung Ulang"   attrs="{'invisible':[('state','!=', 'done')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                         <button type="object" name="action_tolak_verifikasi" class="btn btn-danger" string="Tolak"   attrs="{'invisible':[('state','!=', 'evaluated')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+
+						<field name="state" widget="statusbar"  readonly="1" statusbar_visible="realisasi,propose,evaluated,done"/>
+
+					</header>
+					<sheet>
+
+						<div class="oe_title">
+							<label for="name" class="oe_edit_only" string="Periode Perilaku"/>
+							<h1>
+							<field name="name" />
+							</h1>
+						</div>
+
+						<group>
+						<div class="oe_right">
+									<label for="user_id" class="oe_edit_only" string="Penanggung Jawab :" invisible="True"/>
+							<h3>
+									<field name="user_id" string="Penanggung Jawab" invisible="True"/>
+							</h3>
+						</div>
+						</group>
+						<group col="2" attrs="{'invisible':[('state','not in',('done'))]}"   style="background:#337AB7;color:#fff">
+		                	 <div class="oe_left">
+
+							<h3> Nilai : </h3>
+		                	 </div>
+
+		                	 <div class="oe_right">
+							 		<h3> <field name="nilai_akhir" attrs="{'invisible':[('state','not in',('done'))]}" /></h3>
+							 </div>
+						</group >
+
+	                    <group name="main_info" col="2">
+
+							<field name="periode_bulan" readonly="True"/>
+							<field name="periode_tahun" readonly="True"/>
+	                		<field name='catatan'/>
+							<field name="catatan_pejabat_penilai" attrs="{'invisible': [('catatan_pejabat_penilai','==',False)]}"/>
+							<field name="catatan_verifikatur" attrs="{'invisible': [('catatan_verifikatur','==',False)]}"/>
+	                		<field name="tipe_jabatan" invisible="True" />
+							<field name="is_kepala_opd" invisible="True" />
+
+						</group>
+
+					<notebook>
+							<page string="Target Dan Realisasi" name="target_realisasi" >
+								<group  col="1">
+										<group col="2">
+										<!-- ==== UNTUK PERILAKU DAN TAMBAHAN ==== -->
+											<div >
+												 <group col="3">
+				                            		<div  >
+														<group string='Realisasi'  attrs="{'invisible': [('state','in',('draft'))]}" >
+															<div name="perilaku_kerja_realisasi"   >
+										                    	<group>
+										                    		<div>
+													                        <div style="background:#337AB7;color:#fff" >
+													                        	<h3>Orientasi Pelayanan</h3>
+													                       	</div>
+																			<group col="2" >
+																				 <group>
+																						<field name="realisasi_jumlah_konsumen_pelayanan" string="Jumlah Pelayanan"
+																							attrs="{ 'readonly':[('state','not in', ('realisasi'))],'required':[('state','in', ('realisasi','evaluated'))] }"  />
+																						<field name="realisasi_satuan_jumlah_konsumen_pelayanan"
+																							attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'required':[('state','in', ('realisasi','evaluated'))]  }" />
+														                         		<field name="realisasi_jumlah_tidakpuas_pelayanan"
+														                         		 	attrs="{'readonly':[('state','not in', ('realisasi'))] ,'required':[('state','in', ('realisasi','evaluated'))] }"/>
+														                         </group>
+																				 <group attrs="{'invisible': [('is_kepala_opd','=',False)]}" >
+																								<field name="realisasi_ketepatan_laporan_spj" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																								<field name="realisasi_ketepatan_laporan_ukp4" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																                         		<field name="realisasi_efisiensi_biaya_operasional" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+														                         </group>
+													                        </group>
+													                        <div style="background:#337AB7;color:#fff" >
+													                        	 	<h3>Integritas</h3>
+													                        </div>
+																			<div style="background:#8addf6" >
+													                        	 	<h5>Hukuman Disiplin</h5>
+													                        </div>
+																			<group col="2">
+																							<field name="realisasi_integritas_hukuman"
+																							attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'required':[('state','in', ('realisasi','evaluated'))]}" />
+																							<field name="realisasi_integritas_hukuman_ringan" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'invisible':[('realisasi_integritas_hukuman','=', 'tidak')]}"/>
+																							<field name="realisasi_integritas_hukuman_sedang" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'invisible':[('realisasi_integritas_hukuman','=',  'tidak')]}"/>
+																							<field name="realisasi_integritas_hukuman_berat" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'invisible':[('realisasi_integritas_hukuman','=',  'tidak')]}"/>
+
+																			</group>
+																			<div style="background:#8addf6" >
+													                        	 	<h5>Penghargaan</h5>
+													                        </div>
+													                        <group col="4">
+													                        	 		<div  name="form_penghargaan">
+
+													                        	 	    <div>
+													                        	 	        <field name="realisasi_integritas_presiden" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+													                        	 	        <label for="realisasi_integritas_presiden"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_integritas_presiden','!=', True)]}">
+																								<field name="realisasi_integritas_presiden_attach" attrs="{'required':[('realisasi_integritas_presiden','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_integritas_presiden_date" attrs="{'required':[('realisasi_integritas_presiden','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_integritas_gubernur" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_integritas_gubernur" style="font-weight: bold;" />
+
+																							<group col="2" attrs="{'invisible':[('realisasi_integritas_gubernur','!=', True)]}">
+																								<field name="realisasi_integritas_gubernur_attach" attrs="{'required':[('realisasi_integritas_gubernur','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_integritas_gubernur_date" attrs="{'required':[('realisasi_integritas_gubernur','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_integritas_kepalaopd" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_integritas_kepalaopd" style="font-weight: bold;" />
+
+																							<group col="2" attrs="{'invisible':[('realisasi_integritas_kepalaopd','!=', True)]}">
+																								<field name="realisasi_integritas_kepalaopd_attach" attrs="{'required':[('realisasi_integritas_kepalaopd','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_integritas_kepalaopd_date" attrs="{'required':[('realisasi_integritas_kepalaopd','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_integritas_es1" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_integritas_es1"  style="font-weight: bold;"  />
+
+															                        		<group col="2" attrs="{'invisible':[('realisasi_integritas_es1','!=', True)]}">
+																								<field name="realisasi_integritas_es1_attach" attrs="{'required':[('realisasi_integritas_es1','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_integritas_es1_date" attrs="{'required':[('realisasi_integritas_es1','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+	  																					   <field name="realisasi_integritas_es2" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+	  																					   <label for="realisasi_integritas_es2"  style="font-weight: bold;"  />
+
+																							<group col="2" attrs="{'invisible':[('realisasi_integritas_es2','!=', True)]}">
+																								<field name="realisasi_integritas_es2_attach" attrs="{'required':[('realisasi_integritas_es2','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_integritas_es2_date" attrs="{'required':[('realisasi_integritas_es2','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_integritas_atasan" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_integritas_atasan"  style="font-weight: bold;" />
+																						</div>
+
+																							<field name="realisasi_integritas_es3" attrs="{'readonly':[('state','not in', ('realisasi'))]}" invisible="True" />
+															                       			<field name="realisasi_integritas_es4" attrs="{'readonly':[('state','not in', ('realisasi'))]}" invisible="True"  />
+																						</div>
+
+													                        </group>
+													                         <div style="background:#337AB7;color:#fff"  name="separator_realisasi_komitmen">
+													                        	 	<h3>Komitmen</h3>
+													                         </div>
+													                         <group col="2">
+													                         			<div>
+																						<group col="4">
+																						    <field name="realisasi_hadir_apel_pagi"
+																						    attrs="{'readonly':[('state','not in', ('realisasi'))],'required':[('state','in', ('realisasi','evaluated'))]}" />
+																							<field name="realisasi_hadir_upacara_hari_besar"
+																							attrs="{'readonly':[('state','not in', ('realisasi'))],'required':[('state','in', ('realisasi','evaluated'))]} "/>
+														                         		</group>
+																						</div>
+													                        </group>
+													                        <div style="background:#337AB7;color:#fff" name="separator_realisasi_disiplin">
+													                        	 	<h3>Disiplin</h3>
+													                         </div>
+													                         <group col="2">
+													                         			<div>
+																						<group col="4">
+																						    <field name="realisasi_hadir_hari_kerja"
+																						    attrs="{'readonly':[('state','not in', ('realisasi'))] ,'required':[('state','in', ('realisasi','evaluated'))] }" />
+															                         		<field name="realisasi_hadir_jam_kerja"
+															                         		attrs="{'readonly':[('state','not in', ('realisasi'))] ,'required':[('state','in', ('realisasi','evaluated'))]}"/>
+															                         	</group>
+																						</div>
+													                        </group>
+													                        <div style="background:#337AB7;color:#fff"  name="separator_realisasi_kerjasama">
+													                        	 	<h3>Kerjasama</h3>
+													                         </div>
+
+																			<group col="4">
+													                        	 		<div  name="form_kerjasama">
+													                        	 		<div>
+													                        	 			<field name="realisasi_kerjasama_nasional" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+													                        	 			<label for="realisasi_kerjasama_nasional"  style="font-weight: bold;"/>
+																							<group col="2" attrs="{'invisible':[('realisasi_kerjasama_nasional','!=', True)]}">
+																								<field name="realisasi_kerjasama_nasional_attach" attrs="{'required':[('realisasi_kerjasama_nasional','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kerjasama_nasional_date" attrs="{'required':[('realisasi_kerjasama_nasional','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_kerjasama_gubernur" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kerjasama_gubernur"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kerjasama_gubernur','!=', True)]}">
+																								<field name="realisasi_kerjasama_gubernur_attach" attrs="{'required':[('realisasi_kerjasama_gubernur','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kerjasama_gubernur_date" attrs="{'required':[('realisasi_kerjasama_gubernur','=',True),('state','=','realisasi')]}"/>
+																							</group>
+															                         	</div>
+																						<div>
+																							<field name="realisasi_kerjasama_kepalaopd" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kerjasama_kepalaopd"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kerjasama_kepalaopd','!=', True)]}">
+																								<field name="realisasi_kerjasama_kepalaopd_attach" attrs="{'required':[('realisasi_kerjasama_kepalaopd','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kerjasama_kepalaopd_date" attrs="{'required':[('realisasi_kerjasama_kepalaopd','=',True),('state','=','realisasi')]}"/>
+																							</group>
+															                         	</div>
+																						<div>
+																							<field name="realisasi_kerjasama_atasan" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kerjasama_atasan"  style="font-weight: bold;"/>
+
+																							<span col="2" attrs="{'invisible':[('realisasi_kerjasama_atasan','!=', True)]}">
+																								<br/>
+																							</span>
+																						</div>
+																						<div>
+														                       			    <field name="realisasi_kerjasama_rapat_nasional" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+														                       			    <label for="realisasi_kerjasama_rapat_nasional"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kerjasama_rapat_nasional','!=', True)]}">
+																								<field name="realisasi_kerjasama_rapat_nasional_attach" attrs="{'required':[('realisasi_kerjasama_rapat_nasional','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kerjasama_rapat_nasional_date" attrs="{'required':[('realisasi_kerjasama_rapat_nasional','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_kerjasama_rapat_provinsi" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kerjasama_rapat_provinsi"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kerjasama_rapat_provinsi','!=', True)]}">
+																								<field name="realisasi_kerjasama_rapat_provinsi_attach" attrs="{'required':[('realisasi_kerjasama_rapat_provinsi','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kerjasama_rapat_provinsi_date" attrs="{'required':[('realisasi_kerjasama_rapat_provinsi','=',True),('state','=','realisasi')]}"/>
+																							</group>
+															                        	</div>
+																						<div>
+																							<field name="realisasi_kerjasama_rapat_perangkat_daerah" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kerjasama_rapat_perangkat_daerah"  style="font-weight: bold;"/>
+
+																							<span col="2" attrs="{'invisible':[('realisasi_kerjasama_rapat_perangkat_daerah','!=', True)]}">
+																								<br/>
+																							</span>
+																						</div>
+																						<div>
+																							<field name="realisasi_kerjasama_rapat_atasan" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kerjasama_rapat_atasan"  style="font-weight: bold;"/>
+
+																							<span col="2" attrs="{'invisible':[('realisasi_kerjasama_rapat_atasan','!=', True)]}">
+																								<br/>
+																							</span>
+															                       		</div>
+																					</div>
+													                        </group>
+													                          <div style="background:#337AB7;color:#fff" attrs="{'invisible':[('tipe_jabatan','!=', 'struktural')]}"  >
+													                        	 	<h3>Kepemimpinan</h3>
+													                         </div>
+													                        <group col="4" attrs="{'invisible':[('tipe_jabatan','!=', 'struktural')]}" >
+													                        	 <div name="form_kepemimpinan" >
+													                        	 		<div>
+													                        	 		    <field name="realisasi_kepemimpinan_nasional" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+													                        	 		    <label for="realisasi_kepemimpinan_nasional"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kepemimpinan_nasional','!=', True)]}">
+																								<field name="realisasi_kepemimpinan_nasional_attach" attrs="{'required':[('realisasi_kepemimpinan_nasional','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kepemimpinan_nasional_date" attrs="{'required':[('realisasi_kepemimpinan_nasional','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_kepemimpinan_gubernur" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kepemimpinan_gubernur"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kepemimpinan_gubernur','!=', True)]}">
+																								<field name="realisasi_kepemimpinan_gubernur_attach" attrs="{'required':[('realisasi_kepemimpinan_gubernur','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kepemimpinan_gubernur_date" attrs="{'required':[('realisasi_kepemimpinan_gubernur','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_kepemimpinan_kepalaopd" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kepemimpinan_kepalaopd"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kepemimpinan_kepalaopd','!=', True)]}">
+																								<field name="realisasi_kepemimpinan_kepalaopd_attach" attrs="{'required':[('realisasi_kepemimpinan_kepalaopd','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kepemimpinan_kepalaopd_date" attrs="{'required':[('realisasi_kepemimpinan_kepalaopd','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_kepemimpinan_atasan" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kepemimpinan_atasan"  style="font-weight: bold;"/>
+
+																							<span col="2" attrs="{'invisible':[('realisasi_kepemimpinan_atasan','!=', True)]}">
+																								<br/>
+																							</span>
+																						</div>
+																						<div>
+														                       				<field name="realisasi_kepemimpinan_narsum_nasional" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+														                       				<label for="realisasi_kepemimpinan_narsum_nasional"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kepemimpinan_narsum_nasional','!=', True)]}">
+																								<field name="realisasi_kepemimpinan_narsum_nasional_attach" attrs="{'required':[('realisasi_kepemimpinan_narsum_nasional','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kepemimpinan_narsum_nasional_date" attrs="{'required':[('realisasi_kepemimpinan_narsum_nasional','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+											                        						<field name="realisasi_kepemimpinan_narsum_provinsi" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+											                        						<label for="realisasi_kepemimpinan_narsum_provinsi"  style="font-weight: bold;"/>
+
+																							<group col="2" attrs="{'invisible':[('realisasi_kepemimpinan_narsum_provinsi','!=', True)]}">
+																								<field name="realisasi_kepemimpinan_narsum_provinsi_attach" attrs="{'required':[('realisasi_kepemimpinan_narsum_provinsi','=',True),('state','=','realisasi')]}"/>
+																								<field name="realisasi_kepemimpinan_narsum_provinsi_date" attrs="{'required':[('realisasi_kepemimpinan_narsum_provinsi','=',True),('state','=','realisasi')]}"/>
+																							</group>
+																						</div>
+																						<div>
+																							<field name="realisasi_kepemimpinan_narsum_perangkat_daerah" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kepemimpinan_narsum_perangkat_daerah"  style="font-weight: bold;"/>
+
+																							<span col="2" attrs="{'invisible':[('realisasi_kepemimpinan_narsum_perangkat_daerah','!=', True)]}">
+																								<br/>
+																							</span>
+																						</div>
+																						<div>
+																							<field name="realisasi_kepemimpinan_narsum_unitkerja" attrs="{'readonly':[('state','not in', ('realisasi'))]}"/>
+																							<label for="realisasi_kepemimpinan_narsum_unitkerja"  style="font-weight: bold;"/>
+
+																							<span col="2" attrs="{'invisible':[('realisasi_kepemimpinan_narsum_unitkerja','!=', True)]}">
+																								<br/>
+																							</span>
+															                        	</div>
+														                        </div>
+													                        </group>
+												                      </div>
+												                   </group>
+										                        </div>
+									                   		</group> <!-- END GROUP Realiasasi   -->
+                                                            <hr/>
+                                                            <group string="Data Inisiasi Perilaku" name="inisiasi_perilaku_komitmen" >
+                                                                    <div >
+                                                                        <div  >
+                                                                            <h3>::. Data Inisiasi  </h3>
+                                                                        </div>
+                                                                        <group col="4">
+                                                                            <field name="realisasi_apel_pagi" readonly="True"/>
+                                                                            <field name="realisasi_upacara_hari_besar" readonly="True"/>
+                                                                            <field name="realisasi_jumlah_hari_kerja" readonly="True"/>
+                                                                            <field name="realisasi_jumlah_jam_kerja" readonly="True"/>
+                                                                        </group>
+                                                                    </div>
+                                                            </group>
+											  			</div><!-- END DIV Realisasi   -->
+			<!-- DIV SUGGEST -->
+
+
+			<!-- DIV APPEAL -->
+
+
+												</group> <!-- Group Kategori REalisasi & Target  -->
+											</div>  <!-- KATEGORI E-F -->
+
+									</group>
+
+								</group>
+		                    </page>
+							<page string="Informasi Tambahan">
+							<group>
+
+								<group string="Kepegawaian">
+									<field name="company_id"  readonly="True" string="OPD"/>
+
+		                            <field name="pejabat_penilai_user_id"  attrs="{'readonly':[('state','not in',['new', 'draft'])]}"/>
+		                            <field name="atasan_pejabat_penilai_user_id"  attrs="{'readonly':[('state','not in',['new', 'draft'])]}"/>
+		                            <field name="verifikatur_user_id"  attrs="{'readonly':[('state','not in',['new', 'draft'])]}"/>
+		                            <field name="currency_id" invisible="True"  readonly="True"/>
+								</group>
+							</group>
+							</page>
+							<page string="Catatan Koreksi Dan Lampiran">
+								<group>
+									<field name="is_suggest" readonly="True" />
+									<field name="is_appeal" readonly="True" />
+                	 				<field name="is_control" readonly="True"/>
+									<field name="control_count" readonly="True"/>
+								</group>
+
+							</page>
+							<page string="Detail Nilai" name="nilai" attrs="{'invisible': [('state','!=','done')]}">
+		                  		<group col="4">
+									<h2>Total : <field name="jumlah_perhitungan" /></h2>
+								</group>
+		                  		<div name="nilai_perilaku_kerja"   >
+		                  		      <group col="2">
+		  							    <!--<field name="nilai_pelayanan" />-->
+									    <!--<field name="nilai_integritas" />-->
+										<!--<field name="nilai_komitmen" />-->
+										<!--<field name="nilai_disiplin" />-->
+										<!--<field name="nilai_kerjasama" />-->
+										<!--<field name="nilai_kepemimpinan" />-->
+									  </group>
+		                  		</div>
+
+							  </page>
+		                 </notebook>
+					     <group>
+		                 <div class="oe_right">
+						 </div>
+		                 </group>
+					</sheet>
+					 <div class="oe_chatter">
+						<field name="message_ids" widget="mail_thread"/>
+					</div>
+				</form>
+			</field>
+		</record>
+
+        <record id="perilaku_kerja_bulanan_action" model="ir.actions.act_window">
+			<field name="name">Perilaku Kerja</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">perilaku.kerja</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+        	<field name="domain">[('user_id','=',uid)]</field>
+			<!--<field name="search_view_id" ref="view_perilaku_kerja_filter_custom"/>-->
+			<field name="help" type="html">
+			<p >
+			  Tekan untuk menambahkan data data perilaku kerja
+			</p>
+			</field>
+		</record>
+
+
+		<record model="ir.actions.act_window.view" id="action_perilaku_kerja_tree_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="perilaku_kerja_tree_view"/>
+			<field name="act_window_id" ref="perilaku_kerja_bulanan_action"/>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="action_perilaku_kerja_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="perilaku_kerja_form_view"/>
+			<field name="act_window_id" ref="perilaku_kerja_bulanan_action"/>
+		</record>
+
+		<record id="penilaian_perilaku_kerja_bulanan_action" model="ir.actions.act_window">
+			<field name="name">Penilaian Perilaku Kerja</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">perilaku.kerja</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+        	<field name="domain">[('pejabat_penilai_user_id','=',uid),('state','=','propose')]</field>
+			<!--<field name="search_view_id" ref="view_perilaku_kerja_filter_custom"/>-->
+			<field name="help" type="html">
+			<p >
+			  Tekan untuk menambahkan data data perilaku kerja
+			</p>
+			</field>
+		</record>
+
+
+		<record model="ir.actions.act_window.view" id="action_penilaian_perilaku_kerja_tree_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="perilaku_kerja_tree_view"/>
+			<field name="act_window_id" ref="penilaian_perilaku_kerja_bulanan_action"/>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="action_penilaian_perilaku_kerja_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="perilaku_kerja_form_view"/>
+			<field name="act_window_id" ref="penilaian_perilaku_kerja_bulanan_action"/>
+		</record>
+
+		<record id="verifikasi_perilaku_kerja_bulanan_action" model="ir.actions.act_window">
+			<field name="name">Verifikasi Perilaku Kerja</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">perilaku.kerja</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+        	<field name="domain">[('verifikatur_user_id','=',uid),('state','=','evaluated')]</field>
+			<!--<field name="search_view_id" ref="view_perilaku_kerja_filter_custom"/>-->
+			<field name="help" type="html">
+			<p >
+			  Tekan untuk menambahkan data data perilaku kerja
+			</p>
+			</field>
+		</record>
+
+		<record id="verifikatur_perilaku_kerja_bulanan_action" model="ir.actions.act_window">
+			<field name="name">Verifikasi Perilaku Kerja</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">perilaku.kerja</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+        	<field name="domain">[('verifikatur_user_id','=',uid)]</field>
+			<!--<field name="search_view_id" ref="view_perilaku_kerja_filter_custom"/>-->
+			<field name="help" type="html">
+			<p >
+			  Tekan untuk menambahkan data data perilaku kerja
+			</p>
+			</field>
+		</record>
+
+
+	<!-- select all -->
+	<record id="action_perilaku_kerja_massive_verify_view" model="ir.ui.view">
+            <field name="name">perilaku.kerja.massive.form</field>
+            <field name="model">perilaku.kerja.massive</field>
+            <field name="arch" type="xml">
+                <form string="Verifikasi Semua Kegiatan" version="7.0">
+                    <p class="oe_grey">
+                        Proses massive ini akan memproses semua kegiatan.
+                    	Semua kegiatan diverifikasi dan proses penilaian prestasi kerja pegawai selesai.
+                    	Yakinkan semua data yang dipilih sudah benar.
+                    </p>
+
+                    <footer>
+                        <button string="Verifikasi Kegiatan" name="verifikasi_semua_kegiatan" type="object" default_focus="1" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+	<act_window id="action_perilaku_kerja_massive_verify"
+            multi="True"
+            key2="client_action_multi" name="Verifikasi Kegiatan"
+            res_model="perilaku.kerja.massive" src_model="perilaku.kerja" groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+            view_mode="form" target="new" view_type="form" />
+
+
+</odoo>

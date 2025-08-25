@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record model="ir.ui.view" id="laporan_rekapitulasi_skp_bulanan_wizard">
+            <field name="name">laporan.rekapitulasi.skp.bulanan.wizard</field>
+            <field name="model">laporan.rekapitulasi.skp.bulanan</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Rekapitulasi SKP Bulanan">
+					<group>
+						<field name="periode_tahun" class="oe_inline"/>
+                        <field name="periode_bulan" widget="selection"/>
+                        <field name="company_id" widget="selection"/>
+                    </group>
+                    <footer>
+                    <div>
+                        <button type="object" name="print_report" string="Simpan Laporan Rekapitulasi SKP Bulanan"/>
+                          or
+                        <button special="cancel" string="Cancel" class="oe_link"/>
+                    </div>
+                    </footer>
+                </form>
+            </field>
+		</record>
+
+        <record model="ir.actions.act_window" id="laporan_rekapitulasi_skp_bulanan_action">
+            <field name="name">Rekapitulasi SKP Bulanan</field>
+            <field name="res_model">laporan.rekapitulasi.skp.bulanan</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="laporan_rekapitulasi_skp_bulanan_wizard"/>
+        </record>
+
+		<!-- Definisi Report -->
+		<report
+            id="laporan_rekapitulasi_skp_bulanan"
+            string="Laporan Rekapitulasi SKP Bulanan"
+            model="rekapitulasi.skp"
+            report_type="qweb-pdf"
+            file="laporan_rekapitulasi_skp_bulanan.template_laporan"
+            name="laporan_rekapitulasi_skp_bulanan.template_laporan"
+		/>
+    </data>
+</odoo>

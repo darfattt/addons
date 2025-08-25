@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <menuitem id="lampiran_target_kinerja_menu"
+              name="Form Target SKP"
+              parent="kinerja_skp.laporan_prestasi_kerja_sub_menu_root"
+              sequence="1"
+              action="laporan_lampiran_target_kinerja_action"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai,kinerja_skp.group_prestasi_kerja_verifikatur"
+
+              />
+</odoo>

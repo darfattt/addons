@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="data_pegawai_tugas_tambahan_dan_kreatifitas_form_view" model="ir.ui.view">
+		<field name="name">data.pegawai.tugas.tambahan.dan.kreatifitas.form</field>
+		<field name="model">res.partner</field>
+		<field name="inherit_id" ref="kinerja_skp.data_pegawai_kinerja_form_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="//button[@name='generate_perilaku_kerja']" position="after">
+				<button name="generate_tugas_tambahan_dan_kreatifitas"
+								type="object"
+								class="oe_stat_button"
+								icon="fa-bullseye"
+				 		 help="Fungsi ini akan membuat tugas tambahan dan kreatifitas pegawai selama 1 tahun" >
+								<field name="jumlah_tugas_tambahan_dan_kreatifitas" widget="statinfo" />
+							</button>
+
+			</xpath>
+		</field>
+	</record>
+</odoo>

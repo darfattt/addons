@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>	
+		<!-- ========================================= Realisasi tambahan Tree =============================================== -->
+
+		<record id="view_menu_realisasi_yearly_tambahan_tree" model="ir.ui.view">
+            <field name="name">project.tambahan.yearly.tree</field>
+            <field name="model">project.tambahan.yearly</field>
+            <field name="arch" type="xml">
+                <tree  string="Realisasi Tugas Tambahan"  colors="grey:state in ('done','closed','cancelled');blue:state in ('rejected_bkd','rejected_manager');brown:state == 'propose';orange:state == 'appeal';green:state == 'realisasi';">
+					<field name="name"/>
+            		<field name="target_period_year"/>   
+					<field name="nilai_sementara"/>
+            		<field name="nilai_akhir" 
+							attrs="{'invisible': [('state','!=','done')]}"/>
+                    <field name="user_id"/>
+				    <field name="company_id" groups="df_project.group_project_evaluated_bkd" />
+					<field name="state"/>
+                    <field name="currency_id" invisible="True"/>
+            		<field name="user_id_atasan" invisible="True"/>
+            		<field name="user_id_banding" invisible="True"/>
+            		
+                </tree>
+            </field>
+        </record>
+        <!-- =========================================  Realisasi Form =============================================== -->
+ 		 <record id="view_menu_realisasi_yearly_tambahan_form" model="ir.ui.view">
+            <field name="name">project.tambahan.yearly.form</field>
+            <field name="model">project.tambahan.yearly</field>
+            <field name="arch" type="xml">
+                <form create="false" delete="false"  string="Realisasi Tahunan"  version="7.0" >
+               		<header> 
+					
+
+					<field name="state" widget="statusbar"  readonly="1" statusbar_visible="realisasi,propose,appeal,evaluated,done"/>
+					</header>
+	                <sheet string="Realisasi Tambahan Dan Tugas Tambahan">
+	                	<group>
+	                	<div class="oe_right"> 
+							<button name="action_realisasi" type="object"  string="Realisasi Siap Diisikan"   
+		                        	groups="df_project.group_project_user"   attrs="{'invisible':[('state','!=', 'draft')]}"  />
+							<button name="action_propose" type="object" string="Ajukan Ke Atasan" confirm="Apakah Anda Yakin Sudah Mengisi Kegiatan Dengan Benar ?"
+		                        	groups="df_project.group_project_user"   attrs="{'invisible':[('state','!=', 'realisasi')]}"   />
+							<button name="action_appeal" type="object" string="Ajukan Banding" help="Jika Mengajukan Banding, Berati anda tetap ingin menajukan Realisasi yang diinput, dan Menolak yang diusulkan oleh atasan"
+		                        groups="df_project.group_project_user"  attrs="{'invisible':[('state','!=', 'rejected_manager')]}" /> 
+		                      <button name="action_dont_appeal" string="Koreksi Atasan Diterima" type="object" help="Jika Menerima Usulan, Berati menyetujui apa yang diusulkan oleh atasan. Maka Kegiatan ini akan langsung diverifikasi"
+		                        groups="df_project.group_project_user"  attrs="{'invisible':[('state','!=', 'rejected_manager')]}" /> 
+							
+							<button name="action_evaluated" type="object" string="Ajukan Ke BKD"  confirm="Apakah Anda Yakin Data Sudah Sesuai Dan Siap Di Laporkan ?"
+		                        groups="df_project.group_project_manager"  attrs="{'invisible':[('state','!=', 'propose')]}"  />
+							<button name="action_propose_rejected_tambahan_kreatifitas_popup" type="object" string="Tolak Pengajuan"  
+		                        	groups="df_project.group_project_manager"  attrs="{'invisible':[('state','!=', 'propose')]}"  />
+							
+							<button name="action_verificate_revision" string="Ajukan Koreksi Hasil Verifikasi" type="object" help="Proses ini diharuskan untuk mengkoreksi hasil realisasi"
+		                        groups="df_project.group_project_manager"   attrs="{'invisible':[('state','!=', 'rejected_bkd')]}"  />
+		                   
+							
+							 <button name="action_appeal_approve" type="object" string="Banding Diterima" help="Jika proses Banding diterima, maka realisasi yang diisi oleh pegawai akan dijadikan bahan verifikasi"
+		                        groups="df_project.group_project_appeal"  attrs="{'invisible':[('state','!=', 'appeal')]}"   />
+		                      <button name="action_appeal_rejected_tambahan_kreatifitas_popup" type="object" string="Banding Ditolak" help="Jika proses Banding Ditolak, maka harus ditambahkan usulan untuk pertimbangan penilaian saat verifikasi"
+		                        groups="df_project.group_project_appeal"  attrs="{'invisible':[('state','!=', 'appeal')]}"  />
+		
+							<button name="action_done" type="object" string="Selesai" 
+		                        groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state','!=', 'evaluated')]}"  />  
+							<button name="action_work_rejected" string="Tolak" type="object"
+		                        groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state','!=', 'evaluated')]}"   />
+							<button name="do_recalculate_poin" string="Hitung Ulang" type="object" 
+		                        groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state','!=', 'done')]}"   />
+						</div>
+						</group>
+	                	<div class="oe_title"> 
+							<label for="name" class="oe_edit_only" string="Nama Kegiatan"/>
+							<h1>
+								<field name="name" placeholder="Isi Nama Kegiatan Disini...."  required="True"  attrs="{'readonly':[('state','not in', ('draft','realisasi'))]}" />
+							</h1>
+							<field name="code" placeholder="Isi Kode Kegiatan Jika Ada..." readonly="True"/>
+						</div>
+						
+						<div class="oe_right">
+									<label for="user_id" class="oe_edit_only" string="Penanggung Jawab :"/>
+							<h3> 
+									<field name="user_id" string="Penanggung Jawab" readonly="True"/> 
+							</h3>	
+						</div>
+						<group col="2" attrs="{'invisible':[('state','not in',('done'))]}"   style="background:#244646;color:#ebf4a3">
+		                	 <div class="oe_left">
+								<h3> Nilai : </h3>
+		                	 </div>
+		                	 <div class="oe_right">
+							 		<h3> <field name="nilai_akhir" attrs="{'invisible':[('state','not in',('done'))]}" /></h3>	
+							 </div>
+						</group >
+						
+	                    <group col="2">
+	                        
+							<field name="target_period_year" attrs="{'readonly':[('state','not in', ('draft','realisasi'))]}"/>
+	                		<field name='notes'/>
+						</group>
+						
+					<notebook> 
+							  
+							<page string="Tambahan" name="realisasi_tambahan" >
+								<group >
+									<group col="2">
+										<!-- ==== UNTUK PERILAKU DAN TAMBAHAN ==== -->                        
+											<div > 
+												 <group col="3">
+				                            		<div >
+														<group string='Realisasi'  attrs="{'invisible': [('state','in',('draft'))]}" >
+															<div name="tambahan_realisasi"   >
+								                        		 <div style="background:#19bb9b" >
+															     	<h3>Tugas Tambahan</h3>
+															     </div>	
+																 <group col="2">
+											                         		<field name="realisasi_tugas_tambahan"
+											                         		 attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'required':[('state','in', ('realisasi','evaluated'))] }"/>
+											                         		<field name="realisasi_uraian_tugas_tambahan" attrs="{'readonly':[('state','!=', 'realisasi')]}"/> 
+								                        		</group>
+								                        		 <div  >
+															     	<h4>Ruang Lingkup Tugas Tambahan :</h4>
+															     </div>	
+								                        		<group col="2">
+																		    <field name="realisasi_rl_opd_tugas_tambahan" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+											                         		<field name="realisasi_rl_gubernur_tugas_tambahan" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/> 
+																			<field name="realisasi_rl_presiden_tugas_tambahan" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+																</group>
+																<group col="2">
+																			<field name="realisasi_attach_tugas_tambahan" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+																</group>
+								                        		 <div style="background:#19bb9b" >
+															     	<h3>Kreatifitas</h3>
+																 </div>	
+																 <group col="2">
+											                         		
+																			<field name="realisasi_nilai_kreatifitas"   
+																			  	attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))],'required':[('state','in', ('realisasi','evaluated'))] }"  />       
+																			<field name="realisasi_uraian_kreatifitas" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/> 
+																			<field name="realisasi_tupoksi_kreatifitas" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+																</group>
+																<div  >
+															     	<h4>Ruang Lingkup Kreatifitas : </h4>
+															     </div>
+								                        		<group col="2">
+																		    <field name="realisasi_rl_opd_kreatifitas" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+											                         		<field name="realisasi_rl_gubernur_kreatifitas" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/> 
+																			<field name="realisasi_rl_presiden_kreatifitas" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+																</group>
+																<group col="2">
+																			<field name="realisasi_attach_kreatifitas" attrs="{'readonly':[('state','not in', ('realisasi','evaluated'))]}"/>
+																</group>
+							                    			</div>
+							                    		</group> <!-- END GROUP Realiasasi   -->  
+											  		</div><!-- END DIV Realisasi   -->
+			<!-- DIV SUGGEST -->	
+			
+														<div attrs="{'invisible': [('is_suggest','=',False)]}">
+															<group string='Usulan Atasan' attrs="{'invisible': [('is_suggest','=',False)]}"  >
+																<div name="tambahan_suggest"   >
+																	<div style="background:#19bb9b" >
+															                        	<h3>Tugas Tambahan</h3>
+															        </div>
+																        <group col="2">
+												                         		<field name="suggest_tugas_tambahan" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))],'required':[('is_suggest','=',True)]}"/>       
+												                         		<field name="suggest_uraian_tugas_tambahan" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+										                        		</group>
+										                        		<div  >
+															     			<h4>Ruang Lingkup Tugas Tambahan :</h4>
+															     		</div>	
+										                        		<group col="2">
+																				    <field name="suggest_rl_opd_tugas_tambahan" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+													                         		<field name="suggest_rl_gubernur_tugas_tambahan" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+																					<field name="suggest_rl_presiden_tugas_tambahan" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+																		</group>
+																		
+									                        		 <div style="background:#19bb9b" >
+																     	<h3>Kreatifitas</h3>
+																	 </div>	
+																		 <group col="2">
+													                         		
+																					<field name="suggest_nilai_kreatifitas" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))],'required':[('is_suggest','=',True)]}"/>             
+																					<field name="suggest_uraian_kreatifitas" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+																					<field name="suggest_tupoksi_kreatifitas" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+																		</group>
+																		<div  >
+															     			<h4>Ruang Lingkup Kreatifitas : </h4>
+															     		</div>
+										                        		<group col="2">
+																				    <field name="suggest_rl_opd_kreatifitas" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+													                         		<field name="suggest_rl_gubernur_kreatifitas" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+																					<field name="suggest_rl_presiden_kreatifitas" attrs="{'readonly':[('state','not in', ('propose','rejected_bkd'))]}"/>       
+																		</group>
+																</div>
+											            	</group> <!-- END GROUP Ajukan   -->  
+											  			</div><!-- END DIV Ajukan   -->		
+			<!-- DIV APPEAL -->	
+														<div attrs="{'invisible': [('is_appeal','=',False)]}">
+															<group string='Banding' attrs="{'invisible': [('is_appeal','=',False)]}"  >	
+																   <div name="tambahan_appeal"  >
+																	     <div style="background:#19bb9b" >
+																	     	<h3>Tugas Tambahan</h3>
+																	     </div>	
+																		 <group col="2">
+													                         		<field name="appeal_tugas_tambahan" attrs="{'readonly':[('state','!=', 'appeal')],'required':[('is_appeal','=',True)]}"/>
+													                         		<field name="appeal_uraian_tugas_tambahan" attrs="{'readonly':[('state','!=', 'appeal')]}"/> 
+										                        		</group>
+										                        		<div  >
+															     			<h4>Ruang Lingkup Tugas Tambahan :</h4>
+															     		</div>
+										                        		<group col="2">
+																				    <field name="appeal_rl_opd_tugas_tambahan" attrs="{'readonly':[('state','!=', 'appeal')]}"/>
+													                         		<field name="appeal_rl_gubernur_tugas_tambahan" attrs="{'readonly':[('state','!=', 'appeal')]}"/> 
+																					<field name="appeal_rl_presiden_tugas_tambahan" attrs="{'readonly':[('state','!=', 'appeal')]}"/>
+																		</group>
+																		
+										                        		 <div style="background:#19bb9b" >
+																	     	<h3>Kreatifitas</h3>
+																		 </div>	
+																		 <group col="2">
+													                         		
+																					<field name="appeal_nilai_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')],'required':[('is_appeal','=',True)]}"/>       
+																					<field name="appeal_uraian_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')]}"/> 
+																					<field name="appeal_tupoksi_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')]}"/>
+																		</group>
+																		<div  >
+															     			<h4>Ruang Lingkup Kreatifitas : </h4>
+															     		</div>
+										                        		<group col="2">
+																				    <field name="appeal_rl_opd_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')]}"/>
+													                         		<field name="appeal_rl_gubernur_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')]}"/> 
+																					<field name="appeal_rl_presiden_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')]}"/>
+																		</group>
+																		<group col="2">
+																					<field name="appeal_attach_kreatifitas" attrs="{'readonly':[('state','!=', 'appeal')]}"/>
+																		</group>
+													                       
+											                    </div>
+															</group> <!-- END GROUP BKD   -->  
+											  			</div><!-- END DIV BKD   -->		
+															
+												</group> <!-- Group Kategori REalisasi & Target  -->	
+											</div>  <!-- KATEGORI E-F -->    
+			                	 				
+									</group>								     										
+								
+								</group>
+								<group>
+								<div class="oe_right"> 
+							<button name="action_realisasi" type="object"  string="Realisasi Siap Diisikan"    
+		                        	groups="df_project.group_project_user"   attrs="{'invisible':[('state','!=', 'draft')]}"  />
+							<button name="action_propose" type="object" string="Ajukan Ke Atasan" confirm="Apakah Anda Yakin Sudah Mengisi Kegiatan Dengan Benar ?"
+		                        	groups="df_project.group_project_user"  attrs="{'invisible':[('state','!=', 'realisasi')]}"   />
+							<button name="action_appeal" type="object" string="Ajukan Banding" help="Jika Mengajukan Banding, Berati anda tetap ingin menajukan Realisasi yang diinput, dan Menolak yang diusulkan oleh atasan"
+		                        groups="df_project.group_project_user"  attrs="{'invisible':[('state','!=', 'rejected_manager')]}" />
+		                      <button name="action_dont_appeal" string="Koreksi Atasan Diterima" type="object" help="Jika Menerima Usulan, Berati menyetujui apa yang diusulkan oleh atasan. Maka Kegiatan ini akan langsung diverifikasi"
+		                        groups="df_project.group_project_user"  attrs="{'invisible':[('state','!=', 'rejected_manager')]}" /> 
+							
+							<button name="action_evaluated" type="object" string="Ajukan Ke BKD"  confirm="Apakah Anda Yakin Data Sudah Sesuai Dan Siap Di Laporkan ?"
+		                        groups="df_project.group_project_manager"  attrs="{'invisible':[('state','!=', 'propose')]}"  /> 
+							<button name="action_propose_rejected_tambahan_kreatifitas_popup" type="object" string="Tolak Pengajuan"  
+		                        	groups="df_project.group_project_manager"  attrs="{'invisible':[('state','!=', 'propose')]}"  />
+							
+							<button name="action_verificate_revision" string="Ajukan Koreksi Hasil Verifikasi" type="object" help="Proses ini diharuskan untuk mengkoreksi hasil realisasi"
+		                        groups="df_project.group_project_manager"   attrs="{'invisible':[('state','!=', 'rejected_bkd')]}"  />
+		                   
+							
+							 <button name="action_appeal_approve" type="object" string="Banding Diterima" help="Jika proses Banding diterima, maka realisasi yang diisi oleh pegawai akan dijadikan bahan verifikasi"
+		                        groups="df_project.group_project_appeal"  attrs="{'invisible':[('state','!=', 'appeal')]}"   />
+		                      <button name="action_appeal_rejected_tambahan_kreatifitas_popup" type="object" string="Banding Ditolak" help="Jika proses Banding Ditolak, maka harus ditambahkan usulan untuk pertimbangan penilaian saat verifikasi"
+		                        groups="df_project.group_project_appeal"  attrs="{'invisible':[('state','!=', 'appeal')]}"  />
+		
+							<button name="action_done" type="object" string="Selesai" 
+		                        groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state','!=', 'evaluated')]}"  />  
+							<button name="action_work_rejected" string="Tolak" type="object"
+		                        groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state','!=', 'evaluated')]}"   />
+							<button name="do_recalculate_poin" string="Hitung Ulang" type="object" 
+		                        groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state','!=', 'done')]}"   />
+						</div>
+						</group>
+		                    </page>
+		                    
+							<page string="Informasi Tambahan">
+							<group>
+								
+								<group string="Kepegawaian">
+									<field name="company_id"  readonly="True" string="OPD"/>   
+									
+		                            <field name="user_id_atasan"  readonly="True"/>
+		                            <field name="user_id_banding"  readonly="True"/>
+		                            <field name="user_id_bkd"  readonly="True"/>
+		                            <field name="currency_id"  invisible="True"/>
+								</group>
+							</group>						
+							</page>
+							<page string="Catatan Koreksi Dan Lampiran">
+								<group>
+									<field name="is_suggest" readonly="True" />
+									<field name="notes_atasan"/>
+									<field name="is_appeal" readonly="True" />
+                	 				<field name="notes_atasan_banding"/>
+                	 				<field name="is_control" readonly="True"/>  
+									<field name="notes_bkd"/>
+									<field name="control_count" readonly="True"/>
+								</group>
+							
+							</page>
+							<page string="Detail Nilai" name="nilai" attrs="{'invisible': [('state','!=','done')]}">
+		                  		<group col="4">   
+									<h2>Total : <field name="jumlah_perhitungan" /></h2>
+								</group>
+							  </page>    
+		                 </notebook>
+		                 
+	                </sheet>                    
+					 <div class="oe_chatter">
+	                        <field name="message_ids" widget="mail_thread"/>
+	                 </div>
+                </form>
+            </field>
+        </record>
+        <!-- ========================================= fILTER ========================================= -->
+        <record id="open_view_realisasi_yearly_tambahan_kreatifitas_all_filter" model="ir.ui.view">
+            <field name="name">project.tambahan.yearly.select</field>
+            <field name="model">project.tambahan.yearly</field>
+            <field name="arch" type="xml">
+                <search string="Cari Kegiatan">
+                    <field name="name" string="Nama Kegiatan"/>
+                    <field name="user_id" string="Pegawai Yang dinilai" />
+                    <field name="company_id" string="OPD" />
+                    
+                    <field name="target_period_year" string="Tahun" />
+                    <separator/>
+                    
+                    <filter icon="gtk-media-pause" string="Draft" 
+                    		name="Draft" domain="[('state', '=','draft')]" help="Draft Realisasi"/>
+                    <filter icon="terp-check" string="Realisasi" 
+                    		name="realisasi" domain="[('state', '=','realisasi')]" help="Pengisian Realisasi "/>
+                    <filter icon="terp-check" string="Penilaian" 
+                    		name="propose" domain="[('state', '=','propose')]" help="Realisasi Yang Sudah Diajukan "/>
+                    <filter icon="terp-check" string="Banding" 
+                    		name="appeal" domain="[('state', '=','appeal')]" help="Realisasi Yang Diajukan Banding"/>
+					<filter icon="terp-check" string="Verifikasi BKD" 
+							name="new" domain="[('state', '=','evaluated')]" help="Realisasi Yang Sedang Di Verifikasi "/>
+                    <filter icon="terp-check" string="Selesai" 
+                    		name="done" domain="[('state', '=','done')]" help="Realisasi Yang Sudah Dinilai"/>
+                    <separator/>
+                    
+                    <group expand="0" string="Group By...">
+                        <filter string="OPD" name="" icon="terp-partner" domain="[]" context="{'group_by':'company_id'}"/>
+                        <filter string="Status" name="" icon="terp-partner" domain="[]" context="{'group_by':'state'}"/>
+                        <filter string="Tahunan" name="" icon="terp-partner" domain="[]" context="{'group_by':'target_period_year'}"/>
+                        <filter string="Pegawai Yang Dinilai" name="user_id" help="target_period_year" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id'}"/>
+                        <filter string="Pejabat Penilai" name="user_id_atasan" help="target_period_year" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id_atasan'}"/>
+                        <filter string="Atasan Pejabat Penilai" name="user_id_banding" help="target_period_year" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id_banding'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+		<!-- ========================================= Realisasi Perilaku Menu =============================================== -->
+		 <record model="ir.actions.act_window" id="action_menu_realisasi_yearly_tambahan">
+            <field name="name">Tugas Tambahan Dan Kreatifitas Tahunan</field>
+            <field name="res_model">project.tambahan.yearly</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id','=',uid)]</field>
+            <field name="search_view_id" ref="open_view_realisasi_yearly_tambahan_kreatifitas_all_filter"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Data Kosong 
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_menu_realisasi_yearly_tambahan_tree_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_tree"/>
+			
+			<field name="act_window_id" ref="action_menu_realisasi_yearly_tambahan"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="action_menu_realisasi_yearly_tambahan_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_form"/>
+			<field name="act_window_id" ref="action_menu_realisasi_yearly_tambahan"/>
+		</record>
+		
+<menuitem action="action_menu_realisasi_yearly_tambahan" id="menu_realisasi_yearly_tambahan"  
+name="Tgs Tambahan, Kreatifitas Tahunan"  parent="df_project.menu_realisasi_tambahan_parent" sequence="3" groups="df_project.group_project_user"/>
+
+		<record model="ir.actions.act_window" id="action_menu_realisasi_tambahan_atasan">
+            <field name="name">Penilaian Tambahan</field>
+            <field name="res_model">project.tambahan.yearly</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id_atasan','=',uid),('state','in',('propose','rejected_bkd'))]</field>
+            <field name="search_view_id" ref="open_view_realisasi_yearly_tambahan_kreatifitas_all_filter"/>
+            <field name="help" type="html">
+              <p >
+                Menu ini khusus untuk atasan, dan menampilkan kegiatan Tambahan,Tugas Tambahan, Dan Kreatifitas yang harus di periksa.
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="tree_view_menu_realisasi_tambahan_atasan">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_tree"/>
+			<field name="act_window_id" ref="action_menu_realisasi_tambahan_atasan"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="form_view_menu_realisasi_tambahan_atasan">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_form"/>
+			<field name="act_window_id" ref="action_menu_realisasi_tambahan_atasan"/>
+		</record>
+		
+		<record model="ir.actions.act_window" id="action_menu_realisasi_tambahan_banding">
+            <field name="name">Penilaian Banding Tugas Tambahan Dan Kreatifitas Tahunan </field>
+            <field name="res_model">project.tambahan.yearly</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id_banding','=',uid),('state','=','appeal')]</field>
+            <field name="search_view_id" ref="open_view_realisasi_yearly_tambahan_kreatifitas_all_filter"/>
+			<field name="help" type="html">
+              <p >
+                Menu ini khusus untuk atasan banding dan menampilkan realisasi yang sedang pengajuan banding
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="tree_view_menu_realisasi_tambahan_banding">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_tree"/>
+			<field name="act_window_id" ref="action_menu_realisasi_tambahan_banding"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="form_view_menu_realisasi_tambahan_banding">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_form"/>
+			<field name="act_window_id" ref="action_menu_realisasi_tambahan_banding"/>
+		</record>
+		
+		<record model="ir.actions.act_window" id="action_menu_realisasi_tambahan_bkd">
+            <field name="name">Verifikasi Tambahan</field>
+            <field name="res_model">project.tambahan.yearly</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id_bkd','=',uid),('state','=','evaluated')]</field>
+            <field name="search_view_id" ref="open_view_realisasi_yearly_tambahan_kreatifitas_all_filter"/>
+			<field name="help" type="html">
+              <p >
+                Menu khusus untuk tim verifikatur, dan menampilkan kegiatan yang harus di verifikasi.
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="tree_view_menu_realisasi_tambahan_bkd">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_tree"/>
+			<field name="act_window_id" ref="action_menu_realisasi_tambahan_bkd"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="form_view_menu_realisasi_tambahan_bkd">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_form"/>
+			<field name="act_window_id" ref="action_menu_realisasi_tambahan_bkd"/>
+		</record>
+		
+		<record model="ir.actions.act_window" id="action_menu_done_realisasi_tambahan_bkd">
+            <field name="name">Realisasi Tambahan Selesai</field>
+            <field name="res_model">project.tambahan.yearly</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id_bkd','=',uid),('state','=','done')]</field>
+            <field name="search_view_id" ref="open_view_realisasi_yearly_tambahan_kreatifitas_all_filter"/>
+            <field name="help" type="html">
+              <p >
+                Menu khusus untuk tim verifikatur, dan menampilkan kegiatan yang harus di verifikasi.
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="tree_view_menu_done_realisasi_tambahan_bkd">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_tree"/>
+			<field name="act_window_id" ref="action_menu_done_realisasi_tambahan_bkd"/>
+		</record>
+        <record model="ir.actions.act_window.view" id="form_view_menu_done_realisasi_tambahan_bkd">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_menu_realisasi_yearly_tambahan_form"/>
+			<field name="act_window_id" ref="action_menu_done_realisasi_tambahan_bkd"/>
+		</record>
+		
+		
+		<menuitem action="action_menu_realisasi_tambahan_atasan" id="menu_realisasi_tambahan_atasan"  
+		name="Tgs Tambahan, Kreatifitas Tahunan" parent="df_project.menu_penilaian_prestasi_atasan" sequence="3" groups="df_project.group_project_manager"/>
+		<menuitem action="action_menu_realisasi_tambahan_banding" id="menu_realisasi_tambahan_banding" 
+		name="Tgs Tambahan, Kreatifitas Tahunan"  parent="df_project.menu_penilaian_prestasi_banding" sequence="2" groups="df_project.group_project_appeal"/>
+		<menuitem action="action_menu_realisasi_tambahan_bkd" id="menu_realisasi_tambahan_bkd" 
+		name="Verifikasi Tgs Tambahan, Kreatifitas Tahunan " parent="df_project.menu_penilaian_prestasi_verifikatur" sequence="8" groups="df_project.group_project_evaluated_bkd"/>		
+		<menuitem action="action_menu_done_realisasi_tambahan_bkd" id="menu_done_realisasi_tambahan_bkd"  
+		name="Tgs Tambahan, Kreatifitas Tahunan Selesai" parent="df_project.menu_penilaian_prestasi_verifikatur" sequence="12" groups="df_project.group_project_evaluated_bkd"/>
+		
+		
+
+	</data>
+</openerp>

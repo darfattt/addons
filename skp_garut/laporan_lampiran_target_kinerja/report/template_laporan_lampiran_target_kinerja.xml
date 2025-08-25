@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="template_laporan"> <!--_lampiran_target_kinerja-->
+            <t t-call="report.html_container">
+                <div class="page">
+                    <link rel='stylesheet' href='/laporan_lampiran_target_kinerja/static/src/css/report.css' />
+                    <!--<t t-foreach="docs" t-as="o">-->
+                    <t t-set="partner_obj" t-value="get_partner_obj(data)"/>
+                    <div class="text_center">
+                        <h4>FORMULIR SASARAN KERJA</h4>
+                        <h4>PEGAWAI NEGERI SIPIL</h4>
+                    </div>
+                    <br/><br/>
+
+                    <table class="content_summary">
+                        <tr>
+                            <td class="atribut_peg_no">NO</td>
+                            <td colspan="2" class="atribut_peg_data"> I. PEJABAT PENILAI </td>
+                            <td class="atribut_peg_no">NO</td>
+                            <td colspan="2" class="atribut_peg_data"> II. PEGAWAI NEGERI SIPIL YANG DINILAI </td>
+                        </tr>
+                        <tr>
+                            <td class="text_center">1</td>
+                            <td class="atribut_peg">Nama</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nama_lengkap or ''"/> </td>
+                            <td class="text_center">1</td>
+                            <td class="atribut_peg">Nama</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.nama_lengkap or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>N I P</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nip or ''"/>   </td>
+                            <td>2</td>
+                            <td>N I P</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.nip or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td> Pangkat/Gol. Ruang</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.golongan_id and partner_obj.pejabat_penilai_partner_id.golongan_id.name or ''"/></td>
+                            <td>3</td>
+                            <td> Pangkat/Gol. Ruang</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.golongan_id and partner_obj.golongan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Jabatan</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.jabatan_id and partner_obj.pejabat_penilai_partner_id.jabatan_id.name or ''"/> </td>
+                            <td>4</td>
+                            <td>Jabatan</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.jabatan_id and partner_obj.jabatan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Unit Kerja</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.unit_kerja_id and partner_obj.pejabat_penilai_partner_id.unit_kerja_id.name or ''"/> </td>
+                            <td>5</td>
+                            <td>Unit Kerja</td>
+                            <td class="atribut_peg_data">  <span t-esc="partner_obj.unit_kerja_id and partner_obj.unit_kerja_id.name or ''"/></td>
+                        </tr>
+                    </table>
+
+                    <br/>
+                    <table class="content_target">
+                        <thead>
+                        <tr>
+                            <th rowspan="2">NO</th>
+                            <th rowspan="2"> III. KEGIATAN TUGAS POKOK JABATAN </th>
+                            <th rowspan="2">ANGKA KREDIT</th>
+                            <th colspan="4"> TARGET </th>
+                        </tr>
+                        <tr>
+                            <th>KUANT/ OUTPUT</th>
+                            <th>KUAL/ MUTU</th>
+                            <th>WAKTU</th>
+                            <th>BIAYA</th>
+                        </tr>
+                        </thead>
+
+                        <t t-set="targat_idx" t-value="1"/>
+                        <t t-foreach="get_kinerja_skp_tahunan_obj(data)" t-as="target">
+                            <tr>
+                                <td class="text_center"> <span t-esc="targat_idx"/></td>
+                                <td> <span t-esc="target.name"/></td>
+                                <td class="atribut_ak"> <span t-esc="target.target_angka_kredit and '%.2f'%target.target_angka_kredit or '-'"/></td>
+                                <!--and formatLang(target.target_angka_kredit) -->
+                                <td class="atribut_ko"> <span t-esc="format_integer(target.target_jumlah_kuantitas_output) or '-'"/> <span t-esc="target.target_satuan_kuantitas_output and target.target_satuan_kuantitas_output.name  or ''"/></td>
+                                <td class="atribut_kw"> <span t-esc="format_integer(target.target_kualitas)  or '-'"/></td>
+                                <td class="atribut_wkt"> <span t-esc="target.target_waktu or '-'"/></td>
+                                <td class="atribut_biaya"> <span t-esc="target.target_biaya and '%.2f'%target.target_biaya or '-'"/></td>
+                                <!--and formatLang(target.target_biaya) -->
+                            </tr>
+                            <!-- copas disini -->
+                            <t t-set="targat_idx" t-value="targat_idx+1"/>
+                        </t> <!--end for-->
+                    </table>
+                    <br/><br/><br/>
+
+                    <table class="header_table">
+                        <tr>
+                            <td width="50%">	</td>
+                            <td width="50%"> <span t-esc="data['form']['lokasi'] or ''"/> , <span t-esc="data and format_date(data['form']['tanggal_pembuatan_target']) or ''"/> </td>
+                        </tr>
+                        <tr>
+                            <td width="50%"> Pejabat Penilai </td>
+                            <td width="50%"> Pegawai Yang Dinilai </td>
+                        </tr>
+                        <tr>
+                            <td width="50%" height="80px"></td>
+                            <td width="50%"> </td>
+                        </tr>
+                        <tr>
+                            <td width="50%"> ( <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nama_lengkap or ''"/> )	</td>
+                            <td width="50%"> ( <span t-esc="partner_obj.nama_lengkap or ''"/>  )</td>
+                        </tr>
+                        <tr>
+                            <td width="50%"> NIP. <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nip or ''"/>	</td>
+                            <td width="50%"> NIP. <span t-esc="partner_obj.nip or ''"/> </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

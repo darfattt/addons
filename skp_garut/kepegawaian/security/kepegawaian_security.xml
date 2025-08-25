@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.module.category" id="kepegawaian_category">
+          <field name="name">Kepegawaian</field>
+          <field name="description">Kepegawaian</field>
+          <field name="sequence">200</field>
+        </record>
+
+        <record id="group_kepegawaian_pegawai" model="res.groups">
+            <field name="name">Pegawai</field>
+            <field name="category_id" ref="kepegawaian_category"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <record id="group_kepegawaian_verifikatur" model="res.groups">
+            <field name="name">Verifikatur</field>
+            <field name="category_id" ref="kepegawaian_category"/>
+        </record>
+    </data>
+</odoo>

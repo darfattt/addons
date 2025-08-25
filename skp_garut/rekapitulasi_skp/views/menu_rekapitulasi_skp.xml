@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <menuitem id="rekapitulasi_prestasi_kerja_sub_menu_root"
+              name="Rekapitulasi"
+              parent="kinerja_skp.prestasi_kerja_menu_root"
+              sequence="5"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai,kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+    <menuitem id="rekapitulasi_skp_bulanan_menu"
+              name="Bulanan"
+              parent="rekapitulasi_prestasi_kerja_sub_menu_root"
+              sequence="2"
+              action="action_menu_rekapitulasi_skp_pegawai"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai"
+              />
+
+    <menuitem id="verifikatur_rekapitulasi_skp_bulanan_menu"
+              name="Rekapitulasi Bulanan"
+              parent="kinerja_skp.data_prestasi_kerja_sub_menu_root"
+              sequence="30"
+              action="action_menu_rekapitulasi_skp_verifikatur"
+              groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+
+    <menuitem id="rekapitulasi_skp_tahunan_menu"
+              name="Tahunan"
+              parent="rekapitulasi_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="action_menu_rekapitulasi_skp_tahunan_pegawai"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai"
+              />
+
+    <menuitem id="verifikatur_rekapitulasi_skp_tahunan_menu"
+              name="Rekapitulasi Tahunan"
+              parent="kinerja_skp.data_prestasi_kerja_sub_menu_root"
+              sequence="32"
+              action="action_menu_rekapitulasi_skp_tahunan_verifikatur"
+              groups="kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+
+</odoo>

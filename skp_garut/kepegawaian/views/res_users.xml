@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="kepegawaian_users_view" model="ir.ui.view">
+	            <field name="name">res.users.kepegawaian.fom</field>
+	            <field name="model">res.users</field>
+	            <field name="inherit_id" ref="base.view_users_form"/>
+	            <field name="arch" type="xml">
+	                <xpath expr="//label[@for='login']" position="attributes">
+						  <attribute name="string">Login</attribute>
+	                </xpath>
+	             </field>
+        </record>
+</odoo>

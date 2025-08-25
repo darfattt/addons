@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo> 
+        <record id="suggestion_system_tree_view" model="ir.ui.view">
+            <field name="name">suggestion_system_tree_view</field>
+            <field name="model">suggestion.system</field>
+            <field name="arch" type="xml">
+                <tree>
+                        <field name='name'/>
+                        <field name='employee_id'/>
+                        <field name='department_id'/>
+                        <!-- <field name='ref_number'/> -->
+                        <field name='tema_ss'/>
+                        <field name="state" />
+                        <field name="company_id" groups="base.group_multi_company"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Search View -->
+        <record id="suggestion_system_search_view" model="ir.ui.view">
+            <field name="name">suggestion_system_search_view</field>
+            <field name="model">suggestion.system</field>
+            <field name="arch" type="xml">
+                <search string="Search Suggestion System">
+                    <field name="name" />
+                    <field name="employee_id" />
+                    <field name="department_id" />
+                    <field name="state" />
+                    <filter string="State Draft" name="ss_state_draft" domain="[('state','=','draft')]"/>
+                    <filter string="State WFA" name="ss_state_wfa" domain="[('state','=','waiting_for_approval')]"/>
+                    <filter string="State Approved Manager" name="ss_state_approved" domain="[('state','=','approved_manager')]"/>
+                    <filter string="State Revised" name="ss_state_revised" domain="[('state','=','revise')]"/>
+                    
+                </search>
+            </field>
+        </record>
+
+         <record id="suggestion_system_form_view" model="ir.ui.view">
+            <field name="name">suggestion_system_form_view</field>
+            <field name="model">suggestion.system</field>
+            <field name="arch" type="xml">
+                <form string="Suggestion System" version="7.0">
+                    <header>
+                        <!-- <button name="wkf_request_approval" states="draft" string="RFA" type="object" class="oe_highlight"/>
+                        <button name="wkf_approval_manager" states="waiting_for_approval" string="Manager Approve" type="object" class="oe_highlight"/>
+                        <button name="wkf_approval" states="approved_manager" string="PIC SS Approve" type="object" class="oe_highlight"/>
+                        <button name="cancel" states="wkf_request_approval" string="Cancel" type="object" class="oe_highlight"/>
+                        <button name="refuse" states="waiting_for_approval,approved_manager" string="Refuse" type="object" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,waiting_for_approval,approved_manager,approved" attrs="{'invisible':[('state','in',('refuse','cancel'))]}"/>
+                        <field name="state_cancel" widget="statusbar" statusbar_visible="cancel" attrs="{'invisible':[('state','!=','cancel')]}"/>
+                        <field name="state_refuse" widget="statusbar" statusbar_visible="refuse" attrs="{'invisible':[('state','!=','refuse')]}"/> -->
+                                                              
+                        <!--
+                        <button name="wkf_request_approval" states="draft" string="RFA" type="object" class="oe_highlight" groups="base.group_erp_manager,suggestion_system.group_suggestion_system_user"/>
+
+                        <button name="wkf_request_approval" states="revise" string="RFA" type="object" class="oe_highlight" groups="base.group_erp_manager,suggestion_system.group_suggestion_system_user" confirm="Apakah anda yakin telah melakukan revisi terhadap data sebelumnya?"/>
+
+                        
+                        <button name="wkf_approval_manager" states="waiting_for_approval" string="Manager Approve" type="object" class="oe_highlight" groups="suggestion_system.group_suggestion_system_manager" confirm="Apakah benefit dan ratio sudah divalidasi dengan benar?"/>
+                        <button name="wkf_approval" states="approved_manager" string="PIC SS Approve" type="object" class="oe_highlight" groups="suggestion_system.group_suggestion_system_pic_improvement"/>
+                        <button name="cancel" states="waiting_for_approval" string="Cancel" type="object" class="oe_highlight" groups="base.group_erp_manager,suggestion_system.group_suggestion_system_user"/>
+                        <button name="refuse" states="waiting_for_approval" string="Refuse" type="object" groups="suggestion_system.group_suggestion_system_manager" confirm="Apakah anda yakin ingin melakukan Refuse pada data ini?"/>
+                        <button name="refuse" states="approved_manager" string="Refuse" type="object" groups="suggestion_system.group_suggestion_system_pic_improvement" confirm="Apakah anda yakin ingin melakukan Refuse pada data ini?"/>
+                        
+                        <button name="revise" states="waiting_for_approval" string="Revise" type="object" class="oe_highlight" groups="suggestion_system.group_suggestion_system_manager"/>
+                        <button name="revise" states="approved_manager" string="Revise" type="object" class="oe_highlight" groups="suggestion_system.group_suggestion_system_pic_improvement"/>
+                        
+
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,waiting_for_approval,approved_manager,approved" attrs="{'invisible':[('state','in',('refuse','cancel','revise'))]}"/>
+                        <field name="state_cancel" widget="statusbar" statusbar_visible="cancel" attrs="{'invisible':[('state','!=','cancel')]}"/>
+                        <field name="state_refuse" widget="statusbar" statusbar_visible="refuse" attrs="{'invisible':[('state','!=','refuse')]}"/>
+                        <field name="state_revise" widget="statusbar" statusbar_visible="revise" attrs="{'invisible':[('state','!=','revise')]}"/>
+                        -->
+                        
+                        <button string="Request for Approval" type="object" name="action_rfa" class="oe_highlight" confirm="Apakah anda yakin?"
+                                attrs="{'invisible':[('rfa_button','!=',True)]}"/>
+                        <button string="Approve" type="object" name="action_next_step" class="oe_highlight" confirm="Anda akan melakukan Approve dan lanjut ke Step Berikutnya, apakah anda yakin?"
+                            attrs="{'invisible':[('approval_button', '!=', True)]}"/>
+                        <button string="Revise" type="object" name="revise" class="oe_highlight" attrs="{'invisible':[('approval_button', '!=', True)]}"/>
+                        <button string="Refuse" type="object" name="refuse" confirm="Apakah anda yakin akan melakukan Refuse?" attrs="{'invisible':[('approval_button', '!=', True)]}"/>
+
+                        <!-- MD -->
+                        <button string="Approve MD" type="object" states="rfa3" name="action_next_step" class="oe_highlight" confirm="Apakah anda yakin?"
+                            groups="suggestion_system.group_suggestion_system_pic_improvement"/>                                            
+                        <button string="Revise" type="object" states="rfa3" name="revise" class="oe_highlight" groups="suggestion_system.group_suggestion_system_pic_improvement"/>
+                        <button string="Refuse" type="object" states="rfa3" name="refuse" confirm="Apakah anda yakin akan melakukan Refuse?"  groups="suggestion_system.group_suggestion_system_pic_improvement"/>
+
+                        <button string="Penilaian SS" type="object" name="action_nilai_ss" class="oe_highlight"
+                                groups="suggestion_system.group_suggestion_system_pic_improvement" attrs="{'invisible':['|',('nilai','!=',False),('state','!=','done')]}"/>
+                                    
+                        <button string="Upload Risalah" type="object" name="action_upload_risalah" class="oe_highlight"
+                                attrs="{'invisible':[('add_risalah','!=',False)]}"/>
+                        <button string="Edit Risalah" type="object" name="action_upload_risalah"
+                                attrs="{'invisible':['|',('add_risalah','=',False),('state','!=','draft')]}"/>
+                        
+                    <field name="state" widget="statusbar" attrs="{'invisible':[('state','in',('revise','draft','rfa1','rfa2','rfa3','done'))]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="revise" attrs="{'invisible':[('state','in',('refuse','in_progress','draft','rfa1','rfa2','rfa3','done'))]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,rfa1,rfa2,rfa3,done" attrs="{'invisible':[('state','in',['refuse','revise','in_progress'])]}"/>
+                        
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" text="Bronze" bg_color="bg-bronze" attrs="{'invisible':[('level','!=','bronze')]}" />
+                        <widget name="web_ribbon" text="Silver" bg_color="bg-silver" attrs="{'invisible':[('level','!=','silver')]}" />
+                        <widget name="web_ribbon" text="Gold" bg_color="bg-gold" attrs="{'invisible':[('level','!=','gold')]}" />
+                        <widget name="web_ribbon" text="Platinum" bg_color="bg-platinum" attrs="{'invisible':[('level','!=','platinum')]}" />
+                        <widget name="web_ribbon" text="Diamond" bg_color="bg-diamond" attrs="{'invisible':[('level','!=','diamond')]}" />
+                        <div class="oe_title">
+                            <h1>
+                                <label for="name" string="Suggestion System / "/>
+                                <field name="name" class="oe_inline" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="approval_user" invisible="1"/>                                
+                                <field name="approval_button" invisible="1"/>
+                                <field name="revise_button" invisible="1"/>
+                                <field name="refuse_button" invisible="1"/>
+                                <field name="rfa_button" invisible="1"/>
+                                <field name="employee_id" attrs="{'readonly':[('id','>',0)]}" options="{'no_create': True, 'no_create_edit':True, 'no_open':True}"/>
+                                <!-- <field name="rel_nik" /> -->
+                                <!-- <field name="department_id" invisible="0" attrs="{'readonly':[('state','!=','draft')]}"/> -->
+                                <field name="department_id" invisible="0" readonly="True" force_save="True" options="{'no_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                                <field name="tema_ss" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True, 'no_create_edit':True, 'no_open': True}" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="tgl_ide" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="lokasi_ide" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                <field name="lingkup_ide" widget="radio" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Usulan Perbaikan">
+                                <group string="Uraian Masalah">
+                                <field name="masalah_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                    <tree editable="bottom" create="true">
+                                        <field name="ss_id" invisible="1"/>
+                                        <field name="masalah"/>
+                                    </tree>
+                                </field>
+                                </group>
+                                <group string="Dampak">
+                                    <!-- <table>
+                                    <tr>
+                                        <td style="padding-right:15px;">
+                                        <field name="safety" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="safety" string="Safety / 5 R" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="cost" class="oe_inline" nolabel="0" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="cost" string="Cost" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="productivity" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="productivity" string="Productivity" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="environment" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="environment" string="Environment" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="quality" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="quality" string="Quality" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="delivery" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="delivery" string="Delivery" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="morale" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="morale" string="Morale" />
+                                        </td>
+                                        <td style="padding-right:15px;">
+                                        <field name="others" class="oe_inline" attrs="{'readonly':[('state','not in',['draft','revise'])]}"/>
+                                        <label for="others" string="Others" />
+                                        </td>
+                                    </tr>
+                                    </table>   -->
+                                    <field name="dampak" nolabel="1" widget="radio" options="{'horizontal': true}" />
+                                </group>
+                                <group string="Penyebab">
+                                    <field name="penyebab_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                        <tree create="true">
+                                            <field name="ss_id" invisible="1"/>
+                                            <field name="penyebab"/>
+                                            <field name="attachment"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Usulan Perbaikan">
+                                    <field name="perbaikan_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                        <tree editable="bottom" create="true">
+                                            <field name="ss_id" invisible="1"/>
+                                            <field name="perbaikan"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Estimasi Biaya">
+                                    <field name="estimasibiaya_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                        <tree editable="bottom" create="true">
+                                            <field name="deskripsi_biaya" />
+                                            <field name="biaya" />
+                                        </tree>
+                                    </field>
+                                </group>
+                                <!-- <field name="total_biaya" /> -->
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                    <div class="oe_subtotal_footer_seperator oe_inline">
+                                        <label for="total_biaya_estimasi"/>
+                                    </div>
+                                    <field name="total_biaya_estimasi" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                </group>
+                            </page>
+                            <page string="Laporan Penerapan">
+                                <group string="Keadaan Sebelum dan Sesudah">
+                                    <field name="keadaan_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                        <tree create="true">
+                                            <field name="k_sebelum" />
+                                            <field name="k_sesudah" />
+                                        </tree>
+                                    </field>
+                                </group>
+                                <table>
+                                    <tr>
+                                        <td style="vertical-align:top; padding-right:15px;">
+                                            <group string="Evaluasi Hasil">
+                                                <field name="hasil_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                                    <tree create="true">
+                                                        <field name="ss_id" invisible="1"/>
+                                                        <field name="hasil"/>
+                                                        <field name="attachment"/>
+                                                    </tree>
+                                                </field>
+                                            </group>
+                                        </td>
+                                        <td>
+                                            <group string="Ratio Benefit / Cost">
+                                                <table>
+                                                    <tr>
+                                                        <button name="compute_hasil_cost" states="draft,revise,waiting_for_approval" string="Generate Total" type="object" class="oe_highlight oe_right"/>
+                                                    </tr>
+                                                    <tr>
+                                                        <h5>Perhitungan Cost</h5>
+                                                    </tr>
+                                                    <tr>
+                                                        <field name="hasil_cost_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise','waiting_for_approval'])]}">
+                                                                <tree editable="bottom" create="true">
+                                                                    <field name="deskripsi_biaya" />
+                                                                    <field name="biaya" />
+                                                                </tree>
+                                                        </field>
+                                                        <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                                            <div class="oe_subtotal_footer_seperator oe_inline">
+                                                                <label for="total_cost"/>
+                                                            </div>
+                                                            <field name="total_cost" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                                        </group>
+                                                    </tr>
+                                                    <tr>
+                                                        <h5>Perhitungan Benefit</h5>
+                                                    </tr>
+                                                    <tr>
+                                                        <field name="hasil_benefit_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise','waiting_for_approval'])]}">
+                                                            <tree editable="bottom" create="true"> 
+                                                                <field name="deskripsi_biaya"/>
+                                                                <field name="benefit"/>
+                                                            </tree>
+                                                        </field>
+                                                        <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                                            <div class="oe_subtotal_footer_seperator oe_inline">
+                                                                <label for="total_benefit"/>
+                                                            </div>
+                                                            <field name="total_benefit" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                                        </group>
+                                                    </tr>
+                                                    <tr>
+                                                        <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                                            <div class="oe_subtotal_footer_seperator oe_inline">
+                                                                <label for="total_ratio" string="Net Quality Income (NQI)"/>
+                                                            </div>
+                                                            <field name="total_ratio" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                                            <div class="oe_subtotal_footer_seperator oe_inline">
+                                                                <label for="ratio_percentage" string="Ratio Percentage (Benefit / Cost)"/>
+                                                            </div>
+                                                            <b>
+                                                                <field name="ratio_percentage" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                                            </b>
+                                                        </group>
+                                                    </tr>
+
+                                                <!-- <tr>
+                                                    <h5>Perhitungan Benefit</h5>  
+                                                </tr>
+                                                <tr>
+                                                        <field name="hasil_benefit_lines" nolabel="1" widget="one2many_list">
+                                                            <tree editable="bottom" create="true">
+                                                                <field name="deskripsi_biaya" />
+                                                                <field name="benefit" />
+                                                            </tree>
+                                                        </field>
+                                                </tr>
+                                                <tr>
+                                                    <h5>Ratio Cost/Benefit</h5>
+                                                </tr>
+                                                <tr>
+                                                        <field name="hasil_ratio_lines" nolabel="1" widget="one2many_list">
+                                                            <tree editable="bottom" create="true">
+                                                                <field name="deskripsi_biaya" />
+                                                                <field name="ratio" />
+                                                            </tree>
+                                                        </field>
+                                                </tr> -->
+                                                </table>
+                                            </group>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <group string="Dampak QCDESMPE">
+                                    <field name="dampak_qcdsmpe_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                        <tree editable="bottom" create="true">
+                                            <field name="dampak_qcdsmpe" />
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Standarisasi">
+                                    <field name="standarisasi_lines" nolabel="1" widget="one2many_list" attrs="{'readonly':[('state','not in',['draft','revise'])]}">
+                                        <tree create="true">
+                                            <field name="standarisasi" />
+                                            <field name="attachment" />
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Risalah">
+                                    <field name="add_risalah" invisible="1"/>
+                                    <field name="abstract_risalah" string="Abstract"/>
+                                    <field name="risalah" widget="pdf_viewer"/>
+                                    <field name="download_risalah" readonly="1"/>                                    
+                                </group>
+                            </page>
+                            <page name="pic_improvement" string="PIC Improvement" groups="suggestion_system.group_suggestion_system_pic_improvement">
+                                <group name="level" string="Level">
+                                    <field name="nilai" attrs="{'readonly':[('state','=','approved')],'invisible':[('state','!=','done')]}"
+                                        style="max-width:250px;" widget='radio' options="{'horizontal': true}"/>
+                                    <field name="level" readonly="1" style="max-width:250px;" attrs="{'invisible':[('state','!=','done')]}"/>
+                                    <field name="level" invisible="1" style="max-width:250px;"/>
+                                </group>
+                                <group string="Ratio Benefit / Cost">
+                                    <table>
+                                        <tr>
+                                            <h5>Perhitungan Cost</h5>
+                                        </tr>
+                                        <tr>
+                                            <field name="hasil_cost_lines_pic_imp" nolabel="1" widget="one2many_list" >
+                                                <tree editable="bottom" create="true">
+                                                    <field name="deskripsi_biaya" />
+                                                    <field name="biaya" />
+                                                </tree>
+                                            </field>
+                                            <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                                <div class="oe_subtotal_footer_seperator oe_inline">
+                                                    <label for="total_cost_pic_imp"/>
+                                                </div>
+                                                <field name="total_cost_pic_imp" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                            </group>
+                                        </tr>
+                                        <tr>
+                                            <h5>Perhitungan Benefit</h5>
+                                        </tr>
+                                        <tr>
+                                            <field name="hasil_benefit_lines_pic_imp" nolabel="1" widget="one2many_list" >
+                                                <tree editable="bottom" create="true"> 
+                                                    <field name="deskripsi_biaya"/>
+                                                    <field name="benefit"/>
+                                                </tree>
+                                            </field>
+                                            <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                                <div class="oe_subtotal_footer_seperator oe_inline">
+                                                    <label for="total_benefit_pic_imp"/>
+                                                </div>
+                                                <field name="total_benefit_pic_imp" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                            </group>
+                                        </tr>
+                                        <tr>
+                                            <group class="oe_subtotal_footer oe_right" colspan="2" name="work_total">
+                                                <div class="oe_subtotal_footer_seperator oe_inline">
+                                                    <label for="total_ratio_pic_imp" string="Net Quality Income (NQI)"/>
+                                                </div>
+                                                <field name="total_ratio_pic_imp" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary"/>
+                                                <div class="oe_subtotal_footer_seperator oe_inline">
+                                                    <label for="ratio_percentage_pic_imp" string="Ratio Percentage (Benefit / Cost)"/>
+                                                </div>
+                                                <b>
+                                                    <field name="ratio_percentage_pic_imp" readonly="1" force_save="1" nolabel="1" class="oe_subtotal_footer_separator"/>
+                                                </b>
+                                            </group>
+                                        </tr>
+                                    </table>
+                                </group>
+                            </page>
+                            <page string="Approval and Audit Trail">
+                                <group string="Approval">
+                                <field name="approval_ids" nolabel="1" widget="one2many_list">
+                                    <tree string="" editable="bottom" create="false" edit="false" delete="false">
+                                        <!-- <field name="group_id" /> -->
+                                        <!-- <field name="branch_id"/> -->
+                                        <!-- <field name="division"/> -->
+                                        <!-- <field name="limit"/> -->
+                                        <field name="sts"/>
+                                        <field name="step" string="Step Approval"/>
+                                        <field name="reason"/>
+                                        <field name="pelaksana_id"/>
+                                        <field name="tanggal"/>
+                                    </tree>
+                                </field>
+                                </group>
+                                <group string="Audit Trail">
+                                    <group>
+                                        <field name="create_uid" readonly="1" options="{'no_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                                        <field name="create_date" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="write_uid" readonly="1" options="{'no_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                                        <field name="write_date" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="suggestion_system_action_window">
+            <field name="name">Suggestion System Form</field>
+            <field name="res_model">suggestion.system</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+<!--        <menuitem id="suggestion_system_menu" name="QCC, QCP, PPS, 5R, Safety, SS" web_icon="suggestion_system,static/description/icon.png" sequence="76"/>-->
+        <menuitem id="suggestion_system_menu" name="IMPROVEMENT" web_icon="suggestion_system,static/description/icon.png" sequence="1"/>
+
+        <menuitem id="suggestion_system_sub_menu" name="Suggestion System Form" parent="suggestion_system_menu" sequence="1" action="suggestion_system_action_window"/>
+
+        
+
+</odoo>

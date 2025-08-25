@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Golongan Tree =============================================== -->
+        <record id="view_konfig_golongan_tree" model="ir.ui.view">
+		    <field name="name">konfig.golongan.tree</field>
+		    <field name="model">golongan</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Golongan">
+                    <field name="level"/>
+					<field name="name"/>
+		            <field name="deskripsi"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Golongan Form =============================================== -->
+        <record id="view_konfig_golongan_form" model="ir.ui.view">
+		    <field name="name">konfig.golongan.form</field>
+		    <field name="model">golongan</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Golongan" version="7.0">
+		           <sheet>
+			            <group col="2">
+			                <field name="name"/>
+                            <field name="golongan"/>
+                            <field name="ruang"/>
+	                        <field name="deskripsi"/>
+	                        <field name="level"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Golongan Menu Action =============================================== -->
+        <record id="action_golongan" model="ir.actions.act_window">
+		    <field name="name">Golongan</field>
+		    <field name="res_model">golongan</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

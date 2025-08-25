@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="project_period_tree_view" model="ir.ui.view">
+            <field name="name">project.period.tree</field>
+            <field name="model">project.period</field>
+            <field name="arch" type="xml">
+                <tree string="Periode Kegiatan">
+                    <field name="name"/>
+                    <field name="target_period_month"/>
+                    <field name="target_period_year"/>
+                    <field name="realisasi_start_date"/>
+                    
+                </tree>
+            </field>
+        </record>
+        <record id="project_period_form_view" model="ir.ui.view">
+            <field name="name">project.period.form</field>
+            <field name="model">project.period</field>
+            <field name="arch" type="xml">
+                <form string="Periode Kegiatan" version="7.0">
+                    <group col="2">
+                    <field name="name"/>
+                    <field name="target_period_month"/>
+                    <field name="target_period_year"/>
+                    <field name="realisasi_start_date"/>
+                    <field name="realisasi_end_date"/>
+                    <field name="propose_end_date"/>
+                    <field name="banding_end_date"/>
+                    <field name="review_start_date"/>
+                    <field name="review_end_date"/>
+                    
+                    <field name="active"/>
+	                </group>                    
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="action_config_project_period">
+            <field name="name">Periode Kegiatan</field>
+            <field name="res_model">project.period</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p >
+                
+              </p>
+            </field>
+        </record>
+        <menuitem id="menu_config_project_period" name="Periode Pelaporan SKP"  action="action_config_project_period"
+        	parent="df_project.menu_skp_configuration"  sequence="1"  groups="df_project.group_project_evaluated_bkd"/>
+        
+	</data>
+</openerp>
+
+

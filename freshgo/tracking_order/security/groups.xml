@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.module.category" id="module_category_tracking_order">
+            <field name="name">Tracking Order</field>
+            <field name="description">Tracking Order</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="group_fcw" model="res.groups">
+            <field name="name">FCW</field>
+            <field name="users" eval="[(4, ref('base.user_root'))]" />
+            <field name="category_id" ref="tracking_order.module_category_tracking_order" />
+        </record>
+        <record id="group_freshgo" model="res.groups">
+            <field name="name">FRESHGO</field>
+            <field name="users" eval="[(4, ref('base.user_root'))]" />
+            <field name="category_id" ref="tracking_order.module_category_tracking_order" />
+        </record>
+    </data>
+</odoo>

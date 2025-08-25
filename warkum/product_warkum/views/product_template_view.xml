@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="product_template_warkum_form_view" model="ir.ui.view">
+            <field name="name">product.template.form.inherit.warkum.template</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <field name="categ_id" position="before">
+                    <field name="shared_price" widget='monetary' string="Harga (belanja bareng)"/>
+                </field>
+                <xpath expr="//group[@name='group_lots_and_weight']" position="after">
+                    <group name="group_warkum_additional" >
+                        <label for="panjang" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}"/>
+                        <div class="o_row" name="panjang" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}">
+                            <field name="panjang" string="Panjang"/>
+                            <span>cm</span>
+                        </div>
+                        <label for="tinggi" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}"/>
+                        <div class="o_row" name="tinggi" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}">
+                            <field name="tinggi" string="Tinggi"/>
+                            <span>cm</span>
+                        </div>
+                        <label for="lebar" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}"/>
+                        <div class="o_row" name="lebar" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}">
+                            <field name="lebar" string="Lebar"/>
+                            <span>cm</span>
+                        </div>
+                        <label for="max_qty" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}"/>
+                        <div class="o_row" name="max_qty" attrs="{'invisible':[('product_variant_count', '>', 1), ('is_product_variant', '=', False)]}">
+                            <field name="max_qty" string="Max Qty"/>
+                            <span>per hari</span>
+                        </div>
+                    </group>
+                </xpath>
+
+            </field>
+        </record>
+</odoo>

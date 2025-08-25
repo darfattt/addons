@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Notif -->
+    <record id="email_notifikasi_konfirmasi_popup_view" model="ir.ui.view">
+        <field name="name">email.notifikasi.konfirmasi.popup</field>
+        <field name="model">email.notifikasi.konfirmasi</field>
+        <field name="arch" type="xml">
+            <form string="Notifikasi">
+                <separator string=""/>
+                <h5>
+                    <field name="message_info" readonly="True"/>
+                </h5>
+                <footer>
+                    <div>
+                        <button special="cancel" string="OK" class="oe_highlight"/>
+                    </div>
+                </footer>
+             </form>
+        </field>
+    </record>
+
+    <!--<record id="data_pegawai_email_notifikasi_form_view" model="ir.ui.view">-->
+		<!--<field name="name">data.pegawai.email.notifikasi.form</field>-->
+		<!--<field name="model">res.partner</field>-->
+		<!--<field name="inherit_id" ref="tugas_tambahan_dan_kreatifitas.data_pegawai_tugas_tambahan_dan_kreatifitas_form_view"/>-->
+		<!--<field name="arch" type="xml">-->
+			<!--<xpath expr="//button[@name='generate_tugas_tambahan_dan_kreatifitas']" position="after">-->
+				  <!--<button name="send_email" string="Send Email" type="object" class="oe_highlight" groups="base.group_no_one"/>-->
+			<!--</xpath>-->
+		<!--</field>-->
+	<!--</record>-->
+</odoo>

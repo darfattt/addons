@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =========================================  Rekapitulasi BulananTree =============================================== -->
+
+		<record id="view_rekapitulasi_skp_tree" model="ir.ui.view">
+            <field name="name">rekapitulasi.skp.tree</field>
+            <field name="model">rekapitulasi.skp</field>
+            <field name="arch" type="xml">
+                <tree string="Rekapitulasi Bulanan" create="false" >
+                    <field name="partner_id"/>
+                    <field name="company_id"/>
+                    <field name="unit_kerja_id"/>
+                    <field name="periode_bulan"/>
+                    <field name="periode_tahun"/>
+                    <field name="status_jumlah_kinerja_skp"/>
+                    <field name="nilai_kinerja_skp"/>
+                    <field name="nilai_perilaku"/>
+                    <field name="nilai_persentase_kinerja_skp"/>
+					<field name="nilai_tugas_tambahan"/>
+                    <field name="nilai_kreatifitas"/>
+                    <field name="nilai_persentase_kinerja"/>
+                    <field name="nilai_persentase_perilaku"/>
+                    <field name="nilai_total"/>
+                    <field name="nilai_tkd"/>
+
+                </tree>
+            </field>
+        </record>
+        <!-- =========================================  Rekapitulasi Bulanan Form =============================================== -->
+ 		 <record id="view_rekapitulasi_skp_form" model="ir.ui.view">
+            <field name="name">rekapitulasi.skp.form</field>
+            <field name="model">rekapitulasi.skp</field>
+            <field name="arch" type="xml">
+                <form string="Rekapitulasi Bulanan" create="false" >
+                    <group col="2">
+                        <field name="partner_id"/>
+                        <field name="company_id"/>
+                        <field name="unit_kerja_id"/>
+                        <field name="periode_bulan"/>
+                        <field name="periode_tahun"/>
+                        <field name="status_jumlah_kinerja_skp"/>
+                        <field name="nilai_kinerja_skp"/>
+                        <field name="nilai_persentase_kinerja_skp"/>
+                        <field name="jumlah_perilaku"/>
+                        <field name="nilai_perilaku"/>
+                        <field name="nilai_persentase_perilaku"/>
+                        <field name="nilai_pelayanan"/>
+                        <field name="nilai_integritas"/>
+                        <field name="nilai_komitmen"/>
+                        <field name="nilai_disiplin"/>
+                        <field name="nilai_kerjasama"/>
+                        <field name="nilai_kepemimpinan"/>
+                        <field name="nilai_tugas_tambahan"/>
+                        <field name="nilai_kreatifitas"/>
+                        <field name="nilai_persentase_kinerja"/>
+                        <field name="nilai_total"/>
+                        <field name="nilai_tkd"/>
+	                </group>
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="action_menu_rekapitulasi_skp_pegawai">
+            <field name="name">Rekapitulasi Bulanan</field>
+            <field name="res_model">rekapitulasi.skp</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+
+              </p>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_menu_rekapitulasi_skp_verifikatur">
+            <field name="name">Rekapitulasi Bulanan</field>
+            <field name="res_model">rekapitulasi.skp</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('verifikatur_user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+
+              </p>
+            </field>
+        </record>
+
+</odoo>

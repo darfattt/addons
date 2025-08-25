@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="tugas_tambahan_dan_kreatifitas_propose_rejected_popup_form_view" model="ir.ui.view">
+        <field name="name">tugas.tambahan.dan.kreatifitas.propose.rejected.popup.form</field>
+        <field name="model">tugas.tambahan.dan.kreatifitas.propose.rejected</field>
+        <field name="arch" type="xml">
+            <form string="Usulan Penilaian" >
+                <sheet>
+
+                    <group col="2" >
+                        <field name="catatan" placeholder="Silahkan isi kesimpulan dari penolakan penilaian..."/>
+                        <field name="tugas_tambahan_dan_kreatifitas_id" invisible="True" />
+                    </group>
+                <footer>
+                    <button name="propose_rejected" type="object" class="btn-primary" string='Tolak Pengajuan' groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai"/>
+                    or
+                    <button string="Cancel" class="btn-danger" special="cancel"/>
+                </footer>
+                </sheet>
+           </form>
+        </field>
+    </record>
+    <record id="tugas_tambahan_dan_kreatifitas_propose_rejected_popup" model="ir.actions.act_window">
+        <field name="name">Pengajuan Target Ditolak</field>
+        <field name="res_model">tugas.tambahan.dan.kreatifitas.propose.rejected</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="tugas_tambahan_dan_kreatifitas_propose_rejected_popup_form_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="tugas_tambahan_dan_kreatifitas_evaluate_rejected_popup_form_view" model="ir.ui.view">
+            <field name="name">tugas.tambahan.dan.kreatifitas.evaluate.rejected.form</field>
+            <field name="model">tugas.tambahan.dan.kreatifitas.evaluate.rejected</field>
+            <field name="arch" type="xml">
+                <form string="Usulan Verifikas" >
+                    <sheet>
+
+                        <group col="2" >
+							<field name="catatan" placeholder="Silahkan isi kesimpulan dari penolakan verifikasi..."/>
+                            <field name="tugas_tambahan_dan_kreatifitas_id" invisible="True" />
+						</group>
+                    <footer>
+                        <button name="evaluate_rejected" type="object" class="btn-primary" string='Tolak Pengajuan Verifikasi' groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                        or
+                        <button string="Cancel" class="btn-danger" special="cancel"/>
+                    </footer>
+                    </sheet>
+               </form>
+            </field>
+    </record>
+    <record id="tugas_tambahan_dan_kreatifitas_evaluate_rejected_popup" model="ir.actions.act_window">
+            <field name="name">Verifikasi Target Ditolak</field>
+            <field name="res_model">tugas.tambahan.dan.kreatifitas.evaluate.rejected</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="tugas_tambahan_dan_kreatifitas_evaluate_rejected_popup_form_view"/>
+           <field name="target">new</field>
+    </record>
+</odoo>

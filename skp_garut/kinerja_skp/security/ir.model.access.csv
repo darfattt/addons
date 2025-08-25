@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kinerja_skp_tahunan_pegawai,kinerja.skp.tahunan,model_kinerja_skp_tahunan,kinerja_skp.group_prestasi_kerja_pegawai,1,1,1,0
+access_kinerja_skp_bulanan_pegawai,kinerja.skp.bulanan,model_kinerja_skp_bulanan,kinerja_skp.group_prestasi_kerja_pegawai,1,1,1,0
+access_satuan_hitung_pegawai,satuan.hitung,model_satuan_hitung,kinerja_skp.group_prestasi_kerja_pegawai,1,0,1,0
+access_acuan_penilaian_pegawai,acuan.penilaian,model_acuan_penilaian,kinerja_skp.group_prestasi_kerja_pegawai,1,0,0,0
+access_konfigurasi_skp_pegawai,konfigurasi.skp,model_konfigurasi_skp,kinerja_skp.group_prestasi_kerja_pegawai,1,0,0,0
+access_kinerja_skp_tahunan_verifikatur,kinerja.skp.tahunan,model_kinerja_skp_tahunan,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,0,0
+access_kinerja_skp_bulanan_verifikatur,kinerja.skp.bulanan,model_kinerja_skp_bulanan,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,0,0
+access_satuan_hitung_verifikatur,satuan.hitung,model_satuan_hitung,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,1,1
+access_acuan_penilaian_verifikatur,acuan.penilaian,model_acuan_penilaian,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,1,1
+access_konfigurasi_skp_verifikatur,konfigurasi.skp,model_konfigurasi_skp,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,1,1

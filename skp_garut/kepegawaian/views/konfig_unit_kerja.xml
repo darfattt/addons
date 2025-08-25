@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Unit Kerja Tree =============================================== -->
+        <record id="view_konfig_unit_kerja_tree" model="ir.ui.view">
+		    <field name="name">konfig.unit.kerja.tree</field>
+		    <field name="model">unit.kerja</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Unit Kerja">
+					<field name="company_id"/>
+					<field name="parent_id"/>
+					<field name="kode"/>
+					<field name="name"/>
+                    <field name="deskripsi"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Unit Kerja Form =============================================== -->
+        <record id="view_konfig_unit_kerja_form" model="ir.ui.view">
+		    <field name="name">konfig.unit.kerja.form</field>
+		    <field name="model">unit.kerja</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Unit Kerja" version="7.0">
+		           <sheet>
+			            <group col="2">
+                            <field name="company_id"/>
+                            <field name="parent_id"/>
+                            <field name="kode"/>
+                            <field name="name"/>
+                            <field name="deskripsi"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Unit Kerja Menu Action =============================================== -->
+        <record id="action_unit_kerja" model="ir.actions.act_window">
+		    <field name="name">Unit Kerja</field>
+		    <field name="res_model">unit.kerja</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

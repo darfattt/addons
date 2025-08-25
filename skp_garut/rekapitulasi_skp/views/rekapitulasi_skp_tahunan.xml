@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =========================================  Rekapitulasi TahunanTree =============================================== -->
+
+		<record id="view_rekapitulasi_skp_tahunan_tree" model="ir.ui.view">
+            <field name="name">rekapitulasi.skp.tahunan.tree</field>
+            <field name="model">rekapitulasi.skp.tahunan</field>
+            <field name="arch" type="xml">
+                <tree string="Rekapitulasi Tahunan" create="false"  >
+                    <field name="partner_id"/>
+                    <field name="company_id"/>
+                    <field name="periode_tahun"/>
+                    <field name="nilai_kinerja_skp"/>
+                    <field name="nilai_perilaku"/>
+                    <field name="nilai_persentase_kinerja_skp"/>
+					<field name="nilai_tugas_tambahan"/>
+                    <field name="nilai_kreatifitas"/>
+                    <field name="nilai_persentase_kinerja"/>
+                    <field name="nilai_persentase_perilaku"/>
+                    <field name="nilai_total"/>
+                </tree>
+            </field>
+        </record>
+        <!-- =========================================  Rekapitulasi Tahunan Form =============================================== -->
+ 		 <record id="view_rekapitulasi_skp_tahunan_form" model="ir.ui.view">
+            <field name="name">rekapitulasi.skp.tahunan.form</field>
+            <field name="model">rekapitulasi.skp.tahunan</field>
+            <field name="arch" type="xml">
+                <form string="Rekapitulasi Tahunan" create="false" edit="false" >
+                    <group col="1">
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="company_id"/>
+                            <field name="unit_kerja_id"/>
+                            <field name="periode_tahun"/>
+                        </group>
+                        <div >
+                             <field name="riwayat_ids" >
+                                <tree string="Detail SKP">
+                                    <field name="rekapitulasi_skp_tahunan_id" invisible="True" />
+                                    <field name="jabatan_id"  />
+                                    <field name="jumlah_kinerja_skp"  />
+                                    <field name="jumlah_kinerja_skp_selesai"  />
+                                    <field name="nilai_kinerja_skp"  />
+                                    <field name="nilai_persentase_kinerja_skp"  />
+                                    <field name="nilai_tugas_tambahan"  />
+                                    <field name="nilai_kreatifitas"  />
+                                    <field name="nilai_persentase_kinerja"  />
+                                     <field name="indeks_nilai_skp"  />
+                                </tree>
+                             </field>
+                        </div>
+                        <group col="4">
+                            <group>
+                                <field name="jumlah_kinerja_skp_selesai"/>
+                                <field name="jumlah_kinerja_skp"/>
+                                <field name="jumlah_total_perhitungan_skp"/>
+                                <field name="nilai_kinerja_skp"/>
+                                <field name="nilai_persentase_kinerja_skp"/>
+
+                            </group>
+                            <group>
+                                 <field name="nilai_kreatifitas"/>
+                                 <field name="nilai_tugas_tambahan"/>
+                                 <field name="nilai_persentase_kinerja"/>
+                            </group>
+                            <group>
+                                <field name="jumlah_perilaku"/>
+                                <field name="nilai_perilaku"/>
+                                <field name="nilai_persentase_perilaku"/>
+                                <field name="nilai_pelayanan"/>
+                                <field name="nilai_integritas"/>
+                                <field name="nilai_komitmen"/>
+                                <field name="nilai_disiplin"/>
+                                <field name="nilai_kerjasama"/>
+                                <field name="nilai_kepemimpinan"/>
+                           </group>
+                        </group>
+                        <group col="4">
+                            <group>
+                                <field name="nilai_total"/>
+                                <field name="nilai_tkd"/>
+                                <field name="keterangan"/>
+                            </group>
+                            <group>
+                                <field name="indeks_nilai_skp"/>
+                                 <field name="indeks_nilai_pelayanan"/>
+                                <field name="indeks_nilai_integritas"/>
+                                <field name="indeks_nilai_komitmen"/>
+                                <field name="indeks_nilai_disiplin"/>
+                                <field name="indeks_nilai_kerjasama"/>
+                                <field name="indeks_nilai_kepemimpinan"/>
+                                 <field name="indeks_nilai_total"/>
+                            </group>
+                        </group>
+
+	                </group>
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="action_menu_rekapitulasi_skp_tahunan_pegawai">
+            <field name="name">Rekapitulasi Tahunan</field>
+            <field name="res_model">rekapitulasi.skp.tahunan</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+
+              </p>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_menu_rekapitulasi_skp_tahunan_verifikatur">
+            <field name="name">Rekapitulasi Tahunan</field>
+            <field name="res_model">rekapitulasi.skp.tahunan</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('verifikatur_user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+
+              </p>
+            </field>
+        </record>
+
+</odoo>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="template_lampiran"> <!---->
+            <t t-call="report.html_container">
+                <div class="page">
+                    <link rel='stylesheet' href='/laporan_form_prestasi_kerja/static/src/css/laporan_lampiran_realisasi_kinerja.css' />
+                    <!--<t t-foreach="docs" t-as="o">-->
+                    <div class="text_center">
+                        <h4>PENILAIAN SASARAN KERJA</h4>
+                        <h4>PEGAWAI NEGERI SIPIL</h4>
+                    </div>
+                    <br/><br/>
+                    Jangka Waktu Penilaian: 01 Januari - 31 Desember <span t-esc="data and data['form']['periode_tahun']"/>
+
+                    <table class="content_target">
+                        <thead>
+                        <tr>
+                            <th rowspan="2">NO</th>
+                            <th rowspan="2"> I. KEGIATAN TUGAS POKOK JABATAN </th>
+                            <th rowspan="2">AK</th>
+                            <th colspan="4">TARGET</th>
+                            <th rowspan="2">AK</th>
+                            <th colspan="4">REALISASI</th>
+                            <th rowspan="2">PERHITUNGAN</th>
+                            <th rowspan="2">NILAI CAPAIAN SKP</th>
+                        </tr>
+                        <tr>
+                            <th>KUANT/ OUTPUT</th>
+                            <th>KUAL/ MUTU</th>
+                            <th>WAKTU</th>
+                            <th>BIAYA</th>
+                            <th>KUANT/ OUTPUT</th>
+                            <th>KUAL/ MUTU</th>
+                            <th>WAKTU</th>
+                            <th>BIAYA</th>
+                        </tr>
+                        <tr>
+                            <th>1</th>
+                            <th>2</th>
+                            <th>3</th>
+                            <th>4</th>
+                            <th>5</th>
+                            <th>6</th>
+                            <th>7</th>
+                            <th>8</th>
+                            <th>9</th>
+                            <th>10</th>
+                            <th>11</th>
+                            <th>12</th>
+                            <th>13</th>
+                            <th>14</th>
+                        </tr>
+                        </thead>
+
+                        <t t-set="targat_idx" t-value="1"/>
+                        <t t-foreach="get_kinerja_skp_tahunan_obj(data)" t-as="target">
+                            <tr>
+                                <td class="text_center"> <span t-esc="targat_idx"/></td>
+                                <td> <span t-esc="target.name"/></td>
+                                <td class="atribut_ak"> <span t-esc="target.target_angka_kredit and '%.2f'%target.target_angka_kredit or '-'"/></td>
+                                <!--and formatLang(target.target_angka_kredit) -->
+                                <td class="atribut_ko"> <span t-esc="format_integer(target.target_jumlah_kuantitas_output) or '-'"/> <span t-esc="target.target_satuan_kuantitas_output and target.target_satuan_kuantitas_output.name  or ''"/></td>
+                                <td class="atribut_kw"> <span t-esc="format_integer(target.target_kualitas)  or '-'"/></td>
+                                <td class="atribut_wkt"> <span t-esc="target.target_waktu or '-'"/></td>
+                                <td class="atribut_biaya"> <span t-esc="target.target_biaya and '%.2f'%target.target_biaya or '-'"/></td>
+                                <td class="atribut_ak"> <span t-esc="target.realisasi_angka_kredit and '%.2f'%target.realisasi_angka_kredit or '-'"/></td>
+                                <!--and formatLang(target.target_angka_kredit) -->
+                                <td class="atribut_ko"> <span t-esc="format_integer(target.realisasi_jumlah_kuantitas_output) or '-'"/> <span t-esc="target.realisasi_satuan_kuantitas_output and target.realisasi_satuan_kuantitas_output.name  or ''"/></td>
+                                <td class="atribut_kw"> <span t-esc="format_integer(target.realisasi_kualitas)  or '-'"/></td>
+                                <td class="atribut_wkt"> <span t-esc="target.realisasi_waktu or '-'"/></td>
+                                <td class="atribut_biaya"> <span t-esc="target.realisasi_biaya and '%.2f'%target.realisasi_biaya or '-'"/></td>
+                                <td class="atribut_perhitungan"> <span t-esc="target.jumlah_perhitungan and '%.2f'%target.jumlah_perhitungan or '-'"/></td>
+                                <td class="atribut_nilai"> <span t-esc="target.nilai_akhir and '%.2f'%target.nilai_akhir or '-'"/></td>
+                                <!--and formatLang(target.target_biaya) -->
+                            </tr>
+                            <!-- copas disini -->
+                            <t t-set="targat_idx" t-value="targat_idx+1"/>
+                        </t> <!--end for-->
+                        <t t-set="rekapitulasi_skp" t-value="get_rekapitulasi_skp_per_jabatan_obj(data)"/>
+                        <tr class="tgs_tambahan_kreatifitas">
+                            <td class=""></td>
+                            <td class="tgs_tambahan_title" colspan="13">II. Tugas Tambahan dan Kreativitas/ Unsur Penunjang:</td>
+                        </tr>
+                        <tr>
+                            <td class=""></td>
+                            <td colspan="12">a. Tugas Tambahan:</td>
+                            <td class="atribut_nilai"> <span t-esc="rekapitulasi_skp.nilai_tugas_tambahan and '%.2f'%rekapitulasi_skp.nilai_tugas_tambahan or '-'"/></td>
+                        </tr>
+                        <tr>
+                            <td class=""></td>
+                            <td colspan="12">b. Kreativitas:</td>
+                            <td class="atribut_nilai"> <span t-esc="rekapitulasi_skp.nilai_kreatifitas and '%.2f'%rekapitulasi_skp.nilai_kreatifitas or '-'"/></td>
+                        </tr>
+                        <tr>
+                            <td class=""></td>
+                            <td colspan="12">JUMLAH:</td>
+                            <td class="atribut_nilai"> <span t-esc="rekapitulasi_skp.jumlah_total_perhitungan_skp and '%.2f'%rekapitulasi_skp.jumlah_total_perhitungan_skp or '-'"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="13" rowspan="2" class="text_center">NILAI CAPAIAN SKP</td>
+                            <td class="atribut_nilai"> <span t-esc="rekapitulasi_skp.nilai_kinerja_skp and '%.2f'%rekapitulasi_skp.nilai_kinerja_skp or '-'"/></td>
+                        </tr>
+                        <tr>
+                            <td class=""> <span t-esc="rekapitulasi_skp.indeks_nilai_skp or '-'"/></td>
+                        </tr>
+                    </table>
+                    <br/><br/><br/>
+
+                    <t t-set="partner_obj" t-value="get_partner_obj(data)"/>
+                    <table class="header_table">
+                        <tr>
+                            <td width="50%"></td>
+                            <td width="50%"> <span t-esc="data['form']['lokasi'] or ''"/> , <span t-esc="data and format_date(data['form']['tanggal_pembuatan_target']) or ''"/> </td>
+                        </tr>
+                        <tr>
+                            <td width="50%"></td>
+                            <td width="50%"> Pejabat Penilai </td>
+                        </tr>
+                        <tr>
+                            <td width="50%" height="80px"></td>
+                            <td width="50%"> </td>
+                        </tr>
+                        <tr>
+                            <td width="50%"></td>
+                            <td width="50%"> ( <span t-esc="partner_obj.nama_lengkap or ''"/>  )</td>
+                        </tr>
+                        <tr>
+                            <td width="50%"></td>
+                            <td width="50%"> NIP. <span t-esc="partner_obj.nip or ''"/> </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

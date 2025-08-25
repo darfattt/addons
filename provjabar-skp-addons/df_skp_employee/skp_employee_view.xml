@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	<!-- =========================================  Rekapitulasi BulananTree =============================================== -->
+
+		<record id="view_skp_employee_tree" model="ir.ui.view">
+            <field name="name">skp.employee.tree</field>
+            <field name="model">skp.employee</field>
+            <field name="arch" type="xml">
+                <tree string="Rekapitulasi Bulanan">
+                    <field name="employee_id"/>
+                    <field name="company_id"/>
+                    <field name="department_id"/>
+                    <field name="target_period_month"/>
+                    <field name="target_period_year"/>
+                    <field name="skp_state_count"/>
+                    <field name="nilai_skp"/>
+                    <field name="nilai_perilaku"/>
+                    <field name="nilai_skp_percent"/>
+					<field name="fn_nilai_tambahan"/>
+                    <field name="fn_nilai_kreatifitas"/>
+                    <field name="nilai_skp_tambahan_percent"/>
+                    <field name="nilai_perilaku_percent"/>
+                    <field name="nilai_total"/>
+                    
+                </tree>
+            </field>
+        </record>
+        <!-- =========================================  Rekapitulasi Bulanan Form =============================================== -->
+ 		 <record id="view_skp_employee_form" model="ir.ui.view">
+            <field name="name">skp.employee.form</field>
+            <field name="model">skp.employee</field>
+            <field name="arch" type="xml">
+                <form string="Rekapitulasi Bulanan" version="7.0">
+                    <group col="2">
+                    <field name="employee_id"/>
+                    <field name="company_id"/>
+                    <field name="department_id"/>
+                    <field name="target_period_month"/>
+                    <field name="target_period_year"/>
+                    <field name="jml_skp"/>
+                    <field name="nilai_skp"/>
+                    <field name="nilai_skp_percent"/>
+                    <field name="jml_perilaku"/>
+                    <field name="nilai_perilaku"/>
+                    <field name="nilai_perilaku_percent"/>
+                    <field name="nilai_pelayanan"/>
+                    <field name="nilai_integritas"/>
+                    <field name="nilai_komitmen"/>
+                    <field name="nilai_disiplin"/>
+                    <field name="nilai_kerjasama"/>
+                    <field name="nilai_kepemimpinan"/>
+                    <field name="fn_nilai_tambahan"/>
+                    <field name="fn_nilai_kreatifitas"/>
+                    <field name="nilai_skp_tambahan_percent"/>
+                    <field name="nilai_total"/>
+	                </group>                    
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="action_menu_skp_employee">
+            <field name="name">Rekapitulasi Bulanan</field>
+            <field name="res_model">skp.employee</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+                
+              </p>
+            </field>
+        </record>
+        <menuitem id="menu_rekapitulasi" name="Hasil Prestasi Kerja" parent="df_project.menu_penilaian_prestasi_kerja" sequence="7" groups="df_project.group_project_user,df_project.group_project_evaluated_bkd"/>
+        	<menuitem action="action_menu_skp_employee" id="menu_skp_employee" name="Prestasi Kerja Bulanan" parent="menu_rekapitulasi" sequence="1"  groups="df_project.group_project_user,df_project.group_project_evaluated_bkd"/>
+        <menuitem id="menu_laporan_rekapitulasi" name="Rekapitulasi Hasil Prestasi Kerja" parent="df_project.menu_penilaian_prestasi_kerja"  sequence="8" groups="df_project.group_project_evaluated_bkd"/>
+	</data>
+</openerp>

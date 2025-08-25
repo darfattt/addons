@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record model="ir.ui.view" id="laporan_form_prestasi_kerja_wizard">
+            <field name="name">laporan.form.prestasi.kerja.wizard</field>
+            <field name="model">laporan.form.prestasi.kerja</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Form Prestasi Kerja">
+					<group>
+						<field name="periode_tahun" class="oe_inline"/>  <!--invisible="True" -->
+                        <field name="periode_awal_pembuatan" class="oe_inline"/>
+                        <field name="periode_akhir_pembuatan" class="oe_inline"/>
+                        <field name="tanggal_pembuatan" class="oe_inline"/>
+                        <field name="tanggal_diterima" class="oe_inline"/>
+                        <field name="tanggal_diterima_atasan_pejabat_penilai" class="oe_inline"/>
+                        <field name="user_id"/> <!--groups="base.group_no_one,kinerja_skp.group_prestasi_kerja_verifikatur" options="{'no_create': True,'no_open': True}"-->
+                    </group>
+                    <footer>
+                    <div>
+                        <button type="object" name="print_report" string="Simpan Laporan Form Prestasi Kerja"/>
+                          or
+                        <button special="cancel" string="Cancel" class="oe_link"/>
+                    </div>
+                    </footer>
+                </form>
+            </field>
+		</record>
+
+        <record model="ir.actions.act_window" id="laporan_form_prestasi_kerja_action">
+            <field name="name">Form Prestasi Kerja</field>
+            <field name="res_model">laporan.form.prestasi.kerja</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="laporan_form_prestasi_kerja_wizard"/>
+        </record>
+
+
+		<!-- Definisi Report -->
+		<report
+            id="laporan_form_prestasi_kerja"
+            string="Form Prestasi Kerja"
+            model="rekapitulasi.skp.tahunan"
+            report_type="qweb-pdf"
+            file="laporan_form_prestasi_kerja.template_laporan_form"
+            name="laporan_form_prestasi_kerja.template_laporan_form"
+		/>
+    </data>
+</odoo>

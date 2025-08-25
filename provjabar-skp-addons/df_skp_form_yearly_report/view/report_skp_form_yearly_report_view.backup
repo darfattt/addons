@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <template id="report_skp_form_yearly_report">
+        <t t-call="report.html_container">
+        	
+        	<div class="page">
+<style>
+body{
+    font-family: verdana,arial,sans-serif;
+	font-size:12px;
+    word-wrap: break-word;
+}
+
+table.header_table {
+	width: 100%;
+    border-width: 0px;
+	border-collapse: collapse;
+    font-size:15px;
+    
+    
+}
+table.header_table td {
+	padding: 5px;
+    text-align: center;
+}
+table.sub_header_table {
+    width: 100%;
+	border-collapse: collapse;
+    font-size:13px;
+}
+table.sub_header_table td {
+	padding: 5px;
+    text-align: left;
+}
+table.content_summary {
+	width: 100%;
+    border-collapse: collapse !important;    
+    
+}
+table.content_summary td {
+    border: 1px solid #000 !important;
+    padding: 3px;
+    vertical-align: top;
+    text-align: left;
+}
+.atribut_peg_no{
+    width:6px;
+}
+.atribut_peg_data{
+     width:70%;
+}
+.nilai_summary_no{
+    width:6px;
+}    
+.text_left{
+	text-align: left;
+}
+.text_center{
+	text-align: center;
+}
+.to_ttd_tgl{
+	font-size:10px;
+    padding-top: 100px;
+    padding-left:400px;
+    padding-bottom:10px;
+}
+.ttd_right{
+    font-size:10px;
+    padding-left: 400px;
+    text-align: center;
+    padding-bottom: 10px;
+    
+}
+.ttd_left{
+    font-size:10px;
+    padding-right: 400px;   
+    text-align: center;
+    padding-bottom: 10px;
+    
+}
+.ttd_tgl{
+	font-size:10px;
+     padding-top: 100px; 
+     padding-left:30px;
+     padding-bottom:10px;
+}
+.break_me { page-break-before: always; }
+</style>           	
+			     <t t-foreach="get_atribut_kepegawaian(data)" t-as="e">
+			     <t t-foreach="get_recap_yearly_report_raw(data)" t-as="data_rekap_tahunan_pegawai">
+			     		<div class="text-center">
+			     			<h4>FORMULIR PENILAIAN PRESTASI KERJA</h4>
+			     			<h4> PEGAWAI NEGERI SIPIL</h4>
+				        </div>
+			            <table class="sub_header_table">
+				            <tr>
+				                 <td  width="50%"> </td>
+				                 <td>  JANGKA WAKTU PENILAIAN   </td>
+				            </tr>
+				            <tr>
+				                <td  >  <span t-esc="e.company_id and e.company_id.name or ''"/> </td>
+				                <td>  	1 Januari sd 31 Desember  <span t-esc="data['form']['period_year']"/> </td>
+				            </tr>
+				    	</table>
+				    	<table class="content_summary" >
+					        <tr>
+					            <td  rowspan="6" class="atribut_peg_no" >1. </td>
+					            <td  colspan="2">  YANG DINILAI</td>
+					        </tr>
+					        <tr>
+					            <td><span>a</span>.Nama</td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.fullname"/></td>
+					        </tr>
+					        <tr>
+					             <td  >b. N I P </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.nip"/></td>
+					        </tr>
+					        <tr>
+					            <td  >c. Pangkat, Golongan Ruang </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.golongan_id and e.golongan_id.name or ''"/></td>
+					        </tr>
+					        <tr>
+					            <td  >d. Jabatan / Pekerjaan </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.job_id and e.job_id.name or ''"/></td>
+					        </tr>
+					        <tr>
+					            <td  >e. Unit Organisasi </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.department_id and e.department_id.name or ''"/></td>
+					        </tr>
+					        
+					        <tr>
+					            <td   rowspan="6" class="atribut_peg_no"  >2. </td>
+					            <td colspan="2" width="6px"  >  PEJABAT PENILAI</td>
+					        </tr>
+					        <tr>
+					            <td  >a. Nama </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_atasan and e.user_id_atasan.fullname or ''"/> </td>
+					        </tr>
+					        <tr>
+					             <td  >b. N I P </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_atasan and e.user_id_atasan.nip or ''"/>   </td>
+					        </tr>
+					        <tr>
+					            <td  >c. Pangkat, Golongan Ruang </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_atasan and e.user_id_atasan.golongan_id and e.user_id_atasan.golongan_id.name  or ''"/>  </td>
+					        </tr>
+					        <tr>
+					            <td  >d. Jabatan / Pekerjaan </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_atasan and e.user_id_atasan.job_id and e.user_id_atasan.job_id.name  or ''"/> </td>
+					        </tr>
+					        <tr>
+					            <td  >e. Unit Organisasi </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_atasan and e.user_id_atasan.department_id and e.user_id_atasan.department_id.name  or ''"/> </td>
+					        </tr>
+					        
+					        <tr>
+					            <td  rowspan="6" class="atribut_peg_no"   >3. </td>
+					            <td  colspan="2" width="6px" >  ATASAN PEJABAT PENILAI</td>
+					        </tr>
+					        <tr>
+					            <td  >a. Nama </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_banding and e.user_id_banding.fullname or ''"/> </td>
+					        </tr>
+					        <tr>
+					             <td  >b. N I P </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_banding and e.user_id_banding.nip or ''"/>   </td>
+					        </tr>
+					        <tr>
+					            <td  >c. Pangkat, Golongan Ruang </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_banding and e.user_id_banding.golongan_id and e.user_id_banding.golongan_id.name  or ''"/>  </td>
+					        </tr>
+					        <tr>
+					            <td  >d. Jabatan / Pekerjaan </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_banding and e.user_id_banding.job_id and e.user_id_banding.job_id.name  or ''"/> </td>
+					        </tr>
+					        <tr>
+					            <td  >e. Unit Organisasi </td>
+					            <td class="atribut_peg_data" >  <span t-esc="e.user_id_banding and e.user_id_banding.department_id and e.user_id_banding.department_id.name  or ''"/> </td>
+					        </tr>
+					    </table>
+					    <br/>
+					    <table class="content_summary" >
+					        <tr>
+					            <td  rowspan="11" class="nilai_summary_no" >4. </td>
+					            <td  colspan="4">  UNSUR YANG DINILAI</td>
+					            <td style="text-align:center;" >  JUMLAH</td>
+					        </tr>
+				        	
+					        <tr>
+					            <td  style="height:40px;vertical-align: middle;" colspan="4">  a. Sasaran Kerja Pegawai (SKP) ( <span t-esc="get_concat_nilai_skp(data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_skp),'60%',data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.fn_nilai_tambahan, data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.fn_nilai_kreatifitas)"  /> )</td>
+					            <td  style="text-align:center;vertical-align: middle;" >  <span t-esc="data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_skp_tambahan_percent) or ''"/> </td>
+					        </tr>
+					    	
+					        <tr>
+					            <td  rowspan="9">  b. Perilaku Kerja</td>
+					            <td  >  1. Orientasi Pelayanan </td>
+					            <td  style="text-align:right;">   <span t-esc="data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_pelayanan) or ''"/> </td>
+					            <td  style="text-align:center;">  <span t-esc="data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.indeks_nilai_pelayanan or ''"/> </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  2. Integritas </td>
+					            <td  style="text-align:right;">   <span t-esc="data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_integritas) or ''"/> </td>
+					            <td  style="text-align:center;">  <span t-esc="data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.indeks_nilai_integritas or ''"/> </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  3. Komitmen </td>
+					            <td  style="text-align:right;">   <span t-esc="data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_komitmen) or ''"/> </td>
+					            <td  style="text-align:center;">  <span t-esc="data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.indeks_nilai_komitmen or ''"/> </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  4. Disiplin </td>
+					            <td  style="text-align:right;">   <span t-esc="data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_disiplin) or ''"/> </td>
+					            <td  style="text-align:center;">  <span t-esc="data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.indeks_nilai_disiplin or ''"/> </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  5. Kerjasama </td>
+					            <td  style="text-align:right;">   <span t-esc="data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_kerjasama) or ''"/> </td>
+					            <td  style="text-align:center;">  <span t-esc="data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.indeks_nilai_kerjasama or ''"/> </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  6. Kepemimpinan </td>
+					            <td  style="text-align:right;">   <span t-esc="parsing_nilai_kepemimpinan(data_rekap_tahunan_pegawai,1) and formatLang(parsing_nilai_kepemimpinan(data_rekap_tahunan_pegawai,1)) or '-' "/> </td>
+					            <td  style="text-align:center;">  <span t-esc="parsing_nilai_kepemimpinan(data_rekap_tahunan_pegawai,2) or '-' "/> </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  7. Jumlah </td>
+					            <td  style="text-align:right;">  <span t-esc=" data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.total_perilaku) or '' "/> </td>
+					            <td  >  - </td>
+					            <td  >   </td>
+					        </tr>
+					        <tr>
+					            <td  >  8. Nilai rata-rata </td>
+					            <td  style="text-align:right;">  <span t-esc=" data_rekap_tahunan_pegawai and formatLang(get_rata_rata_nilai_perilaku(data_rekap_tahunan_pegawai)) or '' "/> </td>
+					            <td  >  - </td>
+					            <td  >   </td>
+					        </tr>
+					        
+					        <tr>
+					            <td  colspan="3">  9. Nilai Perilaku Kerja ( <span t-esc="get_concat_nilai_perilaku(data_rekap_tahunan_pegawai and formatLang(get_rata_rata_nilai_perilaku(data_rekap_tahunan_pegawai)),'40%')" /> )</td>
+					            <td  style="text-align:center;">  <span t-esc=" data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_perilaku_percent) or '' "/> </td>
+					        </tr>
+					        
+					         <tr>
+					            <td  style="height:40px;text-align:center;vertical-align: middle;" colspan="5" rowspan="2">  Nilai Prestasi Kerja</td>
+					            <td  style="text-align:center;vertical-align: middle;" >  <span t-esc=" data_rekap_tahunan_pegawai and formatLang(data_rekap_tahunan_pegawai.nilai_total) or '' "/>  </td>
+					        </tr>
+					        <tr>
+					            <td  style="text-align:center;vertical-align: middle;" >  <span t-esc=" data_rekap_tahunan_pegawai and data_rekap_tahunan_pegawai.indeks_nilai_total or '' "/>  </td>
+					        </tr>
+					    </table>
+					    <p class="break_me"/> 
+					    <br />
+					     <table class="content_summary" >
+					        <tr>
+					            <td   class="atribut_peg_no" >5. </td>
+					            <td>  KEBERATAN DARI PEGAWAI NEGERI SIPIL YANG DINILAI (APABILA ADA)
+					                    <div class="ttd_tgl">Tanggal, ..........................................</div>                 
+					            </td>
+					        </tr>
+					        <tr>
+					            <td   class="atribut_peg_no" >6. </td>
+					            <td  >  TANGGAPAN PEJABAT PENILAI ATAS KEBERATAN
+					                    <div class="to_ttd_tgl">Tanggal, ..........................................</div>                 
+					            </td>
+					        </tr>
+					        <tr>
+					            <td   class="atribut_peg_no" >7. </td>
+					            <td  >  KEPUTUSAN ATASAN PEJABAT PENILAI ATAS KEBERATAN
+					                    <div class="to_ttd_tgl">Tanggal, ..........................................</div>                 
+					            </td>
+					        </tr>
+					        <tr>
+					            <td   class="atribut_peg_no" >8. </td>
+					            <td  >  REKOMENDASI
+					                         <br/><br/><br/><br/><br/>
+					            </td>
+					        </tr>
+					        <tr>
+					            <td   class="atribut_peg_no" >10. </td>
+					            <td  >  
+					                   <div class="ttd_right"> 
+					                       <div > 9.  DIBUAT TANGGAL, <span t-esc="get_format_date(data['form']['print_date'],0)"/>   </div>    
+					                       <div > PEJABAT PENILAI</div>    
+					                       <br/><br/><br/><br/>                     
+					                       <div > (  <span t-esc="e.user_id_atasan and e.user_id_atasan.fullname or ''"/>  ) </div>  
+					                       <div > NIP.  <span t-esc="e.user_id_atasan and e.user_id_atasan.nip or ''"/> </div>
+					                   </div>    
+					                    <div class="ttd_left"> 
+					                       <div > 10.  DITERIMA TANGGAL,<span t-esc="get_format_date(data['form']['print_date'],7)"/> </div>    
+					                       <div > PEGAWAI NEGERI SIPIL YANG DINILAI</div>    
+					                       <br/><br/><br/><br/>                     
+					                       <div > (  <span t-esc="e and e.fullname or ''"/>  ) </div>  
+					                       <div > NIP.  <span t-esc="e and e.nip or ''"/> </div>
+					                   </div> 
+					                    <div class="ttd_right"> 
+					                       <div > 11.  DITERIMA TANGGAL,<span t-esc="get_format_date(data['form']['print_date'],14)"/> </div>    
+					                       <div > ATASAN PEJABAT YANG MENILAI</div>    
+					                       <br/><br/><br/><br/>                     
+					                       <div > (  <span t-esc="e.user_id_banding and e.user_id_banding.fullname or ''"/>  ) </div>  
+					                       <div > NIP.  <span t-esc="e.user_id_banding and e.user_id_banding.nip or ''"/> </div>    
+					                   </div> 
+					            </td>
+					            
+					        </tr>
+					    </table>
+			     </t>
+			     </t>
+            </div>
+        </t>
+        
+    </template>
+</data>
+</openerp>

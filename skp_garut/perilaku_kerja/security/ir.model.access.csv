@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_perilaku_kerja_pegawai,perilaku.kerja,model_perilaku_kerja,kinerja_skp.group_prestasi_kerja_pegawai,1,1,1,0
+access_perilaku_kerja_verifikatur,perilaku.kerja,model_perilaku_kerja,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,0,0
+access_konfigurasi_perilaku_kerja_pegawai,konfigurasi.perilaku.kerja,model_konfigurasi_perilaku_kerja,kinerja_skp.group_prestasi_kerja_pegawai,1,0,0,0
+access_konfigurasi_perilaku_kerja_verifikatur,konfigurasi.perilaku.kerja,model_konfigurasi_perilaku_kerja,kinerja_skp.group_prestasi_kerja_verifikatur,1,1,1,1

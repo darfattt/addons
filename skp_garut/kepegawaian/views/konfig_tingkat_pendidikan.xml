@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Tingkat Pendidikan Tree =============================================== -->
+        <record id="view_konfig_tingkat_pendidikan_tree" model="ir.ui.view">
+		    <field name="name">konfig.tingkat.pendidikan.tree</field>
+		    <field name="model">tingkat.pendidikan</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Tingkat Pendidikan">
+					<field name="name"/>
+		            <field name="deskripsi"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Tingkat Pendidikan Form =============================================== -->
+        <record id="view_konfig_tingkat_pendidikan_form" model="ir.ui.view">
+		    <field name="name">konfig.tingkat.pendidikan.form</field>
+		    <field name="model">tingkat.pendidikan</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Tingkat Pendidikan" version="7.0">
+		           <sheet>
+			            <group col="2">
+                            <field name="name"/>
+                            <field name="deskripsi"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Tingkat Pendidikan Menu Action =============================================== -->
+        <record id="action_tingkat_pendidikan" model="ir.actions.act_window">
+		    <field name="name">Tingkat Pendidikan</field>
+		    <field name="res_model">tingkat.pendidikan</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>	
+	<record model="ir.ui.view" id="suggestion_system_penyebab">
+        <field name="name">Suggestion System (Penyebab)</field>
+        <field name="model">suggestion.system.penyebab.line</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="penyebab"></field>
+                        </group>
+                    </group>
+                    <notebook colspan="5">
+                        <page string="Attachment">
+                            <field name="attachment" widget="one2many_list">
+                                <tree editable="bottom" create="true">
+                                    <field name="attachment" filename="attachment_name" type="image"/>
+                                	<field name="attachment_name" invisible="0"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+		</field>
+	</record>
+
+	<record id="action_suggestion_system_penyebab" model="ir.actions.act_window">
+		<field name="name">Suggestion System (Penyebab)</field>
+		<field name="res_model">suggestion.system.penyebab.line</field>
+		<field name="view_mode">form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">
+			</p>
+		</field>
+	</record>
+
+	<record model="ir.ui.view" id="suggestion_system_hasil">
+        <field name="name">Suggestion System (Hasil dan Dampak Perbaikan)</field>
+        <field name="model">suggestion.system.hasil.line</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="hasil"></field>
+                        </group>
+                    </group>
+                    <notebook colspan="5">
+                        <page string="Attachment">
+                            <field name="attachment" widget="one2many_list">
+                                <tree editable="bottom" create="true">
+                                    <field name="attachment" filename="attachment_name"  type="image"/>
+                                	<field name="attachment_name" invisible="0"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+		</field>
+	</record>
+
+	<record id="action_suggestion_system_hasil" model="ir.actions.act_window">
+		<field name="name">Suggestion System (Hasil dan Dampak Perbaikan)</field>
+		<field name="res_model">suggestion.system.hasil.line</field>
+		<field name="view_mode">form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">
+			</p>
+		</field>
+	</record>
+
+    <record model="ir.ui.view" id="suggestion_keadaan_sebelum_sesudah">
+        <field name="name">Suggestion System (Keadaan Sebelum dan Sesudah)</field>
+        <field name="model">suggestion.system.keadaan.line</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group sring="Keadaan Sebelum dan Sesudah">
+                        <group>
+                            <field name="k_sebelum"/>
+                            <field name="k_sebelum_attachment" filename="k_sebelum_attachment_name"/>
+                            <field name="k_sebelum_attachment_name" invisible="1"/>
+                            <field name="k_sebelum_attachment_view" nolabel="1" widget="pdf_viewer" colspan="2"/>
+                        </group>
+                        <group>
+                            <field name="k_sesudah"/>
+                            <field name="k_sesudah_attachment" filename="k_sesudah_attachment_name"/>
+                            <field name="k_sesudah_attachment_name" invisible="1"/>
+                            <field name="k_sesudah_attachment_view" nolabel="1" widget="pdf_viewer" colspan="2"/>
+                        </group>
+                    </group>
+                    <div style="color:red;">*Download the file attachment above if the file view doesnt appear.</div>
+                </sheet>
+            </form>
+		</field>
+	</record>
+    <record id="action_suggestion_system_keadaan_sebelum_sesudah" model="ir.actions.act_window">
+		<field name="name">Suggestion System (Keadaan Sebelum dan Sesudah)</field>
+		<field name="res_model">suggestion.system.keadaan.line</field>
+		<field name="view_mode">form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">
+			</p>
+		</field>
+	</record>
+
+
+
+
+    <record model="ir.ui.view" id="suggestion_penyebab_attachment">
+        <field name="name">Suggestion System (Penyebab Attachment)</field>
+        <field name="model">suggestion.system.penyebab.attachment</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group sring="Penyebab Attachment">
+                        <field name="attachment" filename="attachment_name"/>
+                        <field name="attachment_name" invisible="1"/>
+                        <field name="attachment_view" nolabel="1" widget="pdf_viewer" colspan="2"/>
+                    </group>
+                    <div style="color:red;">*Download the file attachment above if the file view doesnt appear.</div>
+                </sheet>
+            </form>
+		</field>
+	</record>
+    <record id="action_suggestion_system_penyebab_attachment" model="ir.actions.act_window">
+		<field name="name">Suggestion System (Penyebab Attachment)</field>
+		<field name="res_model">suggestion.system.penyebab.attachment</field>
+		<field name="view_mode">form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">
+			</p>
+		</field>
+	</record>
+
+    <record model="ir.ui.view" id="suggestion_hasil_attachment">
+        <field name="name">Suggestion System (hasil Attachment)</field>
+        <field name="model">suggestion.system.hasil.attachment</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group sring="Hasil Attachment">
+                        <field name="attachment" filename="attachment_name"/>
+                        <field name="attachment_name" invisible="1"/>
+                        <field name="attachment_view" nolabel="1" widget="pdf_viewer" colspan="2"/>
+                    </group>
+                    <div style="color:red;">*Download the file attachment above if the file view doesnt appear.</div>
+                </sheet>
+            </form>
+		</field>
+	</record>
+    <record id="action_suggestion_system_hasil_attachment" model="ir.actions.act_window">
+		<field name="name">Suggestion System (hasil Attachment)</field>
+		<field name="res_model">suggestion.system.hasil.attachment</field>
+		<field name="view_mode">form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">
+			</p>
+		</field>
+	</record>
+
+	<record model="ir.ui.view" id="suggestion_system_standarisasi">
+        <field name="name">Suggestion System Standarisasi</field>
+        <field name="model">suggestion.system.standarisasi.line</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="standarisasi"></field>
+                        </group>
+                    </group>
+                    <notebook colspan="5">
+                        <page string="Attachment">
+                            <field name="attachment" widget="one2many_list">
+                                <tree editable="bottom" create="true">
+                                    <field name="attachment" filename="attachment_name"  type="image"/>
+                                	<field name="attachment_name" invisible="0"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+		</field>
+	</record>
+
+	<record id="action_suggestion_system_standarisasi" model="ir.actions.act_window">
+		<field name="name">Suggestion System Standarisasi</field>
+		<field name="res_model">suggestion.system.standarisasi.line</field>
+		<field name="view_mode">form</field>
+		<field name="help" type="html">
+			<p class="oe_view_nocontent_create">
+			</p>
+		</field>
+	</record>
+
+</odoo>

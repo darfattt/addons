@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!--action-->
+        <record id="action_warkum_order_process_so_view" model="ir.ui.view">
+            <field name="name">Process Order</field>
+            <field name="model">warkum.order.wizard</field>
+            <field name="arch" type="xml">
+            <form string="Process Order">
+                <field name="warkum_order_raw_ids" invisible="1"/>
+
+                <footer>
+                    <button string="Do Process" name="process_order" type="object" default_focus="1" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+            </field>
+        </record>
+        <record id="action_warkum_order_process_so" model="ir.actions.act_window">
+            <field name="name">Process Order</field>
+            <field name="res_model">warkum.order.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="action_warkum_order_process_so_view"/>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_warkum_order_raw" />
+            <field name="binding_view_types">list</field>
+        </record>
+
+</odoo>

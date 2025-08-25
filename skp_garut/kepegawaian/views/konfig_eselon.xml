@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Eselon Tree =============================================== -->
+        <record id="view_konfig_eselon_tree" model="ir.ui.view">
+		    <field name="name">konfig.eselon.tree</field>
+		    <field name="model">eselon</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Eselon">
+					<field name="kode"/>
+					<field name="name"/>
+		            <field name="sequence"/>
+		            <field name="deskripsi"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Eselon Form =============================================== -->
+        <record id="view_konfig_eselon_form" model="ir.ui.view">
+		    <field name="name">konfig.eselon.form</field>
+		    <field name="model">eselon</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Eselon" version="7.0">
+		           <sheet>
+			            <group col="2">
+			                <field name="kode"/>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="deskripsi"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Eselon Menu Action =============================================== -->
+        <record id="action_eselon" model="ir.actions.act_window" >
+		    <field name="name">Eselon</field>
+		    <field name="res_model">eselon</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

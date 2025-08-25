@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+<!-- =========================================  konfigurasi_perilaku_kerja Tree =============================================== -->
+
+		<record id="view_konfigurasi_perilaku_kerja_tree" model="ir.ui.view">
+            <field name="name">konfigurasi.perilaku.kerja.tree</field>
+            <field name="model">konfigurasi.perilaku.kerja</field>
+            <field name="arch" type="xml">
+                <tree string="Konfigurasi Umum">
+                    	<field name="periode_tahun"/>
+						<field name="periode_bulan"/>
+                        <field name="jumlah_apel_pagi" />
+                        <field name="jumlah_hari_kerja" />
+                        <field name="jumlah_jam_kerja"/>
+                        <field name="jumlah_upacara_hari_besar"/>
+                        <field name="active" invisible="True"/>
+                </tree>
+            </field>
+        </record>
+        
+ 		 <record id="view_konfigurasi_perilaku_kerja_form" model="ir.ui.view">
+            <field name="name">konfigurasi.perilaku.kerja.form</field>
+            <field name="model">konfigurasi.perilaku.kerja</field>
+            <field name="arch" type="xml">
+                <form string="Konfigurasi Perilaku Kerja">
+                    <group col="4">
+                        <field name="name"/>
+                       <field name="periode_tahun"/>
+						<field name="periode_bulan"/>
+                        <field name="jumlah_apel_pagi" />
+                        <field name="jumlah_hari_kerja" />
+                        <field name="jumlah_jam_kerja"/>
+                        <field name="jumlah_upacara_hari_besar"/>
+                        <field name="deskripsi"/>
+                        <field name="active"/>
+                    </group>                    
+                </form>
+            </field>
+        </record>
+		
+		 <record model="ir.actions.act_window" id="konfigurasi_perilaku_kerja_action">
+            <field name="name">Konfigurasi Umum</field>
+            <field name="res_model">konfigurasi.perilaku.kerja</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p >
+                Tekan Tombol Create Untuk Menambahkan Data
+              </p>
+            </field>
+        </record>
+</odoo>

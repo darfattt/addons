@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		
+		
+		<record id="action_data_pribadi" model="ir.actions.act_window">
+			<field name="name">Pegawai</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">res.partner</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">kanban,form</field>
+			<field name="domain">[('user_id','=',uid)]</field>
+			<field name="help" type="html">
+			<p >
+			  Anda Belum Aktifasi, Silahkan Hubungi Petugas Verifikasi / Petugas Yang Berwenang
+			</p>
+			</field>
+		</record>
+		
+		<record model="ir.actions.act_window.view" id="action_data_pribadi_pegawai_form_view">
+			<field eval="2" name="sequence"/>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_partner_employee.data_pegawai_form_view"/>
+			<field name="act_window_id" ref="action_data_pribadi"/>
+		</record>
+		<record model="ir.actions.act_window.view" id="action_data_pribadi_pegawai_kanban_view">
+			<field eval="1" name="sequence"/>
+			<field name="view_mode">kanban</field>
+			<field name="view_id" ref="df_partner_employee.data_pegawai_kanban_view"/>
+			<field name="act_window_id" ref="action_data_pribadi"/>
+		</record>
+		
+		<menuitem id="menu_data_pribadi" name="Info Kepegawaian" parent="df_partner_employee.menu_data_kepegawaian" sequence="7" groups="df_project.group_project_user"/>
+		<menuitem action="action_data_pribadi" id="menu_my_employee" name="Data Pribadi" parent="menu_data_pribadi" sequence="1"  groups="df_project.group_project_user"/>
+	</data>
+</openerp>

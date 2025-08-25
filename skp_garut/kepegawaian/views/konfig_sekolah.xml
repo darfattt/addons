@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Sekolah Tree =============================================== -->
+        <record id="view_konfig_sekolah_tree" model="ir.ui.view">
+		    <field name="name">konfig.sekolah.tree</field>
+		    <field name="model">sekolah</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Sekolah">
+					<field name="name"/>
+		            <field name="lokasi"/>
+                    <field name="tipe_sekolah"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Sekolah Form =============================================== -->
+        <record id="view_konfig_sekolah_form" model="ir.ui.view">
+		    <field name="name">konfig.sekolah.form</field>
+		    <field name="model">sekolah</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Sekolah" version="7.0">
+		           <sheet>
+			            <group col="2">
+                            <field name="name"/>
+	                        <field name="lokasi"/>
+                            <field name="tipe_sekolah"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Sekolah Menu Action =============================================== -->
+        <record id="action_sekolah" model="ir.actions.act_window">
+		    <field name="name">Sekolah</field>
+		    <field name="res_model">sekolah</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

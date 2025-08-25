@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--Wizard For Raise Apprval Messages Thesis ORIC-->
+        <record id="wizard_message_form_for_revise" model="ir.ui.view">
+            <field name="name">Revise Wizard From View</field>
+            <field name="model">wizard.revise.ss</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Message">
+                    <!-- <h4 style="color:red;">
+                        APAKAH ANDA YAKIN TRANSAKSI SUDAH BENAR DAN TELAH MELAKUKAN PENGECEKAN KEBENARAN PENERIMAAN PEMBAYARANNYA SECARA BENAR DAN LENGKAP?
+                    </h4> -->
+                    <field name="text" nolabel="1" placeholder="Insert Revise Reason Here.." required="1"/>
+                    <footer>
+                        <button name="yes_oric" type="object" string="Revise" class="oe_highlight"/>                             
+                        <button special="cancel" string="Cancel"/>                    
+                    </footer>                                    
+                </form>
+            </field>
+        </record>
+
+        <record id="wizard_message_action_for_revise" model="ir.actions.act_window">
+            <field name="name">Revise Wizard Action</field>
+            <field name="res_model">wizard.revise.ss</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

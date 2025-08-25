@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <menuitem id="perilaku_kerja_sub_menu_root"
+              name="Perilaku Kerja"
+              parent="kinerja_skp.prestasi_kerja_sub_menu_root"
+              sequence="5"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai"
+              />
+    <menuitem id="perilaku_kerja_bulanan_menu"
+              name="Realisasi Bulanan"
+              parent="perilaku_kerja_sub_menu_root"
+              sequence="2"
+              action="perilaku_kerja_bulanan_action"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai"
+              />
+    <menuitem id="penilaian_perilaku_kerja_bulanan_pegawai_menu"
+              name="Perilaku Kerja"
+              parent="kinerja_skp.penilaian_prestasi_kerja_sub_menu_root"
+              sequence="4"
+              action="penilaian_perilaku_kerja_bulanan_action"
+              />
+    <menuitem id="verifikasi_perilaku_kerja_bulanan_pegawai_menu"
+              name="Perilaku Kerja"
+              parent="kinerja_skp.verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="5"
+              action="verifikasi_perilaku_kerja_bulanan_action"
+              />
+    <menuitem id="verifikatur_perilaku_kerja_bulanan_pegawai_menu"
+              name="Perilaku Kerja"
+              parent="kinerja_skp.data_prestasi_kerja_sub_menu_root"
+              sequence="13"
+              action="verifikatur_perilaku_kerja_bulanan_action"
+              />
+    <menuitem id="konfigurasi_perilaku_kerja_menu"
+              name="Konfigurasi Perilaku Kerja"
+              parent="kinerja_skp.konfigurasi_prestasi_kerja_sub_menu_root"
+              sequence="4"
+              action="konfigurasi_perilaku_kerja_action"
+              />
+
+</odoo>

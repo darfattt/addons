@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+
+		<record id="view_skp_employee_yearly_tree" model="ir.ui.view">
+            <field name="name">skp.employee.yearly.tree</field>
+            <field name="model">skp.employee.yearly</field>
+            <field name="arch" type="xml">
+                <tree string="Rekapitulasi Tahunan">
+                    <field name="employee_company_id" invisible="True"/>
+                    <field name="user_id_bkd" invisible="True"/>
+                    <field name="employee_id"/>
+                    <field name="target_period_year"/>
+                    <field name="jml_skp"/>
+                    <field name="jml_skp_done"/>
+                    <field name="jml_realisasi_skp"/>
+                    <field name="nilai_skp"/>
+                    
+                    <field name="jml_perilaku"/>
+                    <field name="nilai_perilaku"/>
+                    <field name="nilai_pelayanan"/>
+                    <field name="nilai_integritas"/>
+                    <field name="nilai_komitmen"/>
+                    <field name="nilai_disiplin"/>
+                    <field name="nilai_kerjasama"/>
+                    <field name="nilai_kepemimpinan"/>
+
+                    <field name="nilai_skp_percent"/>
+					<field name="fn_nilai_tambahan"/>
+                    <field name="fn_nilai_kreatifitas"/>
+                    <field name="nilai_skp_tambahan_percent"/>
+                    <field name="nilai_perilaku_percent"/>
+                    <field name="nilai_total"/>
+                    <field name="indeks_nilai_total"/>
+                    
+                </tree>
+            </field>
+        </record>
+        
+ 		 <record id="view_skp_employee_yearly_form" model="ir.ui.view">
+            <field name="name">skp.employee.yearly.form</field>
+            <field name="model">skp.employee.yearly</field>
+            <field name="arch" type="xml">
+                <form string="Rekapitulasi Tahunan" version="7.0">
+                     <header>
+                        <button name="do_yearly_calculation" type="object" string="Perbaharui Perhitungan Total"
+                                groups="df_project.group_project_evaluated_bkd"
+                                help="Tombol ini akan memproses akulumasi perhitungan SKP Tahunan, Tugas Tambahan,Kreatifitas Tahunan
+                                dan Akumulasi Perilaku Bulanan" />
+                        </header>
+                    <sheet>
+                    <div class="oe_title">
+                        <h1>
+                        <field name="employee_id"/>
+                        </h1>
+                        <h2>
+                        <field name="employee_company_id" invisible="False"/>
+                        <field name="company_id" invisible="True"/>
+                        <field name="user_id_bkd" invisible="True"/>
+                        <field name="user_id" invisible="True"/>
+                        <field name="target_period_year"/>
+                        </h2>
+                    </div>
+                        <div class="oe_right">
+                           <h1>
+	                         <field name="indeks_nilai_total"/>
+                            </h1>
+                        </div>
+                    <group col="2">
+                            <group></group>
+                             <group></group>
+                    </group>
+
+                    <group col="2">
+
+                        <group>
+                            <field name="nilai_skp"/>
+                            <field name="fn_nilai_tambahan"/>
+                            <field name="fn_nilai_kreatifitas"/>
+                            <field name="nilai_perilaku"/>
+                        </group>
+                        <group>
+                            <field name="nilai_skp_percent"/>
+                            <br/><br/>
+                    	    <field name="nilai_skp_tambahan_percent"/>
+                            <field name="nilai_perilaku_percent" />
+                            <hr/> <hr/>
+                            <field name="nilai_total"/>
+
+                        </group>
+	                </group>
+                        <hr/>
+                        <group col="2">
+                            <group>
+                                <field name="jml_skp"/>
+                                <field name="jml_realisasi_skp" invisible="True"/>
+                                <field name="jml_skp_done"/>
+                                <hr/><hr/>
+                                <field name="jml_perilaku"/>
+
+                                <field name="nilai_pelayanan"/>
+                                <field name="nilai_integritas"/>
+                                <field name="nilai_komitmen"/>
+                                <field name="nilai_disiplin"/>
+                                <field name="nilai_kerjasama"/>
+                                <field name="nilai_kepemimpinan"/>
+                            </group>
+                            <group>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_data_skp_tahunan_filter_custom">
+			<field name="name">skp.employee.yearly.search</field>
+			<field name="model">skp.employee.yearly</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Pencarian...">
+					<field name="employee_id" string="Nama Pegawai"/>
+
+            <!--        <field name="employee_company_id" string="OPD"/>-->
+
+                    <group expand="0" string="Group By...">
+                        <filter string="Tahun" icon="terp-personal+" domain="[]" context="{'group_by':'target_period_year'}"/>
+<!--
+                        <filter string="OPD" icon="terp-go-home" domain="[]" context="{'group_by':'employee_company_id'}" />
+-->
+                    </group>
+				</search>
+			</field>
+		</record>
+
+        <record model="ir.actions.act_window" id="action_menu_skp_employee_yearly">
+            <field name="name">Rekapitulasi Tahunan</field>
+            <field name="res_model">skp.employee.yearly</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id','=',uid)]</field>
+            <field name="help" type="html">
+              <p >
+                
+              </p>
+            </field>
+        </record>
+        
+		<menuitem action="action_menu_skp_employee_yearly" id="menu_skp_employee_yearly" name="Prestasi Kerja Tahunan" parent="menu_rekapitulasi" sequence="2"  groups="df_project.group_project_user"/>
+
+    <!--verifikatur-->
+         <record model="ir.actions.act_window" id="action_menu_skp_employee_yearly_verifikatur">
+            <field name="name">Rekapitulasi Tahunan Verifikatur</field>
+            <field name="res_model">skp.employee.yearly</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('user_id_bkd','=',uid)]</field>
+             <field name="search_view_id" ref="view_data_skp_tahunan_filter_custom"/>
+
+            <field name="help" type="html">
+              <p >
+
+              </p>
+            </field>
+        </record>
+
+		<menuitem action="action_menu_skp_employee_yearly_verifikatur" id="menu_skp_employee_yearly_verifikatur" name="Prestasi Kerja Tahunan Unit" parent="menu_rekapitulasi" sequence="3"  groups="df_project.group_project_evaluated_bkd"/>
+
+	<!-- admin -->
+		<record model="ir.actions.act_window" id="action_menu_admin_skp_employee_yearly">
+            <field name="name">Rekapitulasi Tahunan Admin</field>
+            <field name="res_model">skp.employee.yearly</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+             <field name="search_view_id" ref="view_data_skp_tahunan_filter_custom"/>
+            <field name="help" type="html">
+              <p >
+                
+              </p>
+            </field>
+        </record>
+        
+		<menuitem action="action_menu_admin_skp_employee_yearly" id="menu_admin_skp_employee_yearly" name="Hasil Prestasi Kerja Tahunan Pegawai" parent="menu_rekapitulasi" sequence="102"  groups="base.group_no_one"/>
+
+
+
+	</data>
+</openerp>

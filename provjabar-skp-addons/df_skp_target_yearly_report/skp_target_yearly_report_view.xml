@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>      
+
+		<record model="ir.ui.view" id="view_skp_target_yearly_report_wizard">
+            <field name="name">skp.target.yearly.report.wiz</field>
+            <field name="model">skp.target.yearly.report</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Rekapitulasi SKP Per Tahun" version="7.0">
+					<group>
+						<field name="period_year" class="oe_inline"/>
+                        <field name="period_from_date" class="oe_inline"/>
+                        <field name="period_to_date" class="oe_inline"/>
+						<field name="print_date" class="oe_inline"/>
+						<field name="user_id"  groups="base.group_no_one,df_project.group_project_evaluated_bkd" required="True" options="{'no_create': True,'no_open': True}"/>
+
+                        <field name="break_target" class="oe_inline"/>
+						<field name="break_realisasi" class="oe_inline"/>
+                    </group>
+                  <footer>
+                    <div>
+                        <button type="object" name="print_report" string="Simpan Laporan"  icon="gtk-go-down"      />        
+						 or
+						 <button special="cancel" string="Cancel" class="oe_link"/>
+                    </div>
+                </footer>
+                </form>
+            </field>
+		</record>
+        
+       <record model="ir.actions.act_window" id="action_skp_target_yearly_report">
+            <field name="name">Lampiran Penilaian Prestasi Kerja</field>
+            <field name="res_model">skp.target.yearly.report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_skp_target_yearly_report_wizard"/>
+        </record>
+        
+
+		
+		<!--   -->
+		
+		<menuitem action="action_skp_target_yearly_report" id="menu_skp_target_yearly_report" name="Lampiran Penilaian Prestasi Kerja" 
+		parent="df_skp_form_yearly_report.menu_kinerja_yearly" sequence="2"   groups="df_project.group_project_user,df_project.group_project_evaluated_bkd"  />
+		
+		<!-- Definisikan Report -->
+		<report 
+            id="skp_target_yearly_report" 
+            string="Lampiran Penilaian Prestasi Kerja"
+            model="skp.employee.yearly"
+            report_type="qweb-pdf" 
+            file="df_skp_target_yearly_report.report_skp_target_yearly_report"
+            name="df_skp_target_yearly_report.report_skp_target_yearly_report"
+		
+		/>
+        </data>
+</openerp>

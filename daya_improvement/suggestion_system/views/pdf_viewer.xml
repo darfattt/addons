@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="assets_backend" inherit_id="web.assets_backend" name="assets_backend">
+            <xpath expr="." position="inside">
+                <script type="text/javascript"
+                        src="/suggestion_system/static/src/js/pdf_viewer.js"></script>
+            </xpath>
+        </template>
+    </data>
+</odoo>

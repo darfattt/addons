@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="realisasi_kinerja_skp_tahunan_tree_view" model="ir.ui.view">
+        <field name="name">realisasi.kinerja.skp.tahunan.tree</field>
+        <field name="model">kinerja.skp.tahunan</field>
+        <field name="arch" type="xml">
+            <tree string="Realisasi SKP Tahunan" create="false" delete="false" colors="grey:state_realisasi in ('closed','cancelled');blue:state_realisasi == 'evaluated';brown:state_realisasi == 'propose';green:state_realisasi == 'done'"><!---->
+                <field name="state" invisible="True"/>
+                <field name="name"/>
+                <field name="tipe"/>
+                <field name="periode_tahun"/>
+                <field name="target_jumlah_kuantitas_output" />
+                <field name="target_kualitas" />
+                <field name="target_waktu" />
+                <field name="target_angka_kredit" />
+                <field name="target_biaya"   />
+                <field name="nilai_akhir" attrs="{'invisible': [('state_realisasi','!=','done')]}"/><!---->
+                <field name="user_id" groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                <field name="company_id" groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                <field name="state_realisasi"/>
+                <field name="currency_id" invisible="True"/>
+                <field name="pejabat_penilai_user_id" invisible="True"/>
+                <field name="atasan_pejabat_penilai_user_id" invisible="True"/>
+                <field name="tipe_jabatan" invisible="True"/>
+
+            </tree>
+        </field>
+    </record>
+    <!-- =========================================  Realisasi Form =============================================== -->
+     <record id="realisasi_kinerja_skp_tahunan_form_view" model="ir.ui.view">
+        <field name="name">realisasi.kinerja.skp.tahunan.form</field>
+        <field name="model">kinerja.skp.tahunan</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false"  string="Realisasi SKP Tahunan"  version="7.0">
+                <header>
+                    <button type="object" name="set_propose_in_realisasi" class="btn-primary" string="Ajukan Target"  attrs="{'invisible':[('state_realisasi','!=', 'realisasi')]}" confirm="Apakah Anda Yakin Sudah Mengisi Data Dengan Benar?"   groups="kinerja_skp.group_prestasi_kerja_pegawai"/>
+                    <button type="object" name="set_evaluated_in_realisasi" class="btn-primary" string="Ajukan Ke Verifikatur"   attrs="{'invisible':[('state_realisasi','!=', 'propose')]}" groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai"/>
+                    <button type="object" name="action_tolak_penilaian_in_realisasi" class="btn btn-danger" string="Tolak"  attrs="{'invisible':[('state_realisasi','!=', 'propose')]}"  groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai" />
+                    <button type="object" name="set_done_in_realisasi" class="btn-primary" string="Selesai"   attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                    <button type="object" name="set_done_use_target_in_realisasi" class="btn-primary" string="Selesai Dan Hitung Menggunakan Target"   attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                    <button type="object" name="action_tolak_verifikasi_in_realisasi" class="btn btn-danger" string="Tolak"   attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                    <button type="object" name="set_recalculate"  class="btn-primary" string="Hitung Ulang"   attrs="{'invisible':[('state_realisasi','!=', 'done')]}"  groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+
+                    <field name="state" invisible="True"/>
+                    <field name="state_realisasi" widget="statusbar"  readonly="1" statusbar_visible="realisasi,propose,evaluated,done"/>
+                </header>
+                <sheet string="Realisasi SKP Tahunan">
+                    <!--  button -->
+                    <!--<div class="oe_right">-->
+                        <!--<button name="action_work_rejected" string="Tolak" type="object"-->
+                            <!--groups="kinerja_skp.group_prestasi_kerja_verifikatur"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"   />-->
+                        <!--<button name="action_done_use_target" string="Selesai Dan Hitung Menggunakan Target" type="object"-->
+                            <!--groups="kinerja_skp.group_prestasi_kerja_verifikatur"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  />-->
+                        <!--<button name="action_done" type="object" string="Selesai" class="oe_highlight"-->
+                            <!--groups="kinerja_skp.group_prestasi_kerja_verifikatur"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  />-->
+                        <!--<button name="do_recalculate_poin" string="Hitung Ulang" type="object"-->
+                            <!--groups="kinerja_skp.group_prestasi_kerja_verifikatur"  attrs="{'invisible':[('state_realisasi','!=', 'done')]}"   />-->
+                        <!-- <button name="action_set_zero" type="object" string="Set 0 Realisasi Biaya"
+                            groups="kinerja_skp.group_prestasi_kerja_verifikatur"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  />-->
+                    <!--</div>-->
+                    <!-- end button -->
+
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" string="Nama Kegiatan"/>
+                        <h1>
+                        <field name="name" placeholder="Isi Nama Kegiatan Disini...." /><!--readonly="True"-->
+                        </h1>
+                        <field name="kode" placeholder="Isi Kode Kegiatan Jika Ada..." readonly="True"  attrs="{'invisible': [('tipe','!=','dpa_opd_biro')]}"/>
+                    </div>
+
+                    <!--<group col="2" >-->
+                        <!--<div class="oe_right">-->
+                            <!--<ul>-->
+                                <!--<div style="alert_notif" invisible="True" >-->
+                                    <!--<li>-->
+                                    <!--</li>-->
+                                <!--</div>-->
+                                <!--<div  attrs="{'invisible':[('is_suggest','=', False)]}" style="font-size:12px;" >-->
+                                    <!--<li>Terdapat Koreksi Dari Pejabat Penilai </li>-->
+                                <!--</div>-->
+                                <!--<div  attrs="{'invisible':[('is_appeal','=', False)]}"   style="font-size:12px;" >-->
+                                    <!--<li>Terdapat Koreksi Dari Atasan Pejabat Penilai</li>-->
+                                <!--</div>-->
+                                <!--<div  attrs="{'invisible':[('is_control','=', False)]}"  style="font-size:12px;background:#e16c5b;color:#ffffff;text-align:right" >-->
+                                    <!--<li>Terdapat Koreksi Dari Tim Verifikasi</li>-->
+                                <!--</div>-->
+                            <!--</ul>-->
+                        <!--</div>-->
+                    <!--</group>-->
+                    <div class="oe_right">
+                        <label for="user_id" class="oe_edit_only" string="Penanggung Jawab :"/>
+                        <h3>
+                            <field name="user_id" string="Penanggung Jawab" readonly="True"/>
+                        </h3>
+                    </div>
+                    <group col="2" attrs="{'invisible':[('state_realisasi','not in',('done'))]}" class="nilai_kinerja_skp">
+                         <div class="oe_left">
+                            <h3> Nilai : </h3>
+                         </div>
+                         <div class="oe_right">
+                            <h3> <field name="nilai_akhir" attrs="{'invisible':[('state_realisasi','not in',('done'))]}" /></h3>
+                         </div>
+                    </group >
+
+                    <group col="2">
+                        <field name="tipe" /><!--readonly="True"-->
+                        <field name="periode_tahun" readonly="True"/>
+                        <field name='catatan_realisasi' attrs="{'readonly':[('state_realisasi','not in', ('realisasi','draft'))]}"/>
+                        <field name="catatan_realisasi_pejabat_penilai" attrs="{'invisible': [('catatan_realisasi_pejabat_penilai','==',False)], 'readonly':[('state_realisasi','not in', ('propose'))]}"/>
+						<field name="catatan_realisasi_verifikatur" attrs="{'invisible': [('catatan_realisasi_verifikatur','==',False)], 'readonly':[('state_realisasi','not in', ('evaluated'))]}"/>
+						<field name="tipe_jabatan" invisible="True"/>
+                    </group>
+                    <group col="2">
+                    </group>
+                <notebook>
+                    <page string="Target Dan Realisasi" name="target_realisasi">
+                        <group col="1">
+                            <div>
+                                <group col="2">
+                                    <div>
+                                        <group string='Target'>
+                                            <div name="dipa">
+                                                <group  col="2">
+                                                    <field name="target_jumlah_kuantitas_output" /><!--readonly="True"-->
+                                                    <field name="target_satuan_kuantitas_output" options="{'no_create': True,'no_open': True}"/><!--readonly="True"-->
+                                                    <field name="target_kualitas" /><!--readonly="True"-->
+                                                    <field name="target_waktu" /><!--readonly="True"-->
+                                                    <field name="target_satuan_waktu" readonly="True"/>
+                                                </group>
+                                                <group col="2">
+                                                    <field name="target_biaya" options="{'currency_field': 'currency_id'}" readonly="True" attrs="{'required': [('tipe','=','dpa_opd_biro')]}" />
+                                                    <field name="target_angka_kredit" readonly="True"/>
+                                                </group>
+                                            </div>
+                                        </group> <!-- END GROUP TARGET   -->
+                                    </div><!-- END DIV TARGET   -->
+                                    <div string='Realisasi' attrs="{'invisible': [('state_realisasi','in',('draft'))]}" >
+                                        <group string='Realisasi' attrs="{'invisible': [('state_realisasi','in',('draft'))]}" >
+                                            <div name="dipa_realisasi">
+                                                <group  col="2">
+                                                    <field name="realisasi_jumlah_kuantitas_output"
+                                                            attrs="{'readonly':[('state_realisasi','not in', ('realisasi','propose'))],'required':[('state_realisasi','=','realisasi')]}"  />
+                                                    <field name="realisasi_satuan_kuantitas_output"  options="{'no_create': True,'no_open': True}"
+                                                            attrs="{'readonly':[('state_realisasi','not in', ('realisasi','propose'))],'required':[('state_realisasi','=', 'realisasi')]}" />
+                                                    <field name="realisasi_kualitas"
+                                                            attrs="{'readonly':[('state_realisasi','not in', ('realisasi','propose'))],'required':[('state_realisasi','=', 'realisasi')] }"/>
+                                                    <field name="realisasi_waktu"
+                                                             attrs="{'readonly':[('state_realisasi','not in', ('realisasi','propose'))],'required':[('state_realisasi','=', 'realisasi')]}"/>
+                                                    <field name="realisasi_satuan_waktu"
+                                                             attrs="{'readonly':[('state_realisasi','not in', ('realisasi','propose'))],'required':[('state_realisasi','=', 'realisasi')]}" />
+                                                </group>
+                                                <group col="2">
+                                                    <field name="realisasi_biaya"  options="{'currency_field': 'currency_id'}"
+                                                                 attrs="{'readonly':[('state_realisasi','not in', ('realisasi','evaluated'))],'required': [('tipe','=','dpa_opd_biro')]}"/>
+                                                    <!--	<field name="control_biaya"  options="{'currency_field': 'currency_id'}" attrs="{'readonly':[('state_realisasi','not in', ('evaluated'))],'invisible':[('state_realisasi','not in', ('evaluated','rejected_bkd'))],'required':[('tipe','in',('dipa_apbn','dpa_opd_biro','sotk')),('is_control','=',True)]}"/> -->
+                                                    <field name="realisasi_angka_kredit"  attrs="{'readonly':[('state_realisasi','not in', ('realisasi','evaluated'))]}"/>
+                                                 </group>
+                                            </div>
+                                        </group> <!-- END GROUP REALISASI   -->
+                                    </div>    <!-- END DIV REALISASI   -->
+                                </group> <!-- Group Kategori Realisasi & Target  -->
+                                <!--<hr/>-->
+                                <!--<group col="2" >-->
+
+                            </div> <!-- KATEGORI A-D -->
+                        </group>
+                    </page>
+
+                        <page string="Informasi Tambahan">
+                        <group>
+                            <group string="Target">
+                                <!--<field name="is_suggest" invisible="True" />-->
+                                <!--<field name="is_appeal" invisible="True" />-->
+                                <!--<field name="is_control" invisible="True"/>-->
+                                <field name="jumlah_pengajuan_verifikasi" readonly="True"/>
+                            </group>
+                            <group string="Kepegawaian">
+                                <field name="company_id"  readonly="True"/>
+                                <field name="pejabat_penilai_user_id"  attrs="{'readonly':[('state_realisasi','not in',['realisasi', 'draft'])]}"/>
+                                <field name="atasan_pejabat_penilai_user_id"  attrs="{'readonly':[('state_realisasi','not in',['realisasi', 'draft'])]}"/>
+                                <field name="verifikatur_user_id"  attrs="{'readonly':[('state_realisasi','not in',['realisasi', 'draft'])]}"/>
+                                <field name="currency_id"  invisible="True" readonly="True"/>
+                            </group>
+                        </group>
+                        </page>
+
+                        <page string="Detail Nilai" name="nilai" attrs="{'invisible': [('state_realisasi','!=','done')]}">
+                            <group col="4">
+                                <h2>Total : <field name="jumlah_perhitungan" /></h2>
+                            </group>
+                          </page>
+                     </notebook>
+
+                     <!--<group>-->
+                        <!--&lt;!&ndash;  button &ndash;&gt;-->
+                        <!--<div class="oe_right">-->
+                        <!--<button name="action_propose" type="object" string="Ajukan Ke Atasan" confirm="Apakah Anda Yakin Sudah Mengisi Kegiatan Dengan Benar ?"-->
+                            <!--groups="df_project.group_project_user"  attrs="{'invisible':[('state_realisasi','!=', 'realisasi')]}"   />-->
+                        <!--<button name="action_appeal" type="object" string="Ajukan Banding" help="Jika Mengajukan Banding, Berati anda tetap ingin menajukan Realisasi yang diinput, dan Menolak yang diusulkan oleh atasan"-->
+                            <!--groups="df_project.group_project_user"  attrs="{'invisible':[('state_realisasi','!=', 'rejected_manager')]}" />-->
+                          <!--<button name="action_dont_appeal" string="Koreksi Atasan Diterima" type="object" help="Jika Menerima Usulan, Berati menyetujui apa yang diusulkan oleh atasan. Maka Kegiatan ini akan langsung diverifikasi"-->
+                            <!--groups="df_project.group_project_user"  attrs="{'invisible':[('state_realisasi','!=', 'rejected_manager')]}" />-->
+
+                        <!--<button name="action_evaluated" type="object" string="Ajukan Ke BKD"  confirm="Apakah Anda Yakin Data Sudah Sesuai Dan Siap Di Laporkan ?"-->
+                            <!--groups="df_project.group_project_manager"  attrs="{'invisible':[('state_realisasi','!=', 'propose')]}" />-->
+                        <!--<button name="action_propose_rejected_popup" type="object" string="Pengajuan Ditolak"-->
+                                <!--groups="df_project.group_project_manager"  attrs="{'invisible':[('state_realisasi','!=', 'propose')]}" />-->
+                        <!--<button name="action_verificate_revision" string="Ajukan Koreksi Hasil Verifikasi" type="object" help="Proses ini diharuskan untuk mengkoreksi hasil realisasi"-->
+                            <!--groups="df_project.group_project_manager"   attrs="{'invisible':[('state_realisasi','!=', 'rejected_bkd')]}"  />-->
+
+                         <!--<button name="action_appeal_approve" type="object" string="Banding Diterima" help="Jika proses Banding diterima, maka realisasi yang diisi oleh pegawai akan dijadikan bahan verifikasi"-->
+                            <!--groups="df_project.group_project_appeal"  attrs="{'invisible':[('state_realisasi','!=', 'appeal')]}"   />-->
+                          <!--<button name="action_appeal_reject_popup" type="object" string="Banding Ditolak" help="Jika proses Banding Ditolak, maka harus ditambahkan usulan untuk pertimbangan penilaian saat verifikasi"-->
+                            <!--groups="df_project.group_project_appeal"  attrs="{'invisible':[('state_realisasi','!=', 'appeal')]}"  />-->
+
+                        <!--<button name="action_work_rejected" string="Tolak" type="object"-->
+                            <!--groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"   />-->
+                        <!--<button name="action_done_use_target" string="Selesai Dan Hitung Menggunakan Target" type="object"-->
+                            <!--groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  />-->
+                        <!--<button name="action_done" type="object" string="Selesai"  class="oe_highlight"-->
+                            <!--groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state_realisasi','!=', 'evaluated')]}"  />-->
+                        <!--<button name="do_recalculate_poin" string="Hitung Ulang" type="object"-->
+                            <!--groups="df_project.group_project_evaluated_bkd"  attrs="{'invisible':[('state_realisasi','!=', 'done')]}"   />-->
+
+                        <!--</div>-->
+                     <!--</group>-->
+                </sheet>
+                 <div class="oe_chatter">
+					<field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- fILTER -->
+    <record id="realisasi_kinerja_skp_tahunan_select" model="ir.ui.view">
+        <field name="name">realisasi.kinerja.skp.tahunan.select</field>
+        <field name="model">kinerja.skp.tahunan</field>
+        <field name="arch" type="xml">
+            <search string="Cari Kegiatan">
+                <field name="name" string="Nama Kegiatan"/>
+                <field name="tipe" string="Jenis Kegiatan" />
+                <field name="user_id" string="Pegawai Yang dinilai" />
+                <field name="company_id" string="SKPD" />
+                <field name="periode_tahun" string="Tahun" />
+                <separator/>
+
+                <filter icon="gtk-media-pause" string="Draft"
+                        name="Draft" domain="[('state_realisasi', '=','draft')]" help="Draft Realisasi"/>
+                <filter icon="terp-check" string="Realisasi"
+                        name="realisasi" domain="[('state_realisasi', '=','realisasi')]" help="Pengisian Realisasi "/>
+                <filter icon="terp-check" string="Penilaian"
+                        name="propose" domain="[('state_realisasi', '=','propose')]" help="Realisasi Yang Sudah Diajukan "/>
+                <filter icon="terp-check" string="Banding"
+                        name="appeal" domain="[('state_realisasi', '=','appeal')]" help="Realisasi Yang Diajukan Banding"/>
+                <filter icon="terp-check" string="Verifikasi BKD"
+                        name="new" domain="[('state_realisasi', '=','evaluated')]" help="Realisasi Yang Sedang Di Verifikasi "/>
+                <filter icon="terp-check" string="Selesai"
+                        name="done" domain="[('state_realisasi', '=','done')]" help="Realisasi Yang Sudah Dinilai"/>
+                <filter icon="terp-check" string="Realisasi Tahun Ini" name="filter_tahun" domain="[('periode_tahun', '=', time.strftime('%Y'))]" help="Realisasi Tahun Ini"/>
+                <separator/>
+
+                <group expand="0" string="Group By...">
+                    <filter string="Jenis Kegiatan" name="group_tipe" icon="terp-personal" domain="[]" context="{'group_by':'tipe'}"/>
+                    <filter string="SKPD" name="" icon="terp-partner" domain="[]" context="{'group_by':'company_id'}"/>
+                    <filter string="Status" name="" icon="terp-partner" domain="[]" context="{'group_by':'state_realisasi'}"/>
+                    <filter string="Tahunan" name="" icon="terp-partner" domain="[]" context="{'group_by':'periode_tahun'}"/>
+                    <filter string="Pegawai Yang Dinilai" name="user_id" icon="terp-folder-blue" domain = "[]" context="{'group_by':'user_id'}"/>
+                    <filter string="Pejabat Penilai" name="pejabat_penilai_user_id" icon="terp-folder-blue" domain = "[]" context="{'group_by':'pejabat_penilai_user_id'}"/>
+                    <filter string="Atasan Pejabat Penilai" name="atasan_pejabat_penilai_user_id" icon="terp-folder-blue" domain = "[]" context="{'group_by':'atasan_pejabat_penilai_user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========================================= Realisasi Menu =============================================== -->
+     <record model="ir.actions.act_window" id="realisasi_kinerja_skp_tahunan_action">
+        <field name="name">Realisasi SKP Tahunan</field>
+        <field name="res_model">kinerja.skp.tahunan</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('user_id','=',uid),('state','in',('closed','confirm'))]</field>
+        <field name="context">{'search_default_filter_tahun': 1}</field>
+        <field name="search_view_id" ref="realisasi_kinerja_skp_tahunan_select"/>
+        <field name="help" type="html">
+          <p >
+            Data Kosong
+          </p>
+        </field>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_realisasi_kinerja_skp_tahunan_tree_view">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_tree_view"/>
+        <field name="act_window_id" ref="realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_realisasi_kinerja_skp_tahunan_form_view">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_form_view"/>
+        <field name="act_window_id" ref="realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="penilaian_realisasi_kinerja_skp_tahunan_action">
+        <field name="name">Realisasi SKP Tahunan</field>
+        <field name="res_model">kinerja.skp.tahunan</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('pejabat_penilai_user_id','=',uid),('state_realisasi','=','propose')]</field><!---->
+        <field name="context">{'search_default_filter_tahun': 1}</field>
+        <field name="search_view_id" ref="realisasi_kinerja_skp_tahunan_select"/>
+        <field name="help" type="html">
+          <p >
+            Data Kosong
+          </p>
+        </field>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_penilaian_realisasi_kinerja_skp_tahunan_tree_view">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_tree_view"/>
+        <field name="act_window_id" ref="penilaian_realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_penilaian_realisasi_kinerja_skp_tahunan_form_view">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_form_view"/>
+        <field name="act_window_id" ref="penilaian_realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="verifikasi_realisasi_kinerja_skp_tahunan_action">
+        <field name="name">Realisasi SKP Tahunan</field>
+        <field name="res_model">kinerja.skp.tahunan</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('verifikatur_user_id','=',uid),('state_realisasi','=','evaluated')]</field><!---->
+        <field name="context">{'search_default_filter_tahun': 1}</field>
+        <field name="search_view_id" ref="realisasi_kinerja_skp_tahunan_select"/>
+        <field name="help" type="html">
+          <p >
+            Data Kosong
+          </p>
+        </field>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_verifikasi_realisasi_kinerja_skp_tahunan_tree_view">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_tree_view"/>
+        <field name="act_window_id" ref="verifikasi_realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_verifikasi_realisasi_kinerja_skp_tahunan_form_view">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_form_view"/>
+        <field name="act_window_id" ref="verifikasi_realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+    <record model="ir.actions.act_window" id="verifikatur_realisasi_kinerja_skp_tahunan_action">
+        <field name="name">Realisasi SKP Tahunan</field>
+        <field name="res_model">kinerja.skp.tahunan</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('verifikatur_user_id','=',uid)]</field>
+        <field name="context">{'search_default_filter_tahun': 1}</field>
+        <field name="search_view_id" ref="realisasi_kinerja_skp_tahunan_select"/>
+        <field name="help" type="html">
+          <p >
+            Data Kosong
+          </p>
+        </field>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_verifikatur_realisasi_kinerja_skp_tahunan_tree_view">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_tree_view"/>
+        <field name="act_window_id" ref="verifikatur_realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_verifikatur_realisasi_kinerja_skp_tahunan_form_view">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="realisasi_kinerja_skp_tahunan_form_view"/>
+        <field name="act_window_id" ref="verifikatur_realisasi_kinerja_skp_tahunan_action"/>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tracking_order_freshgo,tracking_order_freshgo,model_tracking_order,group_freshgo,1,1,1,
+access_tracking_order_fcw,tracking_order_fcw,model_tracking_order,group_fcw,1,,1,

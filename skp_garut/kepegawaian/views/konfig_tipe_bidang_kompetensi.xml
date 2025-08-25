@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Tipe Bidang Kompetensi Tree =============================================== -->
+        <record id="view_konfig_tipe_bidang_kompetensi_tree" model="ir.ui.view">
+		    <field name="name">konfig.tipe.bidang.kompetensi.tree</field>
+		    <field name="model">tipe.bidang.kompetensi</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Tipe Bidang Kompetensi">
+					<field name="kode"/>
+		            <field name="name"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Tipe Bidang Kompetensi Form =============================================== -->
+        <record id="view_konfig_tipe_bidang_kompetensi_form" model="ir.ui.view">
+		    <field name="name">konfig.tipe.bidang.kompetensi.form</field>
+		    <field name="model">tipe.bidang.kompetensi</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Tipe Bidang Kompetensi" version="7.0">
+		           <sheet>
+			            <group col="2">
+                            <field name="kode"/>
+                            <field name="name"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Tipe Bidang Kompetensi Menu Action =============================================== -->
+        <record id="action_tipe_bidang_kompetensi" model="ir.actions.act_window">
+		    <field name="name">Tipe Bidang Kompetensi</field>
+		    <field name="res_model">tipe.bidang.kompetensi</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

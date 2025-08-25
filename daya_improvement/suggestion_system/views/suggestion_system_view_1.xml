@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo> 
+        <record id="suggestion_system_tree_view" model="ir.ui.view">
+            <field name="name">suggestion_system_tree_view</field>
+            <field name="model">suggestion.system</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name='name'/>
+                    <field name='employee_id'/>
+                    <field name='department_id'/>
+                    <!-- <field name='ref_number'/> -->
+                    <field name='tema_ss'/>
+                </tree>
+            </field>
+        </record>
+
+         <record id="suggestion_system_form_view" model="ir.ui.view">
+            <field name="name">suggestion_system_form_view</field>
+            <field name="model">suggestion.system</field>
+            <field name="arch" type="xml">
+                <form string="Suggestion System" version="7.0">
+                    <header>
+                        <field name="state" invisible="1"/>
+                        <button name="wkf_request_approval" states="draft" string="RFA" type="object" class="oe_highlight"/>
+                        <button name="wkf_approval_manager" states="waiting_for_approval" string="Manager Approve" type="object" class="oe_highlight"
+                            />
+                        <button name="wkf_approval" states="approved_manager" string="PIC SS Approve" type="object" class="oe_highlight"
+                            />
+                        <button name="cancel" states="wkf_request_approval" string="Cancel" type="object" class="oe_highlight"/>
+                        <button name="refuse" states="waiting_for_approval,approved_manager" string="Refuse" type="object" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,waiting_for_approval,approved_manager,approved" attrs="{'invisible':[('state','in',('refuse','cancel'))]}"/>
+                        <field name="state_cancel" widget="statusbar" statusbar_visible="cancel" attrs="{'invisible':[('state','!=','cancel')]}"/>
+                        <field name="state_refuse" widget="statusbar" statusbar_visible="refuse" attrs="{'invisible':[('state','!=','refuse')]}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <label for="name" string="Suggestion System / "/>
+                                <field name="name" class="oe_inline" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id"></field>
+                                <field name="department_id" invisible="0"></field>
+                                <field name="tema_ss"></field>
+                                <!-- <field name="masalah"></field> -->
+                                <!-- <field name="perbaikan"></field> -->
+                                <!-- <field name="penyebab"></field> -->
+                                <!-- <field name="hasil_dampak_perbaikan"></field> -->
+                            </group>
+                            <group>
+                                <!-- <label for="safety" string="Type"/> -->
+                                <field name="safety" class="oe_inline"/>
+                                <field name="cost" class="oe_inline"/>
+                                <field name="productivity" class="oe_inline"/>
+                                <field name="environment" class="oe_inline"/>
+                                <field name="quality" class="oe_inline"/>
+                                <field name="delivery" class="oe_inline"/>
+                                <field name="morale" class="oe_inline"/>
+                                <field name="others" class="oe_inline"/>
+                            </group>
+                        </group>
+                            <notebook colspan="5">
+                                <page string="Masalah">
+                                    <field name="masalah_lines" widget="one2many_list">
+                                        <tree editable="bottom" create="true">
+                                            <field name="ss_id" invisible='1'/>
+                                            <field name="masalah"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                            <notebook colspan="5">
+                                <page string="Perbaikan">
+                                    <field name="perbaikan_lines" widget="one2many_list">
+                                        <tree editable="bottom" create="true">
+                                            <field name="ss_id" invisible='1'/>
+                                            <field name="perbaikan"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                            <notebook colspan="5">
+                                <page string="Penyebab">
+                                    <field name="penyebab_lines" widget="one2many_list">
+                                        <tree create="true">
+                                            <field name="ss_id" invisible='1'/>
+                                            <field name="penyebab"/>
+                                            <field name="attachment"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                            <notebook colspan="5">
+                                <page string="Hasil">
+                                    <field name="hasil_lines" widget="one2many_list">
+                                        <tree create="true">
+                                            <field name="ss_id" invisible='1'/>
+                                            <field name="hasil"/>
+                                            <field name="attachment"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                            <notebook colspan="5">
+                                <page string="Approval">
+                                    <field name="approval_ids" widget="one2many_list">
+                                        <tree string="" editable="bottom" create="false" edit="false" delete="false" >
+                                            <!-- <field name="group_id" /> -->
+                                            <!-- <field name="branch_id"/> -->
+                                            <!-- <field name="division"/> -->
+                                            <!-- <field name="limit"/> -->
+                                            <field name="sts"/>
+                                            <!-- <field name="reason"/> -->
+                                            <field name="pelaksana_id"/>
+                                            <field name="tanggal"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                            <notebook>
+                                <page string="Audit Trail">
+                                    <group>
+                                        <group>
+                                            <field name="create_uid" readonly="1"></field>
+                                            <field name="create_date" readonly="1"></field>
+                                        </group>
+                                        <group>
+                                            <field name="write_uid" readonly="1"></field>
+                                            <field name="write_date" readonly="1"></field>
+                                        </group>
+                                    </group>
+                                </page>
+                            </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="suggestion_system_action_window">
+            <field name="name">Suggestion System Form</field>
+            <field name="res_model">suggestion.system</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="suggestion_system_menu" name="Suggestion System" sequence="76"/>
+
+        <menuitem id="suggestion_system_sub_menu" name="Suggestion System Form" parent="suggestion_system_menu" sequence="1" action="suggestion_system_action_window"/>
+        <!-- <menuitem
+            id="suggestion_system_sub_menu"
+            name="Suggestion System Form"
+            action="suggestion_system_action_window"
+            parent="hr.menu_hr_employee_payroll"
+            sequence="3"/> -->
+
+</odoo>

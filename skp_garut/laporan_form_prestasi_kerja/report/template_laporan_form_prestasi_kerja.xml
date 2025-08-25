@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="template_laporan_form">
+            <t t-call="report.html_container">
+                <div class="page">
+                    <link rel='stylesheet' href='/laporan_form_prestasi_kerja/static/src/css/laporan_form_prestasi_kerja.css' />
+                    <!--<t t-foreach="docs" t-as="o">-->
+                    <t t-set="partner_obj" t-value="get_partner_obj(data)"/>
+                    <div class="text_center">
+                        <h4>FORMULIR PENILAIAN PRESTASI KERJA</h4>
+                        <h4>PEGAWAI NEGERI SIPIL</h4>
+                    </div>
+                    <br/><br/>
+
+                    <table class="header_table">
+                        <tr>
+                            <td ></td>
+                            <td align="right">JANGKA WAKTU PENILAIAN</td>
+                        </tr>
+                        <tr>
+                            <td align="left">BADAN KEPEGAWAIAN DAN DIKLAT</td>
+                            <td align="right">01 Januari - 31 Desember <span t-esc="data and data['form']['periode_tahun']"/></td>
+                        </tr>
+                    </table>
+
+                    <table class="content_target">
+                        <tr>
+                            <td rowspan="6" class="atribut_peg_no">1.</td>
+                            <td colspan="2" class="">YANG DINILAI</td>
+                        </tr>
+                        <tr>
+                            <td class="">a. Nama</td>
+                            <td class=""><span t-esc="partner_obj.nama_lengkap or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">b. NIP</td>
+                            <td class=""><span t-esc="partner_obj.nip or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">c. Pangkat, Golongan Ruang</td>
+                            <td class=""><span t-esc="partner_obj.golongan_id and partner_obj.golongan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">d. Jabatan / Pekerjaan</td>
+                            <td class=""><span t-esc="partner_obj.jabatan_id and partner_obj.jabatan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">e. Unit Organisasi</td>
+                            <td class=""><span t-esc="partner_obj.unit_kerja_id and partner_obj.unit_kerja_id.name or ''"/></td>
+                        </tr>
+
+                        <tr>
+                            <td rowspan="6" class="atribut_peg_no">2.</td>
+                            <td colspan="2" class="">PEJABAT PENILAI</td>
+                        </tr>
+                        <tr>
+                            <td class="">a. Nama</td>
+                            <td class=""><span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nama_lengkap or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">b. NIP</td>
+                            <td class=""><span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nip or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">c. Pangkat, Golongan Ruang</td>
+                            <td class=""><span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.golongan_id and partner_obj.pejabat_penilai_partner_id.golongan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">d. Jabatan / Pekerjaan</td>
+                            <td class=""><span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.jabatan_id and partner_obj.pejabat_penilai_partner_id.jabatan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">e. Unit Organisasi</td>
+                            <td class=""><span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.unit_kerja_id and partner_obj.pejabat_penilai_partner_id.unit_kerja_id.name or ''"/></td>
+                        </tr>
+                        
+                        <tr>
+                            <td rowspan="6" class="atribut_peg_no">3.</td>
+                            <td colspan="2" class="">ATASAN PEJABAT PENILAI</td>
+                        </tr>
+                        <tr>
+                            <td class="">a. Nama</td>
+                            <td class=""><span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.nama_lengkap or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">b. NIP</td>
+                            <td class=""><span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.nip or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">c. Pangkat, Golongan Ruang</td>
+                            <td class=""><span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.golongan_id and partner_obj.atasan_pejabat_penilai_partner_id.golongan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">d. Jabatan / Pekerjaan</td>
+                            <td class=""><span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.jabatan_id and partner_obj.atasan_pejabat_penilai_partner_id.jabatan_id.name or ''"/></td>
+                        </tr>
+                        <tr>
+                            <td class="">e. Unit Organisasi</td>
+                            <td class=""><span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.unit_kerja_id and partner_obj.atasan_pejabat_penilai_partner_id.unit_kerja_id.name or ''"/></td>
+                        </tr>
+                    </table>
+                    <br/>
+
+                    <t t-set="rekapitulasi_skp" t-value="get_rekapitulasi_skp_obj(data)"/>
+                    <table class="content_target">
+                        <tr>
+                            <td rowspan="11" class="atribut_peg_no">4.</td>
+                            <td colspan="4" class="">UNSUR YANG DINILAI</td>
+                            <td class="">JUMLAH</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="">a. Sasaran Kerja Pegawai (SKP) ((<span t-esc="rekapitulasi_skp.nilai_kinerja_skp and '%.1f'%rekapitulasi_skp.nilai_kinerja_skp or '0.0'"/> + <span t-esc="rekapitulasi_skp.nilai_tugas_tambahan and '%.1f'%rekapitulasi_skp.nilai_tugas_tambahan or '0'"/> + <span t-esc="rekapitulasi_skp.nilai_kreatifitas and '%.1f'%rekapitulasi_skp.nilai_kreatifitas or '0'"/>) x 60%)</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_persentase_kinerja or '0.00'"/></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="9" class="">b. Perilaku Kerja</td>
+                            <td class="">1. Orientasi Pelayanan</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_pelayanan or '-'"/></td>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_pelayanan or '-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">2. Integritas</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_integritas or '-'"/></td>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_integritas or '-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">3. Komitmen</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_komitmen or '-'"/></td>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_komitmen or '-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">4. Disiplin</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_disiplin or '-'"/></td>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_disiplin or '-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">5. Kerjasama</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_kerjasama or '-'"/></td>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_kerjasama or '-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">6. Kepemimpinan</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_kepemimpinan or '-'"/></td>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_kepemimpinan or '-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">Jumlah</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.jumlah_perilaku or '-'"/></td>
+                            <td class=""><span t-esc="'-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td class="">Nilai rata-rata</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_perilaku or '-'"/></td>
+                            <td class=""><span t-esc="'-'"/></td>
+                            <td class=""></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="">Nilai Perilaku Kerja (<span t-esc="'%.2f'%rekapitulasi_skp.nilai_perilaku or '0.00'"/> x 40%)</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_persentase_perilaku or '0.00'"/></td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" rowspan="2" class="">Nilai Prestasi Kerja</td>
+                            <td class=""><span t-esc="'%.2f'%rekapitulasi_skp.nilai_total or '0.00'"/></td>
+                        </tr>
+                        <tr>
+                            <td class=""><span t-esc="rekapitulasi_skp.indeks_nilai_total or '-'"/></td>
+                        </tr>
+                    </table>
+                    <br/>
+
+                    <table class="content_target">
+                        <tr>
+                            <td class="atribut_peg_no">5.</td>
+                            <td class="">
+                                KEBERATAN DARI PEGAWAI NEGERI SIPIL YANG DINILAI (APABILA ADA)
+                                <div class="ttd_tgl">Tanggal, ..................................</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="atribut_peg_no">6.</td>
+                            <td class="">
+                                TANGGAPAN PEJABAT PENILAI ATAS KEBERATAN
+                                <div class="to_ttd_tgl">Tanggal, ..................................</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="atribut_peg_no">7.</td>
+                            <td class="">
+                                KEPUTUSAN ATASAN PEJABAT PENILAI ATAS KEBERATAN
+                                <div class="to_ttd_tgl">Tanggal, ..................................</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="atribut_peg_no">8.</td>
+                            <td class="">REKOMENDASI<br/><br/><br/><br/><br/></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="15" class="atribut_peg_no">9.</td>
+                            <td>
+                                <div class="ttd_right">
+                                    <div > 9.  DIBUAT TANGGAL, <span t-esc="format_date(data['form']['tanggal_pembuatan'])"/></div>
+                                    <div > PEJABAT PENILAI</div>
+                                    <br/><br/><br/><br/>
+                                    <div > (  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nama_lengkap or ''"/>  ) </div>
+                                    <div > NIP.  <span t-esc="partner_obj.pejabat_penilai_partner_id and partner_obj.pejabat_penilai_partner_id.nip or ''"/> </div>
+                                </div>
+                                <div class="ttd_left">
+                                    <div > 10.  DITERIMA TANGGAL,<span t-esc="format_date(data['form']['tanggal_diterima'])"/> </div>
+                                    <div > PEGAWAI NEGERI SIPIL YANG DINILAI</div>
+                                    <br/><br/><br/><br/>
+                                    <div > (  <span t-esc="partner_obj.nama_lengkap or ''"/>  ) </div>
+                                    <div > NIP.  <span t-esc="partner_obj.nip or ''"/> </div>
+                                </div>
+                                <div class="ttd_right">
+                                    <div > 11.  DITERIMA TANGGAL,<span t-esc="format_date(data['form']['tanggal_diterima_atasan_pejabat_penilai'])"/> </div>
+                                    <div > ATASAN PEJABAT YANG MENILAI</div>
+                                    <br/><br/><br/><br/>
+                                    <div > (  <span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.nama_lengkap or ''"/>  ) </div>
+                                    <div > NIP.  <span t-esc="partner_obj.atasan_pejabat_penilai_partner_id and partner_obj.atasan_pejabat_penilai_partner_id.nip or ''"/> </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

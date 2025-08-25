@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig UTJ Tree =============================================== -->
+        <record id="view_uraian_tugas_jabatan_tree" model="ir.ui.view">
+		    <field name="name">uraian.tugas.jabatan.tree</field>
+		    <field name="model">uraian.tugas.jabatan</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Uraian Tugas Jabatan">
+					<field name="jabatan_id"/>
+					<field name="name"/>
+		            <field name="active"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig UTJ Form =============================================== -->
+        <record id="view_uraian_tugas_jabatan_form" model="ir.ui.view">
+		    <field name="name">uraian.tugas.jabatan.form</field>
+		    <field name="model">uraian.tugas.jabatan</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Uraian Tugas Jabatan" version="7.0">
+		           <sheet>
+			            <group col="2">
+			               <field name="jabatan_id"/>
+							<field name="name"/>
+							<field name="active"/>
+			            </group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Uraian Tugas Jabatan Menu Action =============================================== -->
+        <record id="action_uraian_tugas_jabatan" model="ir.actions.act_window" >
+		    <field name="name">Uraian Tugas Jabatan</field>
+		    <field name="res_model">uraian.tugas.jabatan</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+
+		 <menuitem id="sub_menu_uraian_tugas_jabatan"
+              name="Uraian Tugas Jabatan"
+              parent="kepegawaian.menu_konfigurasi"
+              sequence="18"
+              action="action_uraian_tugas_jabatan"
+              groups="kepegawaian.group_kepegawaian_verifikatur"
+              />
+    </data>
+</openerp>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="action_tolak_perilaku_kerja_penilaian_popup_form_view" model="ir.ui.view">
+            <field name="name">perilaku.kerja.tolak.penilaian.form</field>
+            <field name="model">perilaku.kerja.tolak.penilaian</field>
+            <field name="arch" type="xml">
+                <form string="Usulan Penilaian" >
+                    <sheet>
+
+                        <group col="2" >
+							<field name="catatan" placeholder="Silahkan isi kesimpulan dari penolakan penilaian..."/>
+                            <field name="perilaku_kerja_id" invisible="True" />
+						</group>
+                    <footer>
+                        <button name="tolak_penilaian" type="object" class="btn-primary" string='Tolak Pengajuan' groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai"/>
+                        or
+                        <button string="Cancel" class="btn-danger" special="cancel"/>
+                    </footer>
+                    </sheet>
+               </form>
+            </field>
+    </record>
+    <record id="action_tolak_perilaku_kerja_penilaian_popup" model="ir.actions.act_window">
+            <field name="name">Pengajuan Target Ditolak</field>
+            <field name="res_model">perilaku.kerja.tolak.penilaian</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="action_tolak_perilaku_kerja_penilaian_popup_form_view"/>
+           <field name="target">new</field>
+    </record>
+
+    <record id="action_tolak_perilaku_kerja_verifikasi_popup_form_view" model="ir.ui.view">
+            <field name="name">perilaku.kerja.tolak.verifikasi.form</field>
+            <field name="model">perilaku.kerja.tolak.verifikasi</field>
+            <field name="arch" type="xml">
+                <form string="Usulan Verifikasi" >
+                    <sheet>
+
+                        <group col="2" >
+							<field name="catatan" placeholder="Silahkan isi kesimpulan dari penolakan verifikasi..."/>
+                            <field name="perilaku_kerja_id" invisible="True" />
+						</group>
+                    <footer>
+                        <button name="tolak_verifikasi" type="object" class="btn-primary" string='Tolak Pengajuan Verifikasi' groups="kinerja_skp.group_prestasi_kerja_verifikatur"/>
+                        or
+                        <button string="Cancel" class="btn-danger" special="cancel"/>
+                    </footer>
+                    </sheet>
+               </form>
+            </field>
+    </record>
+    <record id="action_tolak_perilaku_kerja_verifikasi_popup" model="ir.actions.act_window">
+            <field name="name">Verifikasi Target Ditolak</field>
+            <field name="res_model">perilaku.kerja.tolak.verifikasi</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="action_tolak_perilaku_kerja_verifikasi_popup_form_view"/>
+           <field name="target">new</field>
+    </record>
+</odoo>

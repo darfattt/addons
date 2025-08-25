@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="kab_garut_perilaku_form_view" model="ir.ui.view">
+				<field name="name">kab.garut.perilaku.kerja.form</field>
+			<field name="model">perilaku.kerja</field>
+	            <field name="inherit_id" ref="perilaku_kerja.perilaku_kerja_form_view"/>
+	            <field name="arch" type="xml">
+					<xpath expr="//div[@name='nilai_perilaku_kerja']" position="attributes">
+						  <attribute name="invisible">True</attribute>
+	                </xpath>
+	                <xpath expr="//group[@name='main_info']" position="after">
+						  <group name="nilai_info" col="2" string="Penilaian"  groups="kinerja_skp.group_prestasi_kerja_pejabat_penilai,kinerja_skp.group_prestasi_kerja_verifikatur" >
+							  <field name="nilai_pelayanan" attrs="{'readonly':[('state','!=', ('propose'))]  }" />
+							  <field name="nilai_integritas" attrs="{'readonly':[('state','!=', ('propose'))]  }"  />
+							  <field name="nilai_komitmen" attrs="{'readonly':[('state','!=', ('propose'))]  }"  />
+							  <field name="nilai_disiplin" attrs="{'readonly':[('state','!=', ('propose'))]  }"  />
+							  <field name="nilai_kerjasama" attrs="{'readonly':[('state','!=', ('propose'))]  }"  />
+							  <field name="nilai_kepemimpinan" attrs="{'readonly':[('state','!=', ('propose'))] ,'invisible':[('tipe_jabatan','!=', 'struktural')]}"  />
+						  </group>
+	                </xpath>
+					<xpath expr="//page[@name='target_realisasi']" position="after">
+						<page string="Panduan Penilaian">
+							<div>
+								<h3>Orientasi Pelayanan</h3>
+								<ul>
+									<li>Dalam menyelesaikan tugas pelayanan internal selalu bersikap sopan</li>
+									<li>Dalam menyelesaikan tugas pelayanan eksternal selalu bersikap sopan</li>
+									<li>Dalam menyelesaikan tugas pelayanan internal sangat memuaskan</li>
+									<li>Dalam menyelesaikan tugas pelayanan eksternal sangat memuaskan</li>
+								</ul>
+							</div>
+							<div>
+								<h3>Integritas</h3>
+								<ul>
+									<li>Dalam melaksanakan tugas selalu bersikap jujur</li>
+									<li>Dalam melaksanakan tugas selalu bersikap ikhlas</li>
+									<li>Dalam melaksanakan tugas tidak pernah menyalahgunakan wewenang</li>
+									<li>Dalam melaksanakan tugas selalu berani menanggung risiko dari tindakan yang dilakukannya</li>
+								</ul>
+							</div>
+							<div>
+								<h3>Komitmen</h3>
+								<ul>
+									<li>Sebagai unsur aparatur negara selalu berusaha dengan sungguh-sungguh menegakkan ideologi negara Pancasila</li>
+<li>Sebagai unsur aparatur negara selalu berusaha dengan sungguh-sungguh menegakkan UUD'45</li>
+<li>Sebagai unsur aparatur negara selalu berusaha dengan sungguh-sungguh menegakkan NKRI</li>
+<li>Sebagai unsur aparatur negara selalu berusaha dengan sungguh-sungguh menegakkan Bhineka Tunggal Ika</li>
+<li>Sebagai unsur aparatur negara dalam pelaksanaan tugas selalu berdaya guna  terhadap organisasi tempat ia bekerja</li>
+<li>Sebagai unsur aparatur negara dalam pelaksanaan tugas selalu berhasil guna terhadap organisasi tempat ia bekerja</li>
+<li>Sebagai unsur aparatur negara selalu mengutamakan tugas kedinasan  terhadap organisasi tempat ia bekerja dari pada kepentingan pribadi dan/atau golongan</li>
+
+								</ul>
+							</div>
+							<div>
+								<h3>Disiplin</h3>
+								<ul>
+									<li>Selalu mentaati peraturan perundang-undangan dan/atau peraturan kedinasan yang berlaku dengan rasa tanggung jawab</li>
+<li>Selalu mentaati ketentuan jam kerja</li>
+<li>Selalu mampu menyimpan dan/atau memelihara barang-barang milik negara yang dipercayakan kepadanya dengan sebaik-baiknya</li>
+
+								</ul>
+							</div>
+							<div>
+								<h3>Kerjasama</h3>
+								<ul>
+									<li>Selalu mampu bekerjasama dengan rekan kerja di dalam organisasi</li>
+<li>Selalu mampu bekerjasama dengan rekan kerja di luar organisasi</li>
+<li>Selalu mampu bekerjasama dengan atasan di dalam organisasi</li>
+<li>Selalu mampu bekerjasama dengan atasan di luar organisasi</li>
+<li>Selalu mampu bekerjasama dengan bawahan di dalam organisasi</li>
+<li>Selalu mampu bekerjasama dengan bawahan di luar organisasi</li>
+<li>Selalu menghargai dan menerima pendapat orang lain</li>
+<li>Selalu bersedia menerima keputusan yang diambil secara sah yang telah menjadi keputusan bersama.</li>
+
+								</ul>
+							</div>
+							<div>
+								<h3>Kepemimpinan</h3>
+								<ul>
+									<li>Selalu bertindak tegas</li>
+<li>Selalu bertindak tidak memihak</li>
+<li>Selalu memberikan teladan yang baik</li>
+<li>Memiliki kemampuan menggerakan tim kerja untuk mencapai kinerja yang tinggi</li>
+<li>Selalu mampu menggugah semangat dan menggerakkan bawahan dalam melaksanakan tugas</li>
+<li>Selalu mampu mengambil keputusan dengan cepat dan tepat.</li>
+
+								</ul>
+							</div>
+						</page>
+					</xpath>
+	             </field>
+        </record>
+</odoo>

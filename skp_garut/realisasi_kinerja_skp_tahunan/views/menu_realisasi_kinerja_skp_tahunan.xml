@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <menuitem id="realisasi_kinerja_skp_tahunan_sub_menu_root"
+              name="Realisasi SKP Tahunan"
+              parent="kinerja_skp.prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="realisasi_kinerja_skp_tahunan_action"
+              />
+    <menuitem id="penilaian_realisasi_kinerja_skp_tahunan_pegawai_menu"
+              name="Realisasi SKP Tahunan"
+              parent="kinerja_skp.penilaian_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="penilaian_realisasi_kinerja_skp_tahunan_action"
+              />
+    <menuitem id="verifikasi_realisasi_kinerja_skp_tahunan_pegawai_menu"
+              name="Realisasi SKP Tahunan"
+              parent="kinerja_skp.verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="4"
+              action="verifikasi_realisasi_kinerja_skp_tahunan_action"
+              />
+    <menuitem id="verifikatur_realisasi_kinerja_skp_tahunan_pegawai_menu"
+              name="Realisasi SKP Tahunan"
+              parent="kinerja_skp.data_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="verifikatur_realisasi_kinerja_skp_tahunan_action"
+              />
+</odoo>

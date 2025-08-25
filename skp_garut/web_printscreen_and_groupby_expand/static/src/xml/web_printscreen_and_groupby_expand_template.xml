@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="ControlPanel">
+        <t t-jquery=".o_control_panel &gt; .o_cp_right" t-operation="inner">
+            <div class="btn-group o_search_options"/>
+            <div style="margin: auto 0 auto auto; text-align: center; padding-left: 5px">
+                <div class="web_printscreen" style="display: -webkit-inline-box;">
+                    <a id="button_export_pdf" href="javascript:void(0)">PDF</a>
+                    <span> or </span>
+                    <a id="button_export_excel" href="javascript:void(0)">Excel</a>
+                </div>
+                <div class="o_cp_pager" style="display: -webkit-inline-box;">
+                    <span class="o_pager_value"></span> / <span class="o_pager_limit"></span>
+                    <span class="btn-group btn-group-sm">
+                        <!-- accesskeys not wanted in X2Many widgets -->
+                        <t t-if="!widget.getParent().x2m">
+                            <t t-set="att_prev" t-value="{'accesskey': 'p'}" />
+                            <t t-set="att_next" t-value="{'accesskey': 'n'}" />
+                        </t>
+                        <button type="button" class="fa fa-chevron-left btn btn-icon o_pager_previous" t-att="att_prev"/>
+                        <button type="button" class="fa fa-chevron-right btn btn-icon o_pager_next" t-att="att_next"/>
+                    </span>
+                </div>
+            </div>
+            <div class="btn-group btn-group-sm o_cp_switch_buttons"/>
+            <div id="div_group_expand" class="btn-group btn-group-sm">
+                <li id="expand_icon" type="button" class="btn btn-default fa fa-expand oe-list-expand" title="Expand"/>
+            </div>
+        </t>
+    </t>
+    <!--<t t-extend="Pager">-->
+        <!--<t t-jquery=".o_pager_value" t-operation="before">-->
+            <!--<div class="web_printscreen" style="display: -webkit-inline-box;">-->
+                <!--<a id="button_export_pdf" href="javascript:void(0)">PDF</a>-->
+                <!--<span> or </span>-->
+                <!--<a id="button_export_excel" href="javascript:void(0)">Excel</a>-->
+            <!--</div>-->
+        <!--</t>-->
+    <!--</t>-->
+</templates>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record model="ir.ui.view" id="laporan_lampiran_target_kinerja_wizard">
+            <field name="name">laporan.lampiran.target.kinerja.wizard</field>
+            <field name="model">laporan.lampiran.target.kinerja</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Lampiran Target Kinerja">
+					<group>
+                        <field name="user_id"/> <!--groups="base.group_no_one,kinerja_skp.group_prestasi_kerja_verifikatur" options="{'no_create': True,'no_open': True}"-->
+						<field name="periode_tahun" class="oe_inline"/>  <!--invisible="True" -->
+                        <field name="jabatan_id" widget="selection" context="{'show_jabatan_id': True}"/>
+                        <field name="lokasi" class="oe_inline"/>
+                        <field name="tanggal_pembuatan_target" class="oe_inline"/>
+                    </group>
+                    <footer>
+                    <div>
+                        <button type="object" name="print_report" string="Simpan Laporan Lampiran Target Kinerja"/>
+                          or
+                        <button special="cancel" string="Cancel" class="oe_link"/>
+                    </div>
+                    </footer>
+                </form>
+            </field>
+		</record>
+
+        <record model="ir.actions.act_window" id="laporan_lampiran_target_kinerja_action">
+            <field name="name">Lampiran Target Kinerja</field>
+            <field name="res_model">laporan.lampiran.target.kinerja</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="laporan_lampiran_target_kinerja_wizard"/>
+        </record>
+
+
+		<!-- Definisi Report -->
+		<report
+            id="laporan_lampiran_target_kinerja"
+            string="Lampiran Penilaian Prestasi Kerja"
+            model="kinerja.skp.tahunan"
+            report_type="qweb-pdf"
+            file="laporan_lampiran_target_kinerja.template_laporan"
+            name="laporan_lampiran_target_kinerja.template_laporan"
+		/>
+    </data>
+</odoo>

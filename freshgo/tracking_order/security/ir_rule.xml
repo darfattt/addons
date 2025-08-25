@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tracking_order_fcw_rule" model="ir.rule">
+            <field name="name">tracking order fcw rule</field>
+            <field name="model_id" ref="model_tracking_order" />
+            <field name="domain_force">['|',('user_id','=',user.id),('user_id','=',False)]</field>
+            <field name="global" eval="True"/>
+            <field name="groups" eval="[(4,ref('group_fcw'))]"></field>
+        </record>
+
+    </data>
+</odoo>

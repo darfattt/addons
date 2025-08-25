@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_ss_percentage_view_form" model="ir.ui.view">
+        <field name="name">Report SS Percentage</field>
+        <field name="model">report.ss.percentage</field>
+        <field name="arch" type="xml">
+            <form string="Report SS Percentage">
+                <header>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="tahun"/>
+                        <!-- <field name="state"/> -->
+                    </group>
+                </sheet>
+                <notebook>
+                    <page string="Department">
+                        <field name="department_ids">
+                            <tree>
+                                <field name="name"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="print_report" string="Export" type="object" class="oe_highlight"/>
+                    Or
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <record id="report_ss_percentage_wizard_action" model="ir.actions.act_window">
+        <field name="name">SS Percentage Report Wizard Action</field>
+        <field name="res_model">report.ss.percentage</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="report_ss_percentage" 
+        name="Report Involvement" 
+        parent="suggestion_system.suggestion_system_report"
+        sequence="19" 
+        action="report_ss_percentage_wizard_action"/>
+
+
+    <report 
+		id="report_ss_percentage_xlsx"
+		string="Report Involvement"
+		model="report.ss.percentage"
+		report_type="xlsx"
+		name="suggestion_system.report_ss_percentage"
+		file="Report Involvement"
+		attachment_use="False"/>
+</odoo>

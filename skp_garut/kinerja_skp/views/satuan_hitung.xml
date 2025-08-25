@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="view_project_satuan_hitung_tree" model="ir.ui.view">
+            <field name="name">satuan.hitung.tree</field>
+            <field name="model">satuan.hitung</field>
+            <field name="arch" type="xml">
+                <tree string="Satuan Hitung">
+                    <field name="name"/>
+                    <field name="deskripsi"/>
+                </tree>
+            </field>
+        </record>
+
+ 		 <record id="view_project_satuan_hitung_form" model="ir.ui.view">
+            <field name="name">satuan.hitung.form</field>
+            <field name="model">satuan.hitung</field>
+            <field name="arch" type="xml">
+                <form string="Satuan Hitung">
+                    <group col="4">
+                        <field name="name"/>
+                        <field name="deskripsi"/>
+                        <field name="active"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+		 <record model="ir.actions.act_window" id="satuan_hitung_kinerja_action">
+            <field name="name">Jenis Satuan Hitung</field>
+            <field name="res_model">satuan.hitung</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p >
+                Tekan Tombol Create Untuk Menambahkan Data
+              </p>
+            </field>
+        </record>
+</odoo>

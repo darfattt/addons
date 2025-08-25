@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="suggestion_system_wizard_view_form" model="ir.ui.view">
+        <field name="name">Suggestion System Report From Wizard</field>
+        <field name="model">report.suggestion.system.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Suggestion System Wizard">
+                <sheet>
+                    <group>
+                        <!-- <field name="department_id"/> -->
+                        <field name="state" />
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                    </group>
+                </sheet>
+                <notebook>
+                    <page string="Department">
+                        <field name="department_ids">
+                            <tree>
+                                <field name="name"/>
+                            </tree>
+                        </field>
+                        <!-- <field name="department_id" /> -->
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="print_report" string="Export" type="object" class="oe_highlight"/>
+                    Or
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- RECORD -->
+    <record id="suggestion_system_wizard_action" model="ir.actions.act_window">
+        <field name="name">Suggestion System Report Wizard</field>
+        <field name="res_model">report.suggestion.system.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Wizard -->
+    <!-- <menuitem id="suggestion_system_report" name="Report" parent="suggestion_system_menu" sequence="2" action="suggestion_system_wizard_action" /> -->
+    <menuitem id="suggestion_system_report" name="Report" parent="suggestion_system_menu" sequence="2" groups="suggestion_system.group_suggestion_system_pic_improvement"/>
+    <menuitem id="suggestion_system_report_summary" name="Report SS Summary" parent="suggestion_system_report" sequence="0" action="suggestion_system_wizard_action" />
+
+
+    <!-- FOR REPORT -->
+    <report 
+		id="report_suggestion_system_xlsx"
+		string="Report Suggestion System"
+		model="report.suggestion.system.wizard"
+		report_type="xlsx"
+		name="suggestion_system.report_ss"
+		file="report_suggestion_system"
+		attachment_use="False"/>
+</odoo>

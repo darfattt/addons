@@ -1,0 +1,124 @@
+/* Created by adrianto on 03/11/17. */
+
+body {
+    font-family: verdana,arial,sans-serif;
+    font-size:12px;
+    word-wrap: break-word;
+}
+
+table.header_table {
+    width: 100%;
+    border-width: 0px;
+    border-collapse: collapse;
+    font-size:15px;
+    page-break-inside: avoid;
+}
+table.header_table td {
+    padding: 5px;
+    text-align: center;
+}
+table.sub_header_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size:13px;
+}
+table.sub_header_table td {
+    padding: 5px;
+    text-align: left;
+}
+table.content_target {
+    width: 100%;
+    border-collapse: collapse !important;
+    page-break-inside:auto;
+}
+table.content_target thead {
+    display:table-header-group;
+}
+table.content_target thead th{
+    border: 1px solid #000 !important;
+    padding: 3px;
+    vertical-align: top;
+    text-align: center;
+}
+table.content_target tr {
+    page-break-inside:avoid; page-break-after:auto
+}
+table.content_target td {
+    border: 1px solid #000 !important;
+    padding: 3px;
+    vertical-align: top;
+
+}
+.text_left{
+    text-align: left;
+}
+.text_right{
+    text-align: right;
+}
+.text_center{
+    text-align: center;
+}
+.to_ttd_tgl{
+    padding-top: 100px;
+    padding-left:500px;
+    padding-bottom:10px;
+}
+.ttd_right{
+    padding-left: 500px;
+    text-align: center;
+    padding-bottom: 10px;
+
+}
+.ttd_left{
+    padding-right: 600px;
+    text-align: center;
+    padding-bottom: 10px;
+
+}
+.ttd_tgl{
+     padding-top: 100px;
+     padding-left:30px;
+     padding-bottom:10px;
+}
+
+.atribut_ak{
+    /*width:18px;*/
+    text-align:right;
+}
+.atribut_ko{
+    /*width:100px;*/
+    text-align:center;
+}
+.atribut_kw{
+    /*width:15px;*/
+    text-align:center;
+}
+.atribut_wkt{
+    /*width:12px;*/
+    text-align:center;
+}
+.atribut_biaya{
+    /*width:150px;*/
+    text-align:right;
+}
+.atribut_perhitungan{
+    /*width:150px;*/
+    text-align:right;
+}
+.atribut_nilai{
+    /*width:150px;*/
+    text-align:right;
+}
+.tgs_tambahan_title{
+    /*width:150px;*/
+    font-weight:bold;
+}
+p {
+    page-break-before: always;
+}
+h3, h4 {
+    page-break-after: avoid;
+}
+pre, blockquote {
+    page-break-inside: avoid;
+}

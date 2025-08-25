@@ -1,0 +1,75 @@
+/* Created by adrianto on 03/11/17. */
+
+body {
+    font-family: verdana,arial,sans-serif;
+    font-size: 12px;
+    word-wrap: break-word;
+}
+table.content_target {
+    width: 100%;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+}
+table.content_target thead {
+    display: table-header-group;
+}
+table.content_target thead th{
+    border: 1px solid #000 !important;
+    padding: 3px;
+    vertical-align: top;
+    text-align: center;
+}
+table.content_target tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+}
+table.content_target td {
+    border: 1px solid #000 !important;
+    padding: 3px;
+    vertical-align: top;
+}
+.text_left{
+    text-align: left;
+}
+.text_right{
+    text-align: right;
+}
+.text_center{
+    text-align: center;
+}
+.atribut_nip{
+    text-align: center;
+}
+.atribut_perilaku{
+    /*width: 100px;*/
+    text-align: right;
+}
+.atribut_tugas{
+    /*width: 15px;*/
+    text-align: right;
+}
+.atribut_krtf{
+    /*width: 12px;*/
+    text-align: right;
+}
+.atribut_total{
+    /*width: 150px;*/
+    text-align: right;
+}
+.atribut_tkd{
+    /*width: 150px;*/
+    text-align: right;
+}
+.atribut_ket{
+    width: 150px;
+    text-align: left;
+}
+p {
+    page-break-before: always;
+}
+h3, h4 {
+    page-break-after: avoid;
+}
+pre, blockquote {
+    page-break-inside: avoid;
+}

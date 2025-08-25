@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- ========================================= Konfig Jabatan Tree =============================================== -->
+        <record id="view_konfig_jabatan_tree" model="ir.ui.view">
+		    <field name="name">konfig.jabatan.tree</field>
+		    <field name="model">jabatan</field>
+			<field name="priority" eval="1"/>
+		    <field name="arch" type="xml">
+		        <tree string="Jabatan"> <!--create="false"-->
+                    <field name="kode"/>
+					<field name="name"/>
+                    <field name="tipe_jabatan"/>
+					<field name="company_id"/>
+					<field name="unit_kerja_id"/>
+					<field name="kelas_jabatan_id"/>
+		            <field name="tkd"/>
+		        </tree>
+		    </field>
+		</record>
+		<!-- ========================================= Konfig Jabatan Form =============================================== -->
+        <record id="view_konfig_jabatan_form" model="ir.ui.view">
+		    <field name="name">konfig.jabatan.form</field>
+		    <field name="model">jabatan</field>
+		    <field name="priority" eval="0"/>
+		    <field name="arch" type="xml">
+		        <form string="Jabatan" version="7.0">
+		           <sheet>
+			            <group col="2">
+			                <field name="kode"/>
+                            <field name="name"/>
+                            <field name="tipe_jabatan"/>
+							<field name="company_id"/>
+							<field name="unit_kerja_id" attrs="{'readonly':[('company_id', '=', False)]}" domain="[('company_id', '=', company_id)]"/>
+                            <field name="nama_alias"/>
+	                        <field name="deskripsi"/>
+	                        <field name="kualifikasi"/>
+							<field name="kelas_jabatan_id"/>
+							<field name="nilai_poin_jabatan"/>
+							<field name="nihj"/>
+							<field name="tkd"/>
+
+			            </group>
+					   	<group>
+							<field name="indikator_kinerja_jabatan_ids">
+								<tree string="Indikator Kinerja Jabatan" editable="bottom">
+									<field name="name"/>
+								</tree>
+								<form string="Indikator Kinerja Jabatan" editable="bottom">
+									<group>
+										<field name="name"/>
+										<field name="jabatan_id"/>
+										<field name="active"/>
+									</group>
+								</form>
+							</field>
+							<field name="uraian_tugas_jabatan_ids">
+								<tree string="Uraian Tugas Jabatan" editable="bottom">
+									<field name="name"/>
+								</tree>
+								<form string="Uraian Tugas Jabatan" editable="bottom">
+									<group>
+										<field name="name"/>
+										<field name="jabatan_id"/>
+										<field name="active"/>
+									</group>
+								</form>
+							</field>
+				   		</group>
+		            </sheet>
+		        </form>
+		    </field>
+		</record>
+        <!-- ========================================= Konfig Jabatan Menu Action =============================================== -->
+        <record id="action_jabatan" model="ir.actions.act_window">
+		    <field name="name">Jabatan</field>
+		    <field name="res_model">jabatan</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="help" type="html">
+		      <p >
+		        Tekan Tombol Create Untuk Menambahkan Data
+		      </p>
+		    </field>
+		</record>
+    </data>
+</openerp>

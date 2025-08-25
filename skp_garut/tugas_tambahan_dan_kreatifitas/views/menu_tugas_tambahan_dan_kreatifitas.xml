@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <menuitem id="tugas_tambahan_dan_kreatifitas_sub_menu_root"
+              name="Tugas Tambahan Dan Kreatifitas"
+              parent="kinerja_skp.prestasi_kerja_sub_menu_root"
+              sequence="10"
+              />
+    
+    <menuitem id="tugas_tambahan_dan_kreatifitas_bulanan_menu"
+              name="Realisasi Bulanan"
+              parent="tugas_tambahan_dan_kreatifitas_sub_menu_root"
+              sequence="1"
+              action="tugas_tambahan_dan_kreatifitas_action"
+              />
+    <menuitem id="penilaian_tugas_tambahan_dan_kreatifitas_bulanan_pegawai_menu"
+              name="Tgs Tambahan, Kreatifitas Bulanan"
+              parent="kinerja_skp.penilaian_prestasi_kerja_sub_menu_root"
+              sequence="5"
+              action="penilaian_tugas_tambahan_dan_kreatifitas_action"
+              />
+    <menuitem id="verifikasi_tugas_tambahan_dan_kreatifitas_bulanan_pegawai_menu"
+              name="Tgs Tambahan, Kreatifitas Bulanan"
+              parent="kinerja_skp.verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="6"
+              action="verifikasi_tugas_tambahan_dan_kreatifitas_action"
+              />
+    <menuitem id="verifikatur_tugas_tambahan_dan_kreatifitas_bulanan_pegawai_menu"
+              name="Tgs Tambahan, Kreatifitas Bulanan"
+              parent="kinerja_skp.data_prestasi_kerja_sub_menu_root"
+              sequence="14"
+              action="verifikatur_tugas_tambahan_dan_kreatifitas_action"
+              />
+    
+    <menuitem id="tugas_tambahan_kreatifitas_thn_menu"
+              name="Realisasi Tahunan"
+              parent="tugas_tambahan_dan_kreatifitas_sub_menu_root"
+              sequence="2"
+              action="tugas_tambahan_kreatifitas_thn_action"
+              />
+    <menuitem id="penilaian_tugas_tambahan_kreatifitas_thn_pegawai_menu"
+              name="Tgs Tambahan, Kreatifitas Tahunan"
+              parent="kinerja_skp.penilaian_prestasi_kerja_sub_menu_root"
+              sequence="6"
+              action="penilaian_tugas_tambahan_kreatifitas_thn_action"
+              />
+    <menuitem id="verifikasi_tugas_tambahan_kreatifitas_thn_pegawai_menu"
+              name="Tgs Tambahan, Kreatifitas Tahunan"
+              parent="kinerja_skp.verifikasi_prestasi_kerja_sub_menu_root"
+              sequence="7"
+              action="verifikasi_tugas_tambahan_kreatifitas_thn_action"
+              />
+    <menuitem id="verifikatur_tugas_tambahan_kreatifitas_thn_pegawai_menu"
+              name="Tgs Tambahan, Kreatifitas Tahunan"
+              parent="kinerja_skp.data_prestasi_kerja_sub_menu_root"
+              sequence="15"
+              action="verifikatur_tugas_tambahan_kreatifitas_thn_action"
+              />
+
+</odoo>

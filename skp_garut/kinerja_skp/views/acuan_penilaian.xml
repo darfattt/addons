@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="view_acuan_nilai_skp_tree" model="ir.ui.view">
+            <field name="name">acuan.penilaian.tree</field>
+            <field name="model">acuan.penilaian</field>
+            <field name="arch" type="xml">
+                <tree string="Acuan Penilaian SKP">
+                    	<field name="name"/>
+                        <field name="kode"/>
+                        <field name="tipe"/>
+                        <field name="kategori_integritas"/>
+                        <field name="kategori_kerjasama"/>
+                        <field name="kategori_kepemimpinan"/>
+                        <field name="kategori_kreatifitas"/>
+                        <field name="kategori_orientasi"/>
+                        <field name="nilai_tunggal"/>
+                        <field name="nilai_tambahan"/>
+                        <field name="kategori_nilai"/>
+                        <field name="nilai_atas"/>
+                        <field name="nilai_bawah"/>
+                        <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+ 		 <record id="view_acuan_nilai_skp_form" model="ir.ui.view">
+            <field name="name">acuan.penilaian.form</field>
+            <field name="model">acuan.penilaian</field>
+            <field name="arch" type="xml">
+                <form string="Acuan Penilaian SKP">
+                    <group col="4">
+                          <field name="name"/>
+                        <field name="kode"/>
+                        <field name="tipe"/>
+                        <field name="kategori_integritas"/>
+                        <field name="kategori_kerjasama"/>
+                        <field name="kategori_kepemimpinan"/>
+                        <field name="kategori_kreatifitas"/>
+                        <field name="kategori_orientasi"/>
+                        <field name="nilai_tunggal"/>
+                        <field name="nilai_tambahan"/>
+                        <field name="kategori_nilai"/>
+                        <field name="nilai_atas"/>
+                        <field name="nilai_bawah"/>
+                        <field name="active"/>
+
+                    </group>
+                </form>
+            </field>
+        </record>
+
+		 <record model="ir.actions.act_window" id="acuan_penilaian_kinerja_action">
+            <field name="name">Acuan Penilaian SKP</field>
+            <field name="res_model">acuan.penilaian</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+
+            <field name="help" type="html">
+              <p >
+                Tekan Tombol Create Untuk Menambahkan Data
+              </p>
+            </field>
+        </record>
+</odoo>

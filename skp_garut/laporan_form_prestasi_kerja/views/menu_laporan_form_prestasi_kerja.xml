@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <menuitem id="form_prestasi_kerja_menu"
+              name="Form Sasaran Kerja"
+              parent="kinerja_skp.laporan_prestasi_kerja_sub_menu_root"
+              sequence="3"
+              action="laporan_form_prestasi_kerja_action"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai,kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+
+    <menuitem id="lampiran_realisasi_kinerja_menu"
+              name="Form Pengukuran Kinerja"
+              parent="kinerja_skp.laporan_prestasi_kerja_sub_menu_root"
+              sequence="4"
+              action="laporan_lampiran_realisasi_kinerja_action"
+              groups="kinerja_skp.group_prestasi_kerja_pegawai,kinerja_skp.group_prestasi_kerja_verifikatur"
+              />
+</odoo>
